@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semanal parcial 30/11 a 03/12/2026 · Os prêmios desinflando · Ruralin.AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#0a0e1a;--card:#131a2e;--card2:#1a2236;--bdr:#2a3654;
+    --t1:#f1f5f9;--t2:#94a3b8;--t3:#64748b;
+    --soja:#10b981;--milho:#f59e0b;--boi:#ef4444;--azul:#3b82f6;
+    --gSoja:linear-gradient(135deg,#10b981,#34d399);--gMilho:linear-gradient(135deg,#f59e0b,#fbbf24);
+    --gBoi:linear-gradient(135deg,#ef4444,#f97316);--gAzul:linear-gradient(135deg,#3b82f6,#06b6d4);
+    --alta:#34d399;--baixa:#f87171;--neutro:#22d3ee;
+    --sup:#f87171;--res:#34d399;
+    --sh:0 8px 26px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--t1);font-family:'Inter',system-ui,sans-serif;line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+  .alta{color:var(--alta)}.baixa{color:var(--baixa)}.neutro{color:var(--neutro)}
+
+  header.top{background:radial-gradient(120% 140% at 88% -30%, rgba(59,130,246,.18), transparent 55%),linear-gradient(160deg,#0c1120 0%,#141c32 130%);color:var(--t1);padding:34px 0 28px;border-bottom:1px solid var(--bdr);position:relative}
+  header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#10b981,#3b82f6 50%,#f59e0b)}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--t2);margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+  .eyebrow .pill{background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(59,130,246,.12));border:1px solid rgba(59,130,246,.3);padding:4px 12px;border-radius:50px;font-weight:700;color:var(--azul);letter-spacing:.12em}
+  h1.title{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(27px,5vw,46px);line-height:1.05;margin:0 0 14px;letter-spacing:-.01em;color:#fff}
+  h1.title em{font-style:italic;background:linear-gradient(135deg,#fbbf24,#f59e0b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .thesis{font-size:clamp(15px,2.4vw,18px);max-width:68ch;color:var(--t2);margin:0}
+  .periodo{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 26px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--t3);border-top:1px solid var(--bdr);padding-top:15px}
+  .periodo b{color:var(--t1)}
+
+  section{padding:40px 0}
+  section+section{border-top:1px solid var(--bdr)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 6px}
+  .sec-num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--azul);font-weight:700;padding-top:6px}
+  h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(22px,3.4vw,30px);margin:0;letter-spacing:-.01em;line-height:1.1;color:#fff}
+  .sec-sub{color:var(--t2);margin:4px 0 24px;font-size:15px;max-width:72ch}
+
+  .grid-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+  .card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:18px 16px 15px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--acg,var(--gAzul))}
+  .card .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--t2);display:flex;justify-content:space-between;gap:6px}
+  .card .lbl .tag{font-size:9px;padding:2px 6px;border-radius:50px;background:rgba(255,255,255,.05);border:1px solid var(--bdr);color:var(--t3)}
+  .card .val{font-family:'JetBrains Mono',monospace;font-size:23px;font-weight:700;line-height:1;color:#fff}
+  .card .unit{font-size:12px;color:var(--t2);font-weight:400;font-family:'Inter',sans-serif}
+  .card .delta{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600}
+  .spark-wrap{position:relative;height:34px;margin-top:2px}
+  .spark-wrap canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+  .therm .scale{position:relative;height:8px;border-radius:50px;background:linear-gradient(90deg,#ef4444,#f59e0b 50%,#10b981)}
+  .therm .mark{position:absolute;top:-4px;width:3px;height:16px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px var(--card)}
+  .therm .ends{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--t3);margin-top:4px;text-transform:uppercase}
+  .vies{font-size:12px;font-weight:700}
+
+  .driver{background:linear-gradient(135deg,#111827,#1a2236);border:1px solid var(--bdr);border-radius:16px;padding:22px clamp(18px,4vw,28px);box-shadow:var(--sh);position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+  .driver::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#f59e0b,#3b82f6)}
+  .driver .big{font-family:'Fraunces',serif;font-size:clamp(24px,5vw,34px);font-weight:600;color:#fff;line-height:1.05;white-space:nowrap}
+  .driver .big small{display:block;font-size:11px;color:#fbbf24;letter-spacing:.06em;text-transform:uppercase;margin-top:7px;white-space:normal;font-family:'JetBrains Mono',monospace}
+  .driver p{margin:0;font-size:14.5px;color:var(--t2)}
+    .driver .txt{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .driver p b{color:#fff}
+
+  .asset{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
+  .charts2{display:grid;grid-template-columns:1fr;gap:14px}
+  .chart-card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:15px 15px 11px;box-shadow:var(--sh)}
+  .chart-card .chead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;gap:8px}
+  .chart-card .chead .t{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--t2)}
+  .chart-card .chead .now{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px}
+  .chart-box{position:relative;height:170px}
+  .chart-box canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+  .leg-sr{display:flex;gap:14px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--t3);margin-top:8px}
+  .leg-sr span{display:inline-flex;align-items:center;gap:5px}.leg-sr .ln{width:16px;height:0}.leg-sr .lr{border-top:2px dashed var(--res)}.leg-sr .ls{border-top:2px dashed var(--sup)}
+  .chart-foot{font-size:10px;color:var(--t3);margin:7px 2px 0;font-family:'JetBrains Mono',monospace}
+
+  .tagline{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--azul);font-weight:700;margin:0 0 7px}
+  .analise p{margin:0 0 12px;font-size:14.5px;color:#cdd6e4}.analise p strong{color:#fff}
+  .niveis{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+  .niveis .n{font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid var(--bdr);border-radius:8px;padding:5px 9px;background:var(--card2);color:var(--t1)}
+  .niveis .n b{display:block;font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:var(--t3);font-weight:600;margin-bottom:2px}
+  .cenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+  .cen{border-radius:11px;padding:11px 12px;font-size:12.5px;border:1px solid var(--bdr);background:var(--card2)}
+  .cen h4{margin:0 0 5px;font-size:10.5px;font-family:'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+  .cen p{margin:0;color:var(--t2)}
+  .cen.bull{background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.3)}.cen.bull h4{color:var(--alta)}
+  .cen.base{background:rgba(59,130,246,.09);border-color:rgba(59,130,246,.3)}.cen.base h4{color:#60a5fa}
+  .cen.bear{background:rgba(239,68,68,.09);border-color:rgba(239,68,68,.3)}.cen.bear h4{color:#f87171}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .proc{margin-top:12px;background:var(--card2);border:1px solid var(--bdr);border-radius:9px;padding:9px 12px;font-size:10.5px;color:var(--t3);line-height:1.5}.proc b{color:var(--t2)}
+
+  .timeline{list-style:none;margin:0;padding:0}
+  .timeline li{position:relative;padding:0 0 20px 26px;border-left:2px solid var(--bdr)}
+  .timeline li:last-child{border-left-color:transparent;padding-bottom:0}
+  .timeline li::before{content:"";position:absolute;left:-7px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--azul)}
+  .timeline li.star::before{background:#fbbf24;border-color:#fbbf24;box-shadow:0 0 0 4px rgba(245,158,11,.18)}
+  .timeline .when{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--azul);font-weight:700}
+  .timeline .what{font-weight:700;margin:2px 0;font-size:15px;color:#fff}
+  .timeline .desc{font-size:13.5px;color:var(--t2)}
+
+  .sintese{background:linear-gradient(135deg,#111827,#1a2236);border:1px solid var(--bdr);border-radius:18px;padding:30px clamp(20px,4vw,38px);box-shadow:var(--sh);position:relative;overflow:hidden}
+  .sintese::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#10b981,#3b82f6 50%,#f59e0b)}
+  .sintese h2{color:#fff}.sintese .sec-num{color:var(--alta)}
+  .sintese .read{font-size:15.5px;max-width:78ch;color:#cdd6e4}.sintese .read strong{color:#fbbf24}
+  .matriz{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:22px}
+  .mtile{background:rgba(255,255,255,.03);border:1px solid var(--bdr);border-radius:11px;padding:12px}
+  .mtile .h{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+  .mtile .vb{font-weight:800;font-size:14px;margin-bottom:3px}.mtile .ac{font-size:11.5px;color:var(--t2)}
+  .acao{margin-top:22px;border-top:1px solid var(--bdr);padding-top:18px}
+  .acao .t{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fbbf24;margin-bottom:10px}
+  .acao ul{margin:0;padding-left:18px;font-size:14.5px;color:#cdd6e4}.acao li{margin-bottom:7px}
+
+  .nota{font-size:11.5px;color:var(--t3);background:var(--card2);border:1px solid var(--bdr);border-radius:10px;padding:13px 15px;margin-top:24px;line-height:1.5}.nota b{color:var(--t2)}
+  footer.cred{background:#080b14;color:var(--t2);padding:34px 0 28px;border-top:1px solid var(--bdr);position:relative}
+  footer.cred::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#10b981,#3b82f6 50%,#06b6d4)}
+  .cred-grid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+  .cred .name{font-family:'Fraunces',serif;font-size:23px;font-weight:600;color:#fff;margin:0 0 2px}
+  .cred .role{color:var(--azul);font-weight:600;font-size:13.5px;margin:0}
+  .cred .desc{font-size:13px;color:var(--t2);max-width:52ch;margin:6px 0 0}
+  .cred .tagit{font-family:'Fraunces',serif;font-style:italic;font-size:14.5px;color:var(--alta);margin:12px 0 0}
+  .cred .contatos{font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:2;text-align:right}
+  .cred .contatos a{color:var(--t1);text-decoration:none;border-bottom:1px solid rgba(59,130,246,.5)}
+  .cred .assin{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--azul);margin-bottom:16px}
+
+  @media (max-width:820px){.grid-cards{grid-template-columns:repeat(2,1fr)}.driver{grid-template-columns:1fr;text-align:center}.asset{grid-template-columns:1fr;gap:18px}.cenarios{grid-template-columns:1fr}.matriz{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.grid-cards{grid-template-columns:1fr}.matriz{grid-template-columns:1fr}.cred-grid{flex-direction:column}.cred .contatos{text-align:left}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  .chart-box.tall{height:210px}
+  .tabela{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:12px;margin-top:4px}
+  .tabela th{text-align:left;padding:8px 9px;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--bdr);font-weight:600}
+  .tabela th.n,.tabela td.n{text-align:right}
+  .tabela td{padding:8px 9px;border-bottom:1px solid rgba(42,54,84,.5);color:var(--t1)}
+  .tabela tbody tr:nth-child(odd){background:rgba(255,255,255,.018)}
+  .tabela td.rub{font-family:'Inter',sans-serif;font-size:12.5px;color:#cdd6e4}
+  .tabela tr.tot td{border-top:1px solid var(--bdr);border-bottom:none;font-weight:700;color:#fff;background:rgba(59,130,246,.07)}
+  .tbl-wrap{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:14px 15px 6px;box-shadow:var(--sh);overflow-x:auto}
+  .ins{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);border-radius:11px;padding:13px 15px;font-size:13.5px;color:#e8d9bd;margin:14px 0 0}
+  .ins b{color:#fbbf24}
+  .errata{background:rgba(239,68,68,.09);border:1px solid rgba(239,68,68,.3);border-radius:11px;padding:14px 16px;font-size:13.5px;color:#f0d4d4;margin:14px 0 0}
+  .errata b{color:#fca5a5}
+  .errata .et{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#f87171;font-weight:700;margin-bottom:7px}
+  .fontes{font-size:11.5px;color:var(--t3);line-height:1.75;margin-top:14px}
+  .fontes a{color:var(--t2);text-decoration:none;border-bottom:1px solid rgba(100,116,139,.45)}
+  .fontes b{color:var(--t2)}
+  @media (max-width:620px){
+    .tabela{font-size:11px}.tabela th,.tabela td{padding:7px 6px}.tabela td.rub{font-size:11.5px}
+    .tbl-wrap{padding:12px 11px 4px}
+  }
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:820px){.duo{grid-template-columns:1fr}}
+
+  @media (max-width:620px){
+    .tabela.sr th:nth-child(2),.tabela.sr td:nth-child(2),
+    .tabela.sr th:nth-child(3),.tabela.sr td:nth-child(3),
+    .tabela.sr th:nth-child(5),.tabela.sr td:nth-child(5),
+    .tabela.sr th:nth-child(6),.tabela.sr td:nth-child(6){display:none}
+    .tabela.uf th:nth-child(3),.tabela.uf td:nth-child(3){display:none}
+  }
+
+  .cta{background:radial-gradient(130% 150% at 85% -20%,rgba(16,185,129,.17),transparent 58%),linear-gradient(150deg,#0d1424,#17203a);border:1px solid var(--bdr);border-radius:18px;padding:28px clamp(19px,4vw,36px);box-shadow:var(--sh);position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#10b981,#06b6d4 55%,#3b82f6)}
+  .cta h3{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(19px,3vw,26px);margin:0 0 11px;color:#fff;line-height:1.16}
+  .cta p{font-size:14.3px;color:#cdd6e4;margin:0 0 11px;max-width:78ch}
+  .cta p strong{color:#fff}
+  .servs{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:19px 0 0}
+  .serv{background:rgba(255,255,255,.035);border:1px solid var(--bdr);border-radius:12px;padding:13px 12px}
+  .serv .sh{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--alta);font-weight:700;margin-bottom:6px}
+  .serv .sb{font-size:12.4px;color:var(--t2);line-height:1.5}
+  .serv .sb b{color:#fff}
+  .convite{margin-top:20px;border-top:1px solid var(--bdr);padding-top:17px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .convite .cl{font-size:14.3px;color:#cdd6e4;max-width:62ch}
+  .convite .cl b{color:#fbbf24}
+  .btn{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:linear-gradient(135deg,#10b981,#06b6d4);color:#06231c;padding:13px 22px;border-radius:50px;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(16,185,129,.26)}
+  @media (max-width:880px){.servs{grid-template-columns:repeat(2,1fr)}}
+  .wasde-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:820px){.wasde-g{grid-template-columns:1fr}}
+  @media (max-width:620px){
+    .tabela.wd th:nth-child(4),.tabela.wd td:nth-child(4){display:none}
+    .tabela.uf2 th:nth-child(4),.tabela.uf2 td:nth-child(4){display:none}
+  }
+
+  @media (max-width:620px){
+    .tabela.sr2 th:nth-child(3),.tabela.sr2 td:nth-child(3),
+    .tabela.sr2 th:nth-child(5),.tabela.sr2 td:nth-child(5){display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">
+      <span class="pill">Semanal parcial</span>
+      <span>30/11 a 03/12 de 2026</span>
+      <span>Soja · Milho · Boi · Dólar</span>
+    </p>
+    <h1 class="title">Os prêmios estão <em>desinflando</em>, e sem o câmbio para disfarçar</h1>
+    <p class="thesis">Quatro sessões, medidas sobre o fechamento de 27/11, porque hoje é sexta e o mercado ainda não fechou. E uma semana que desmontou a leitura que eu publiquei há sete dias. O dólar subiu 1,15% e os preços caíram: soja no porto menos 0,54%, milho menos 1,03%, boi menos 0,13%. Se o preço fosse reflexo do câmbio teria subido com ele. Se tivesse piso próprio, não teria cedido. Nenhuma das duas. O que está acontecendo é outra coisa, e é mais importante: os três prêmios que sustentavam esses mercados estão desinflando ao mesmo tempo. O do porto da soja caiu de 7,82% para 6,37%. O do futuro do boi, de 3,88% para 0,92%. E a curva do milho na B3 perdeu R$ 2,49 no vencimento da safrinha.</p>
+    <div class="periodo">
+      <span>Fechamentos de <b>03/12/2026</b>, semana parcial sobre 27/11</span>
+      <span>Fontes: <b>CEPEA/ESALQ, B3, CME Group, BCB, Conab</b></span>
+      <span>Curvas da B3 lidas <b>direto do boletim diário</b></span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>O quadro até aqui</h2></div>
+    <p class="sec-sub">Semana incompleta, de propósito: hoje é sexta-feira e os indicadores de 04/12 só saem à tarde. Tudo abaixo é fechamento de 03/12 comparado com 27/11.</p>
+
+    <div class="grid-cards">
+      <div class="card" style="--acg:var(--gSoja)">
+        <div class="lbl"><span>Soja · Paranaguá</span><span class="tag">03/12</span></div>
+        <div class="val">165,91 <span class="unit">R$/sc</span></div>
+        <div class="delta baixa">▼ &minus;0,54% em 4 sessões</div>
+        <div class="spark-wrap"><canvas id="skSoja"></canvas></div>
+        <div class="vies baixa">Prêmio caiu de 7,82% para 6,37%</div>
+      </div>
+      <div class="card" style="--acg:var(--gMilho)">
+        <div class="lbl"><span>Milho · Cepea/B3</span><span class="tag">03/12</span></div>
+        <div class="val">67,28 <span class="unit">R$/sc</span></div>
+        <div class="delta baixa">▼ &minus;1,03% em 4 sessões</div>
+        <div class="spark-wrap"><canvas id="skMilho"></canvas></div>
+        <div class="vies baixa">Curva da safrinha perdeu R$ 2,49</div>
+      </div>
+      <div class="card" style="--acg:var(--gBoi)">
+        <div class="lbl"><span>Boi gordo · Cepea</span><span class="tag">03/12</span></div>
+        <div class="val">397,70 <span class="unit">R$/@</span></div>
+        <div class="delta neutro">▼ &minus;0,13% em 4 sessões</div>
+        <div class="spark-wrap"><canvas id="skBoi"></canvas></div>
+        <div class="vies baixa">Prêmio do futuro quase zerou</div>
+      </div>
+      <div class="card" style="--acg:var(--gAzul)">
+        <div class="lbl"><span>Dólar · Ptax</span><span class="tag">03/12</span></div>
+        <div class="val">5,6065 <span class="unit">R$/US$</span></div>
+        <div class="delta baixa">▲ +1,15% em 4 sessões</div>
+        <div class="spark-wrap"><canvas id="skDolar"></canvas></div>
+        <div class="vies baixa">À vista fechou a 5,6864</div>
+      </div>
+    </div>
+
+    <div class="driver" style="margin-top:22px">
+      <div class="big">4 altas<small>seguidas na Ptax</small></div>
+      <div class="txt">
+        <p>A Ptax subiu em todas as quatro sessões: <b>5,5501, 5,5686, 5,5912 e 5,6065</b>. É retorno gradual, não salto, e devolveu cerca de um quinto do que o anúncio da Fazenda tinha retirado na semana anterior. O Ibovespa devolveu mais: caiu <b>3,32%</b>, mais de metade do ganho de 6,13%.</p>
+        <p>O detalhe que vale mais do que a Ptax: no próprio 03/12 o <b>dólar à vista fechou a R$ 5,6864</b>, <b>1,43% acima</b> da Ptax, porque a moeda disparou depois da janela de fixação do Banco Central. A Ptax de hoje vai incorporar isso. <b>A alta que o produtor vai sentir é maior do que os 1,15% que a tabela mostra.</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Os três prêmios desinflando</h2></div>
+    <p class="sec-sub">Esta é a seção que importa. E começa com uma correção da minha própria leitura da semana passada.</p>
+
+    <div class="asset">
+      <div class="charts2">
+        <div class="chart-card">
+          <div class="chead"><span class="t">Três semanas, câmbio contra preço · %</span><span class="now" style="color:var(--baixa)">nenhum padrão</span></div>
+          <div class="chart-box tall"><canvas id="cTeste"></canvas></div>
+          <p class="chart-foot">Variação semanal da Ptax ao lado da variação da soja em Paranaguá, nas três últimas semanas. Se o preço seguisse o câmbio, as barras de cada par apontariam para o mesmo lado. Não apontam, em nenhuma das três.</p>
+        </div>
+        <div class="chart-card">
+          <div class="chead"><span class="t">Os prêmios, antes e agora · %</span><span class="now" style="color:var(--baixa)">os dois caindo</span></div>
+          <div class="chart-box tall"><canvas id="cPremios"></canvas></div>
+          <p class="chart-foot">Prêmio do porto da soja sobre a paridade de exportação e prêmio do futuro de dezembro do boi sobre o disponível, nas duas datas de apuração.</p>
+        </div>
+      </div>
+      <div class="analise">
+        <p class="tagline">O que eu escrevi há sete dias</p>
+        <p>Que o dólar tinha caído 5,87% e os preços não tinham caído, e que <strong>preço que resiste à queda do câmbio é preço com piso</strong>. Coloquei a ressalva de que uma semana não é tendência, e disse qual seria o teste: se o preço seguisse firme, confirmava demanda doméstica; se caísse com atraso, era câmbio mesmo, só mais lento.</p>
+        <p class="tagline">O que aconteceu</p>
+        <p>Nenhuma das duas. O câmbio <strong>subiu</strong> 1,15% e os preços <strong>caíram</strong>. Se fosse câmbio com atraso, os preços teriam subido junto. Se tivessem piso próprio, não teriam cedido. <strong>Eu ofereci duas explicações e a realidade escolheu uma terceira</strong>, e o útil é dizer isso em vez de forçar o dado na tese.</p>
+        <p class="tagline">A terceira explicação</p>
+        <p>Os preços estão caindo por fundamento próprio, e o câmbio deixou de ser o canal de transmissão em qualquer direção. E o fundamento é o mesmo nos três mercados: <strong>cada um deles carregava um prêmio para a frente, e os três estão desinflando ao mesmo tempo</strong>. Na soja, o prêmio do porto sobre a exportação caiu de <strong>7,82% para 6,37%</strong>. No boi, o prêmio do futuro de dezembro sobre o físico caiu de <strong>3,88% para 0,92%</strong>. No milho, o vencimento março na B3 caiu de R$ 76,10 para <strong>R$ 73,61</strong>.</p>
+        <p class="tagline">Por que os três juntos</p>
+        <p>Porque os três prêmios tinham a mesma natureza: <strong>expectativa de aperto futuro</strong>. Soja com prêmio porque a safra nova ainda não chegou. Boi com prêmio porque o confinamento ia terminar de entregar e a cota chinesa reabria. Milho com prêmio porque a safrinha era a próxima oferta. Em todos os três, <strong>a data do aperto está mais perto, e o aperto parece menor do que se imaginava</strong>: a colheita de uma safra recorde chega em janeiro, o estoque de milho foi revisto 40,2% para cima, e o boi encontrou o teto da margem de abate.</p>
+        <p class="tagline">Fazer</p>
+        <p>Prêmio que desinfla é janela que fecha, e janela que fecha não avisa duas vezes. <strong>Quem esperava vender na alta do prêmio precisa decidir agora se vende no prêmio que restou.</strong> E a prova de que isso tem preço está no boi: quem travou dezembro em 24/11 capturou R$ 15,35 por arroba sobre o físico; hoje restam R$ 3,65. São <strong>R$ 11,70 por arroba</strong> que existiram e não existem mais.</p>
+        <div class="niveis">
+          <div class="n"><b>Soja antes</b>7,82%</div>
+          <div class="n"><b>Soja agora</b>6,37%</div>
+          <div class="n"><b>Boi antes</b>3,88%</div>
+          <div class="n"><b>Boi agora</b>0,92%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Câmbio e bolsa: a lua de mel de uma semana</h2></div>
+    <p class="sec-sub">O mercado comprou o nome e não o programa. Sem medida fiscal concreta, o prêmio de risco voltou.</p>
+
+    <div class="asset">
+      <div class="charts2">
+        <div class="chart-card">
+          <div class="chead"><span class="t">Ptax de venda · R$/US$</span><span class="now" style="color:var(--azul)">5,6065</span></div>
+          <div class="chart-box"><canvas id="cPtax"></canvas></div>
+          <p class="chart-foot">BCB. Quatro altas pequenas e seguidas depois da queda de 3,51% em 27/11. O dólar à vista de 03/12, a R$ 5,6864, não entra na série porque não é Ptax.</p>
+        </div>
+        <div class="chart-card">
+          <div class="chead"><span class="t">Duas semanas, espelhadas · %</span><span class="now" style="color:var(--baixa)">devolveu metade</span></div>
+          <div class="chart-box"><canvas id="cIbov"></canvas></div>
+          <p class="chart-foot">Ibovespa e Ptax nas duas últimas semanas. O fechamento de 27/11 em 176.573,35 pontos é o que publiquei na edição anterior.</p>
+        </div>
+      </div>
+      <div class="analise">
+        <p class="tagline">Aconteceu</p>
+        <p>A Ptax fechou 03/12 em <strong>R$ 5,6065</strong>, alta de <strong>1,15%</strong> em quatro sessões. O dólar à vista fechou a <strong>R$ 5,6864</strong>. O Ibovespa recuou para <strong>170.703</strong> pontos, queda de 1,1% no dia e de <strong>3,32%</strong> no período, com temores fiscais de volta ao centro.</p>
+        <p class="tagline">Por quê</p>
+        <p>Na semana anterior, o anúncio de Luiz Carlos Trabuco Cappi para a Fazenda comprimiu o prêmio de risco: bolsa mais 6,13%, dólar menos 5,87%. Nesta semana, <strong>mais de metade do ganho da bolsa foi devolvido em quatro sessões</strong>. A leitura é direta: <strong>o mercado comprou o nome, não o programa</strong>. Anúncio de pessoa comprime risco por alguns dias; sem medida fiscal que se possa somar, o prêmio volta.</p>
+        <p class="tagline">O que observar</p>
+        <p>O descolamento entre a Ptax e o dólar à vista em 03/12, de <strong>1,43%</strong>, é o dado mais acionável desta seção. A Ptax é fixada em janelas durante o dia, e a moeda disparou depois disso. <strong>Quem fecha negócio indexado a dólar no fim da tarde não está recebendo o câmbio da tabela</strong>, e nesta sexta-feira a Ptax vai incorporar o que já aconteceu ontem.</p>
+        <p class="tagline">Fazer</p>
+        <p>Para quem vende em dólar, a semana devolveu uma parte da receita que a semana anterior tinha tirado. Para quem tem passivo cambial, voltou a custar. <strong>Mas o movimento de ida e volta de quase 6% em duas semanas é a informação em si</strong>: num câmbio assim, travar preço vale mais do que acertar direção, porque a direção mudou duas vezes em dez dias úteis.</p>
+        <div class="niveis">
+          <div class="n"><b>Ptax 03/12</b>5,6065</div>
+          <div class="n"><b>À vista</b>R$ 5,6864</div>
+          <div class="n"><b>Ibovespa</b>170.703</div>
+          <div class="n"><b>Gap Ptax</b>1,43%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Soja</h2></div>
+    <p class="sec-sub">Chicago bateu máxima de sete semanas na quarta e devolveu na quinta. No Brasil, o prêmio do porto teve a maior compressão desde que acompanho esta série.</p>
+
+    <div class="asset">
+      <div class="charts2">
+        <div class="chart-card">
+          <div class="chead"><span class="t">Soja jan/27 · Chicago · US$/bushel</span><span class="now" style="color:var(--soja)">12,62</span></div>
+          <div class="chart-box"><canvas id="cSojaChi"></canvas></div>
+          <p class="chart-foot">Máxima de sete semanas em 02/12, a US$ 12,7325, e realização de 11,25 centavos em 03/12. Os dias 01 e 02/12 vêm de boletim registado como não oficial no grafo; 27/11 e 03/12 são de publicação.</p>
+        </div>
+        <div class="chart-card">
+          <div class="chead"><span class="t">Praças e paridade · 03/12 · R$/sc</span><span class="now" style="color:var(--baixa)">+6,37%</span></div>
+          <div class="chart-box"><canvas id="cSojaBase"></canvas></div>
+          <p class="chart-foot">Paranaguá e Paraná são indicadores Cepea de 03/12. A paridade usa o ajuste de Chicago e a Ptax do mesmo dia, fator 2,2046.</p>
+        </div>
+      </div>
+      <div class="analise">
+        <p class="tagline">Aconteceu</p>
+        <p>O indicador Cepea em <strong>Paranaguá</strong> fechou 03/12 a <strong>R$ 165,91</strong>, queda de <strong>0,54%</strong> em quatro sessões. No <strong>Paraná</strong>, R$ 158,99, queda de 1,09%. Em Chicago, o janeiro/27 subiu até <strong>US$ 12,7325</strong> em 02/12, máxima de sete semanas, e devolveu para <strong>US$ 12,62</strong> em 03/12.</p>
+        <p class="tagline">Por quê</p>
+        <p>A paridade de exportação subiu para <strong>R$ 155,98</strong>, mais 0,83%, porque o câmbio compensou a queda de Chicago. E como o porto caiu enquanto a paridade subiu, o prêmio de Paranaguá sobre a exportação comprimiu de <strong>7,82% para 6,37%</strong>: menos <strong>1,45 pontos percentuais em uma semana</strong>, a maior compressão desde que acompanho esta série.</p>
+        <p class="tagline">A causa de fundo</p>
+        <p>A safra 26/27 foi plantada adiantada, com Mato Grosso em 99,1% e Goiás em 86%. <strong>A colheita chega em janeiro</strong>, e o prêmio do porto existe justamente porque a safra nova ainda não chegou. Quanto mais perto a colheita, menor a razão para o comprador pagar prêmio pela soja velha. <strong>O que está desinflando não é o preço, é o motivo do prêmio.</strong></p>
+        <p class="tagline">Fazer</p>
+        <p>Quem ainda tem soja 25/26 está diante de um prêmio que encolheu 1,45 ponto em cinco dias úteis e de uma colheita recorde a semanas de distância. <strong>O cálculo não é se R$ 165,91 é bom preço, é quanto desse preço é prêmio que vai desaparecer.</strong> Pela conta de hoje, R$ 9,93 por saca são prêmio sobre a paridade, e a paridade é o que sobra quando a safra nova chega.</p>
+        <div class="niveis">
+          <div class="n"><b>Paranaguá</b>R$ 165,91</div>
+          <div class="n"><b>Paraná</b>R$ 158,99</div>
+          <div class="n"><b>Paridade</b>R$ 155,98</div>
+          <div class="n"><b>Chicago jan/27</b>US$ 12,62</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Milho</h2></div>
+    <p class="sec-sub">A curva está cedendo exatamente onde eu avisei na semana passada, e por exatamente a razão que eu apontei.</p>
+
+    <div class="asset">
+      <div class="charts2">
+        <div class="chart-card">
+          <div class="chead"><span class="t">Indicador Cepea/B3 · R$/sc</span><span class="now" style="color:var(--milho)">67,28</span></div>
+          <div class="chart-box"><canvas id="cMilho"></canvas></div>
+          <p class="chart-foot">Pontos verificados com data confirmada. A subida de novembro foi devolvida nas três primeiras sessões de dezembro.</p>
+        </div>
+        <div class="chart-card">
+          <div class="chead"><span class="t">O que a curva perdeu · R$/sc</span><span class="now" style="color:var(--baixa)">&minus;R$ 2,49 em mar/27</span></div>
+          <div class="chart-box"><canvas id="cMilhoQueda"></canvas></div>
+          <p class="chart-foot">Ajustes da B3 em 18/11 e em 03/12, nos dois vencimentos que interessam a quem planta safrinha.</p>
+        </div>
+        <div class="chart-card">
+          <div class="chead"><span class="t">Curva da B3 · 03/12 · R$/sc</span><span class="now" style="color:var(--azul)">8.735 em jan/27</span></div>
+          <div class="chart-box"><canvas id="cMilhoCurva"></canvas></div>
+          <p class="chart-foot">Ajustes da sessão regular de 03/12, lidos no boletim diário. Todos os vencimentos caíram no dia. Janeiro, com 8.735 contratos, e março, com 6.269, são onde há mercado de verdade.</p>
+        </div>
+      </div>
+      <div class="analise">
+        <p class="tagline">Aconteceu</p>
+        <p>O indicador Cepea/B3 fechou 03/12 a <strong>R$ 67,28</strong>, queda de <strong>1,03%</strong> sobre os R$ 67,98 de 27/11 e de 1,02% no acumulado de dezembro. Na B3, o vencimento janeiro/27 caiu para <strong>R$ 69,61</strong> e o março/27 para <strong>R$ 73,61</strong>, com toda a curva em baixa na sessão.</p>
+        <p class="tagline">O que eu avisei há sete dias</p>
+        <p>Que a Conab tinha revisto o estoque final da safra 26/27 de 14,932 para <strong>20,932 milhões de toneladas</strong>, mais 40,2%, e que <strong>quem fosse plantar safrinha contando com os R$ 74 a R$ 76 da curva precisava refazer a conta</strong>. Sete sessões depois, o março saiu de R$ 76,10 para R$ 73,61, uma perda de <strong>R$ 2,49 por saca</strong>, ou 3,27%. O janeiro saiu de R$ 71,35 para R$ 69,61, menos 2,44%.</p>
+        <p class="tagline">Por quê</p>
+        <p>Porque seis milhões de toneladas de estoque adicional não cabem num preço que já precificava aperto. <strong>A curva está fazendo o ajuste que o balanço pediu</strong>, e está fazendo devagar, vencimento por vencimento. O prêmio do indicador interno sobre o janeiro da B3 continua existindo, mas a referência inteira desceu.</p>
+        <p class="tagline">Fazer</p>
+        <p>Isto muda a natureza da decisão da safrinha. <strong>Há uma semana travar era oportunidade; agora é defesa.</strong> Quem travou março a R$ 76,10 em 18/11 está R$ 2,49 por saca à frente de quem esperou, e quem ainda não travou precisa decidir se aceita R$ 73,61 ou aposta que o estoque revisto não se confirma. <strong>A aposta é legítima, mas é aposta, e precisa de tamanho.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Boi gordo</h2></div>
+    <p class="sec-sub">O prêmio do futuro quase desapareceu. Foi exatamente o que eu disse que aconteceria, e por exatamente o mecanismo que descrevi.</p>
+
+    <div class="asset">
+      <div class="charts2">
+        <div class="chart-card">
+          <div class="chead"><span class="t">Indicador Cepea/ESALQ SP · R$/@</span><span class="now" style="color:var(--boi)">397,70</span></div>
+          <div class="chart-box tall"><canvas id="cBoi"></canvas></div>
+          <p class="chart-foot">Pontos verificados com data confirmada. O rompimento de 27/11 e a devolução parcial nas três sessões de dezembro.</p>
+        </div>
+        <div class="chart-card">
+          <div class="chead"><span class="t">Curva da B3 · 03/12 · R$/@</span><span class="now" style="color:var(--azul)">+0,92% em dez/26</span></div>
+          <div class="chart-box tall"><canvas id="cBoiCurva"></canvas></div>
+          <p class="chart-foot">Primeira barra é o disponível do Cepea, as demais são ajustes da B3 de 03/12. Em roxo, vencimentos com liquidez baixa. Toda a curva caiu na sessão, entre R$ 1,10 e R$ 2,85.</p>
+        </div>
+      </div>
+      <div class="analise">
+        <p class="tagline">Aconteceu</p>
+        <p>O indicador fechou 03/12 a <strong>R$ 397,70</strong>, queda de 0,13% sobre os R$ 398,20 de 27/11 e de 0,10% no acumulado de dezembro. Na B3, o dezembro/26 caiu para <strong>R$ 401,35</strong>. O prêmio do futuro sobre o físico é agora de <strong>0,92%</strong>, ou R$ 3,65 por arroba.</p>
+        <p class="tagline">O que eu escrevi em 25/11</p>
+        <p>Que o prêmio de dezembro era de <strong>3,88%</strong>, ou R$ 15,35 por arroba, e que estava encolhendo <strong>pelo lado do futuro</strong>, com a bolsa cedendo em direção ao físico. A frase foi: <strong>prêmio que encolhe por cima é aviso, não promessa</strong>. Sete sessões depois, o prêmio é 0,92% e encolheu exatamente assim: o futuro caiu 2,30%, de R$ 410,80 para R$ 401,35, enquanto o físico subiu 0,57%.</p>
+        <p class="tagline">Quanto isso valeu</p>
+        <p>Quem travou dezembro em 24/11 fixou R$ 410,80. Hoje o físico está em R$ 397,70 e o futuro em R$ 401,35. <strong>São R$ 11,70 por arroba de diferença sobre quem não travou</strong>, ou cerca de R$ 21.060 num lote de 100 bois de 18 arrobas. Não é previsão acertada: é o que acontece quando se trata prêmio de curva como janela e não como promessa.</p>
+        <p class="tagline">Pode acontecer</p>
+        <p>A curva inteira caiu na sessão de 03/12, todos os vencimentos entre R$ 1,10 e R$ 2,85, o que sugere movimento financeiro e não reavaliação de oferta de boi. Mas a forma da curva ainda paga: março/27 a <strong>R$ 407,70</strong>, dez reais acima do físico, e com 1.243 contratos de liquidez. <strong>A cota chinesa ainda zera em 1 de janeiro, e isso não mudou.</strong> O que mudou é quanto o mercado paga antecipadamente por isso.</p>
+        <p class="tagline">Fazer</p>
+        <p>O disponível está perto do topo nominal e o prêmio de dezembro praticamente não existe mais. <strong>Se for travar, o vencimento que ainda paga é março, não dezembro.</strong> E vale a conta: R$ 407,70 em março contra R$ 397,70 hoje são R$ 10 por arroba para carregar o boi três meses, o que tem de ser comparado com o custo de mantê-lo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Leitura gráfica</h2></div>
+    <p class="sec-sub">Só níveis que o mercado efetivamente negociou, com o dia em que se formaram.</p>
+
+    <div class="duo">
+      <div class="chart-card">
+        <div class="chead"><span class="t">Dólar Ptax · BCB</span><span class="now" style="color:var(--azul)">5,6065</span></div>
+        <div class="chart-box tall"><canvas id="tDolar"></canvas></div>
+        <div class="leg-sr"><span><i class="ln lr"></i> Resistência 5,6065 em 03/12, conquistada no fechamento</span><span><i class="ln ls"></i> Suporte 5,5430 em 27/11</span></div>
+      </div>
+      <div class="chart-card">
+        <div class="chead"><span class="t">Boi gordo Cepea/ESALQ</span><span class="now" style="color:var(--boi)">397,70</span></div>
+        <div class="chart-box tall"><canvas id="tBoi"></canvas></div>
+        <div class="leg-sr"><span><i class="ln lr"></i> Resistência 398,20 em 27/11, máxima da série que verifiquei</span><span><i class="ln ls"></i> Suporte 389,90 em 30/10</span></div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:14px">
+      <table class="tabela sr2">
+        <thead><tr><th>Ativo</th><th class="n">Suporte</th><th>Formado</th><th class="n">Resistência</th><th>Formado</th><th class="n">Fechamento</th></tr></thead>
+        <tbody>
+          <tr><td class="rub">Dólar Ptax</td><td class="n">5,5430</td><td>27/11</td><td class="n">5,6065</td><td>03/12</td><td class="n">5,6065</td></tr>
+          <tr><td class="rub">Boi gordo, Cepea</td><td class="n">389,90</td><td>30/10</td><td class="n">398,20</td><td>27/11</td><td class="n">397,70</td></tr>
+          <tr><td class="rub">Soja Cepea Paranaguá</td><td class="n">164,02</td><td>01/12</td><td class="n">169,18</td><td>26/11</td><td class="n">165,91</td></tr>
+          <tr class="tot"><td class="rub">Soja jan/27, Chicago</td><td class="n">12,6200</td><td>03/12</td><td class="n">12,7325</td><td>02/12</td><td class="n">12,6200</td></tr>
+        </tbody>
+      </table>
+      <p class="chart-foot">Fechamentos de 03/12. No boi, o preço está abaixo da resistência de 27/11, que portanto foi testada e não sustentada: é o único caso desta semana em que um rompimento recente não se manteve. No dólar e na soja de Chicago, o fechamento coincide com um nível, formado no próprio dia. A série do boi é um subconjunto de dias verificados, por isso digo máxima da série que verifiquei.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">08</span><h2>O que esperar</h2></div>
+    <p class="sec-sub">O calendário, com o que cada data pode mudar no preço.</p>
+
+    <ul class="timeline">
+      <li class="star">
+        <div class="when">Hoje, sexta-feira 04/12</div>
+        <div class="what">A Ptax incorpora o salto de ontem</div>
+        <div class="desc">O dólar à vista fechou 03/12 a R$ 5,6864, 1,43% acima da Ptax do mesmo dia, porque a moeda disparou depois da janela de fixação. A Ptax de hoje tende a vir mais alta por arrastamento, independentemente do que a moeda fizer na sessão. Quem calcula paridade ou fecha contrato indexado precisa saber que a referência de ontem já está velha.</div>
+      </li>
+      <li class="star">
+        <div class="when">Janeiro de 2027</div>
+        <div class="what">A colheita chega e o prêmio do porto encontra o seu fim</div>
+        <div class="desc">Com Mato Grosso em 99,1% plantado na janela, a colheita de uma safra adiantada entra em janeiro. Os R$ 9,93 por saca de prêmio que Paranaguá hoje carrega sobre a paridade existem porque a safra nova não chegou. É o prazo mais concreto desta edição: não é previsão de preço, é aritmética de calendário.</div>
+      </li>
+      <li class="star">
+        <div class="when">1 de janeiro de 2027</div>
+        <div class="what">A cota chinesa zera e volta maior</div>
+        <div class="desc">De 1,106 para 1,128 milhão de toneladas, encerrando a sobretaxa que levava a tarifa a 67%. O gatilho não mudou, mas o mercado agora paga muito menos antecipadamente por ele: o prêmio de dezembro na B3 caiu de 3,88% para 0,92%. Se a reabertura se traduzir em embarque real, quem não vendeu captura; se não, o prêmio que restou também vai.</div>
+      </li>
+      <li>
+        <div class="when">Próximo boletim da Conab</div>
+        <div class="what">Confirmação ou revisão do estoque de milho</div>
+        <div class="desc">O salto de 14,932 para 20,932 milhões de toneladas foi o que derrubou a curva da safrinha. Uma revisão para baixo devolveria parte dos R$ 2,49 perdidos em março/27; uma confirmação consolida o patamar mais baixo. É o único número capaz de mudar a conta da safrinha nas próximas semanas.</div>
+      </li>
+      <li>
+        <div class="when">Duas a três semanas</div>
+        <div class="what">Se os prêmios continuam desinflando</div>
+        <div class="desc">A tese desta edição é que os três prêmios estão desinflando juntos por terem a mesma natureza. A confirmação é simples e não precisa de notícia: se o prêmio do porto da soja seguir abaixo de 6%, o do boi perto de zero e a curva do milho sem recuperar, a leitura se sustenta. Se qualquer um dos três voltar a abrir, eu estava vendo um padrão em três coincidências, e direi isso.</div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sintese">
+      <div class="sec-head"><span class="sec-num">09</span><h2>Síntese</h2></div>
+      <p class="read">Quatro sessões que desmontaram a minha leitura da semana passada. Eu havia dito que preço resistindo à queda do câmbio era preço com piso, e coloquei o teste: firme confirmava demanda doméstica, queda com atraso era câmbio mais lento. <strong>Aconteceu uma terceira coisa</strong>: o câmbio subiu <strong>1,15%</strong> e os preços caíram, soja no porto menos 0,54%, milho menos 1,03%, boi menos 0,13%. Nem uma explicação nem a outra. O que está acontecendo é que os três mercados carregavam prêmios de expectativa de aperto futuro, e <strong>os três estão desinflando ao mesmo tempo</strong>: o prêmio do porto da soja caiu de 7,82% para <strong>6,37%</strong>, o do futuro do boi de 3,88% para <strong>0,92%</strong>, e o março do milho na B3 de R$ 76,10 para <strong>R$ 73,61</strong>. A razão é comum: em todos os três a data do aperto chegou mais perto e o aperto parece menor, com colheita recorde em janeiro, estoque de milho revisto 40,2% para cima e boi no teto da margem de abate. No câmbio, a lua de mel do anúncio da Fazenda durou uma semana: o Ibovespa devolveu <strong>3,32%</strong> dos 6,13% que havia ganho. <strong>O mercado comprou o nome, não o programa.</strong></p>
+
+      <div class="matriz">
+        <div class="mtile">
+          <div class="h">Soja</div>
+          <div class="vb baixa">Prêmio comprimindo rápido</div>
+          <div class="ac">R$ 165,91 com prêmio em 6,37%, menos 1,45 pp na semana</div>
+        </div>
+        <div class="mtile">
+          <div class="h">Milho</div>
+          <div class="vb baixa">Curva ajustando ao estoque</div>
+          <div class="ac">R$ 67,28 e março/27 a R$ 73,61, menos R$ 2,49 desde 18/11</div>
+        </div>
+        <div class="mtile">
+          <div class="h">Boi gordo</div>
+          <div class="vb neutro">Prêmio do futuro quase zerou</div>
+          <div class="ac">R$ 397,70 com dez/26 a apenas 0,92% acima</div>
+        </div>
+        <div class="mtile">
+          <div class="h">Dólar</div>
+          <div class="vb baixa">Devolveu parte da queda</div>
+          <div class="ac">Ptax a 5,6065 e à vista 1,43% acima dela</div>
+        </div>
+      </div>
+
+      <div class="acao">
+        <div class="t">O que fazer com isto</div>
+        <ul>
+          <li><b>Soja 25/26:</b> dos R$ 165,91 de Paranaguá, R$ 9,93 são prêmio sobre a paridade, e esse prêmio existe porque a safra nova não chegou. A conta é quanto do preço de hoje sobrevive a janeiro.</li>
+          <li><b>Safrinha de milho:</b> travar deixou de ser oportunidade e passou a ser defesa. Quem travou março a R$ 76,10 está R$ 2,49 por saca à frente. Quem não travou decide entre aceitar R$ 73,61 ou apostar contra a revisão da Conab, e aposta precisa de tamanho definido.</li>
+          <li><b>Boi pronto:</b> o prêmio de dezembro acabou, restam R$ 3,65 por arroba. Se for travar, o vencimento que ainda paga é março, a R$ 407,70, dez reais acima do físico, com liquidez de 1.243 contratos.</li>
+          <li><b>Câmbio:</b> ida e volta de quase 6% em duas semanas. Num câmbio assim, travar preço vale mais do que acertar direção, porque a direção mudou duas vezes em dez dias úteis.</li>
+          <li><b>Contratos indexados:</b> a Ptax de 03/12 já está 1,43% abaixo do dólar à vista do mesmo dia. Quem fecha negócio no fim da tarde não está recebendo o câmbio da tabela.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nota">
+      <b>Metodologia e limites.</b> Esta é uma edição <b>parcial e declarada como tal</b>: cobre as quatro sessões de 30/11 a 03/12 e é medida sobre o fechamento de 27/11, porque hoje é sexta-feira e os indicadores de 04/12 só saem à tarde. O conector do grafo, que esteve fora do ar na edição anterior, voltou: as dezessete cotações e os cálculos desta edição estão registados, e os valores de 27/11 que ficaram pendentes foram inseridos retroativamente, o que permitiu conferir a base contra a série. As curvas da B3 do boi e do milho vêm do boletim diário de 03/12 indexado no grafo, com ajuste, ajuste anterior e número de contratos por vencimento, e por isso a liquidez aparece ao lado do preço. Os dias 30/11, 01/12 e 02/12 da soja em Paranaguá e os dias 01 e 02/12 de Chicago vêm de boletim registado no grafo como não oficial, porque chegaram por via colada e sem veículo identificado, enquanto 27/11 e 03/12 são de publicação; os gráficos os incluem e a procedência está declarada. O dólar à vista de R$ 5,6864 em 03/12 não entra na série da Ptax porque não é Ptax. Onde duas fontes divergem, as duas são declaradas e nenhuma média é feita. Conteúdo informativo, não constitui recomendação de compra ou venda.
+    </div>
+
+    <div class="fontes">
+      <b>Fontes.</b>
+      CEPEA/ESALQ, indicadores de soja em Paranaguá e no Paraná, milho e boi gordo &middot;
+      B3, boletim diário de 03/12/2026 com as curvas de boi gordo e milho &middot;
+      CME Group, ajuste da soja janeiro/27 &middot;
+      Banco Central do Brasil, Ptax de venda &middot;
+      Conab, revisão do estoque final da safra 26/27 &middot;
+      <a href="https://www.guairanews.com/2026/12/03/soja-trigo-cotacoes-3-dezembro-2026/">Guaíra News</a> (Cepea de soja e trigo de 03/12) &middot;
+      <a href="https://www.guairanews.com/2026/12/03/acucar-cafe-robusta-sobem-arabica-milho-recuam-3-dezembro-2026/">Guaíra News</a> (Cepea do milho de 03/12) &middot;
+      <a href="https://www.guairanews.com/2026/12/03/boi-gordo-suino-caem-frango-estavel-3-dezembro-2026/">Guaíra News</a> (Cepea do boi, suíno e frango de 03/12) &middot;
+      <a href="https://safras.com.br/alta-do-dolar-deflagra-realizacao-de-lucros-no-mercado-de-soja-em-chicago">Safras &amp; Mercado</a> (fechamento de Chicago de 03/12) &middot;
+      <a href="https://www.meusdividendos.com/indicadores/dolar">Meus Dividendos</a> (série da Ptax) &middot;
+      <a href="https://br.advfn.com/jornal/2026/12/mercados-brasil-fechamento-b3-ibovespa-hoje-quinta-3">ADVFN</a> (Ibovespa e dólar de 03/12) &middot;
+      <a href="https://www.moneytimes.com.br/tempo-real-ibovespa-3-12-26-lils-davs/">Money Times</a> (sessão de 03/12) &middot;
+      <a href="https://vitorianews.com.br/mercado-agro-brasil-semanal-robusta-e-suino-caem-e-boi-gordo-sobe">Vitória News</a> (base do Cepea de 27/11)
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <h3>Este informativo é uma amostra do que fazemos todo dia</h3>
+      <p>Dos R$ 165,91 da soja em Paranaguá, R$ 9,93 são prêmio que vai desaparecer com a colheita. No boi, R$ 11,70 por arroba existiram há sete sessões e já não existem. <strong>Saber quanto do preço de hoje é prêmio temporário, e quanto cobre o seu custo, é a conta que decide a sua margem</strong>, e ela depende dos seus números.</p>
+      <p>A RuralIn faz esse cruzamento. Não entregamos relatório, entregamos <strong>a decisão já calculada com os seus dados</strong>, e cuidamos da estrutura administrativa que produz esses dados.</p>
+
+      <div class="servs">
+        <div class="serv">
+          <div class="sh">BPO Gerencial</div>
+          <div class="sb">A sua retaguarda administrativa e financeira operada por nós: <b>conciliação, contas a pagar e receber, fluxo de caixa e fechamento</b>. Você decide, nós mantemos a casa em ordem.</div>
+        </div>
+        <div class="serv">
+          <div class="sh">Software de gestão rural</div>
+          <div class="sb">Sistema próprio, feito para fazenda: <b>custo por talhão, por saca e por arroba, estoque, safra, títulos e NF-e</b>. Sem adaptar planilha de indústria para o campo.</div>
+        </div>
+        <div class="serv">
+          <div class="sh">Inteligência artificial própria</div>
+          <div class="sb">A nossa IA lê o seu custo, o seu endividamento e o mercado ao mesmo tempo, e <b>mostra de onde cada número veio</b>. Nada de resposta sem rastro.</div>
+        </div>
+        <div class="serv">
+          <div class="sh">Terminal Agro</div>
+          <div class="sb">Acompanhamento de mercado em tempo real: <b>CEPEA, B3 com liquidez por vencimento, Chicago, câmbio e paridades</b>, com o seu custo na mesma tela.</div>
+        </div>
+      </div>
+
+      <div class="convite">
+        <p class="cl">Se a pergunta que ficou na sua cabeça foi <b>"quanto do preço de hoje é prêmio que vou perder?"</b>, essa é exatamente a conta que fazemos na primeira conversa, com o seu estoque e o seu custo. Venha conhecer o nosso trabalho.</p>
+        <a class="btn" href="https://ruralin.cloud/">Falar com a RuralIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="cred">
+  <div class="wrap">
+    <p class="assin">Análise e redação</p>
+    <div class="cred-grid">
+      <div>
+        <p class="name">Dr. Sidney Souza</p>
+        <p class="role">Estrategista Econômico do Produtor &middot; Ruralin.AI</p>
+        <p class="desc">Economista do agronegócio. Trabalho para que a decisão de venda do produtor seja tomada com número, não com notícia.</p>
+        <p class="tagit">O preço que importa é o que cobre o seu custo.</p>
+      </div>
+      <div class="contatos">
+        <a href="https://ruralin.cloud/">ruralin.cloud</a><br>
+        contato@ruralin.cloud<br>
+        (64) 9 9226-6886<br>
+        @ruralin.ai
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const vg=(v,d)=>v.toFixed(d).replace('.',',');
+const GRID='rgba(42,54,84,.55)', TXT='#64748b';
+const SUP='#f87171', RES='#34d399';
+const BASE={responsive:true,maintainAspectRatio:false,animation:false,
+  interaction:{mode:'index',intersect:false}};
+
+function spark(id,data,color){
+  new Chart(document.getElementById(id),{type:'line',
+    data:{labels:data.map((_,i)=>i),datasets:[{data,borderColor:color,borderWidth:1.9,
+      pointRadius:0,tension:.25,fill:true,spanGaps:true,
+      backgroundColor:'rgba(255,255,255,.045)'}]},
+    options:{...BASE,plugins:{legend:{display:false},tooltip:{enabled:false}},
+      scales:{x:{display:false},y:{display:false}}}});
+}
+
+function line(id,labels,data,color,fmt,ymin,ymax){
+  new Chart(document.getElementById(id),{type:'line',
+    data:{labels,datasets:[{data,borderColor:color,borderWidth:2.5,
+      pointBackgroundColor:'#0a0e1a',pointBorderColor:color,pointBorderWidth:1.8,
+      pointRadius:3.6,pointHoverRadius:6,tension:.2,fill:true,spanGaps:true,
+      backgroundColor:'rgba(59,130,246,.07)'}]},
+    options:{...BASE,plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:c=>fmt(c.parsed.y)}}},
+      scales:{x:{grid:{display:false},ticks:{color:TXT,font:{size:9.5,family:'JetBrains Mono'},maxRotation:0,autoSkipPadding:9}},
+        y:{beginAtZero:false,min:ymin,max:ymax,grid:{color:GRID},
+          ticks:{color:TXT,font:{size:9.5,family:'JetBrains Mono'},callback:v=>fmt(v)}}}}});
+}
+
+function tech(id,labels,data,color,niveis,fmt,ymin,ymax){
+  const ds=[{label:'Preço',data,borderColor:color,borderWidth:2.5,
+    pointBackgroundColor:'#0a0e1a',pointBorderColor:color,pointBorderWidth:1.6,
+    pointRadius:2.8,pointHoverRadius:6,tension:.15,fill:true,spanGaps:true,
+    backgroundColor:'rgba(255,255,255,.035)',order:0}];
+  niveis.forEach(n=>{
+    ds.push({label:n.lb,data:labels.map(()=>n.v),
+      borderColor:n.t==='r'?RES:SUP,borderWidth:1.6,borderDash:[5,4],
+      pointRadius:0,pointHoverRadius:0,fill:false,tension:0,order:1});
+  });
+  new Chart(document.getElementById(id),{type:'line',data:{labels,datasets:ds},
+    options:{...BASE,plugins:{legend:{display:false},
+      tooltip:{filter:it=>it.datasetIndex===0,
+        callbacks:{label:c=>fmt(c.parsed.y)}}},
+      scales:{x:{grid:{display:false},ticks:{color:TXT,font:{size:8.5,family:'JetBrains Mono'},maxRotation:0,autoSkipPadding:14}},
+        y:{beginAtZero:false,min:ymin,max:ymax,grid:{color:GRID},
+          ticks:{color:TXT,font:{size:9,family:'JetBrains Mono'},callback:v=>fmt(v)}}}}});
+}
+
+function barrasCor(id,labels,data,cores,fmt,ymin,ymax,horiz){
+  new Chart(document.getElementById(id),{type:'bar',
+    data:{labels,datasets:[{data,backgroundColor:cores,borderRadius:4,
+      borderSkipped:false,minBarLength:4,barPercentage:.74,categoryPercentage:.82}]},
+    options:{...BASE,indexAxis:horiz?'y':'x',plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:c=>fmt(horiz?c.parsed.x:c.parsed.y)}}},
+      scales:{x:{grid:{display:!!horiz,color:GRID},
+          ticks:{color:TXT,font:{size:9,family:'JetBrains Mono'},maxRotation:0,autoSkip:false,
+            callback:horiz?(v=>fmt(v)):function(v){const l=this.getLabelForValue(v);return l.length>15?l.slice(0,14)+'.':l;}},
+          min:horiz?ymin:undefined,max:horiz?ymax:undefined},
+        y:{grid:{display:!horiz,color:GRID},
+          beginAtZero:false,min:horiz?undefined:ymin,max:horiz?undefined:ymax,
+          ticks:{color:TXT,font:{size:9.5,family:'JetBrains Mono'},
+            callback:horiz?function(v){return this.getLabelForValue(v);}:(v=>fmt(v))}}}}});
+}
+
+const rs=v=>'R$ '+vg(v,2);
+const pc=v=>vg(v,2)+'%';
+const pt=v=>vg(v,4);
+const us=v=>'US$ '+vg(v,4);
+const ct=v=>vg(v,0)+' contratos';
+const ponto=v=>vg(v/1000,1)+' mil pts';
+
+/* 01 cards */
+spark('skSoja',[166.81,165.10,164.02,166.14,165.91],'#10b981');
+spark('skMilho',[67.98,67.28],'#f59e0b');
+spark('skBoi',[398.20,397.70],'#ef4444');
+spark('skDolar',[5.5430,5.5501,5.5686,5.5912,5.6065],'#3b82f6');
+
+/* 02 os premios */
+barrasCor('cTeste',['16-19 Ptax','16-19 Soja','23-27 Ptax','23-27 Soja','30-03 Ptax','30-03 Soja'],
+  [4.20,3.93,-5.87,-1.11,1.15,-0.54],
+  ['#3b82f6','#10b981','#06b6d4','#34d399','#8b5cf6','#f87171'],pc,-6.5,5);
+
+barrasCor('cPremios',['Soja 27/11','Soja 03/12','Boi 24/11','Boi 03/12'],
+  [7.82,6.37,3.88,0.92],['#34d399','#10b981','#f87171','#ef4444'],pc,0,8.5);
+
+/* 03 cambio e bolsa */
+line('cPtax',['27/11','30/11','01/12','02/12','03/12'],
+  [5.5430,5.5501,5.5686,5.5912,5.6065],'#3b82f6',pt,5.53,5.62);
+
+barrasCor('cIbov',['Ibov 23-27','Ptax 23-27','Ibov 30-03','Ptax 30-03'],
+  [6.13,-5.87,-3.32,1.15],['#10b981','#06b6d4','#ef4444','#8b5cf6'],pc,-7,7);
+
+/* 04 soja */
+line('cSojaChi',['27/11','01/12','02/12','03/12'],
+  [12.66,12.71,12.7325,12.62],'#10b981',us,12.58,12.78);
+
+barrasCor('cSojaBase',['Paranaguá','Paraná','Paridade export.'],
+  [165.91,158.99,155.98],['#10b981','#34d399','#3b82f6'],rs,152,169);
+
+/* 05 milho */
+line('cMilho',['13/11','19/11','27/11','03/12'],
+  [67.34,67.68,67.98,67.28],'#f59e0b',rs,67.0,68.2);
+
+barrasCor('cMilhoQueda',['jan/27 18/11','jan/27 03/12','mar/27 18/11','mar/27 03/12'],
+  [71.35,69.61,76.10,73.61],['#94a3b8','#f59e0b','#94a3b8','#ef4444'],rs,68,77.5);
+
+barrasCor('cMilhoCurva',['jan/27','mar/27','mai/27','jul/27','set/27','nov/27'],
+  [69.61,73.61,73.22,73.23,74.08,76.95],
+  ['#f59e0b','#10b981','#06b6d4','#06b6d4','#8b5cf6','#8b5cf6'],rs,68,78);
+
+/* 06 boi */
+line('cBoi',['30/10','06/11','12/11','18/11','24/11','27/11','03/12'],
+  [389.90,392.70,394.30,395.40,395.45,398.20,397.70],'#ef4444',rs,388,400);
+
+barrasCor('cBoiCurva',['Disponível','dez/26','jan/27','fev/27','mar/27','abr/27','mai/27'],
+  [397.70,401.35,405.75,407.10,407.70,404.80,402.15],
+  ['#ef4444','#f97316','#3b82f6','#06b6d4','#06b6d4','#8b5cf6','#8b5cf6'],rs,395,410);
+
+/* 07 leitura grafica */
+tech('tDolar',['27/11','30/11','01/12','02/12','03/12'],
+  [5.5430,5.5501,5.5686,5.5912,5.6065],'#3b82f6',
+  [{lb:'R 5,6065',v:5.6065,t:'r'},{lb:'S 5,5430',v:5.5430,t:'s'}],pt,5.53,5.62);
+
+tech('tBoi',['30/10','06/11','12/11','18/11','24/11','27/11','03/12'],
+  [389.90,392.70,394.30,395.40,395.45,398.20,397.70],'#ef4444',
+  [{lb:'R 398,20',v:398.20,t:'r'},{lb:'S 389,90',v:389.90,t:'s'}],rs,388,400);
+</script>
+</body>
+</html>
