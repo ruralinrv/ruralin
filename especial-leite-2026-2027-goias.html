@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Especial Leite · 2026 e o que esperar de 2027 · foco em Goiás · Ruralin.AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#090d17;--card:#111827;--card2:#161f33;--bdr:#27324d;--bdr2:#334261;
+    --t1:#f1f5f9;--t2:#97a3b6;--t3:#64748b;
+    --soja:#10b981;--milho:#f59e0b;--boi:#ef4444;--azul:#3b82f6;--ciano:#06b6d4;--roxo:#8b5cf6;
+    --alta:#34d399;--baixa:#f87171;--neutro:#22d3ee;
+    --sup:#f87171;--res:#34d399;
+    --sh:0 10px 30px rgba(0,0,0,.5);
+    --amb:#fbbf24;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--t1);font-family:'Inter',system-ui,sans-serif;line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+  .alta{color:var(--alta)}.baixa{color:var(--baixa)}.neutro{color:var(--neutro)}
+
+  /* ====== cabecalho ====== */
+  header.top{background:radial-gradient(115% 130% at 92% -35%,rgba(59,130,246,.16),transparent 56%),linear-gradient(165deg,#0a0f1d 0%,#121a2f 135%);padding:30px 0 0;border-bottom:1px solid var(--bdr);position:relative}
+  .fita{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bdr);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;margin:0 0 28px}
+  .tk{background:#0b1120;padding:11px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}
+  .tk .n{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tk .v{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;color:#fff;line-height:1.05}
+  .tk .d{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--t2);margin:0 0 15px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+  .eyebrow .pill{background:linear-gradient(135deg,rgba(16,185,129,.13),rgba(59,130,246,.13));border:1px solid rgba(59,130,246,.32);padding:4px 12px;border-radius:50px;font-weight:700;color:#60a5fa;letter-spacing:.11em}
+  .eyebrow span:nth-child(3)::before{content:"· ";color:var(--bdr2)}
+  .htitle{border-left:3px solid var(--amb);padding-left:clamp(14px,3vw,22px)}
+  h1.title{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(28px,5.2vw,49px);line-height:1.02;margin:0 0 14px;letter-spacing:-.015em;color:#fff}
+  h1.title em{font-style:italic;color:var(--amb)}
+  .thesis{font-size:clamp(15px,2.4vw,18px);max-width:66ch;color:var(--t2);margin:0}
+  .thesis b{color:var(--t1);font-weight:600}
+  .periodo{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:9px 26px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--t3);border-top:1px solid var(--bdr);padding:15px 0 24px}
+  .periodo b{color:var(--t1)}
+
+  /* ====== seccoes ====== */
+  section{padding:42px 0}
+  section+section{border-top:1px solid var(--bdr)}
+  .sec-head{display:flex;align-items:flex-start;gap:clamp(12px,2.4vw,20px);margin:0 0 6px}
+  .sec-num{font-family:'Fraunces',serif;font-size:clamp(30px,5vw,42px);font-weight:700;line-height:.86;color:transparent;-webkit-text-stroke:1.3px var(--azul);flex:none;letter-spacing:-.02em}
+  h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(22px,3.5vw,31px);margin:0;letter-spacing:-.015em;line-height:1.08;color:#fff;padding-top:2px}
+  .sec-sub{color:var(--t2);margin:4px 0 24px;font-size:15px;max-width:74ch}
+  .sec-sub b{color:var(--t1)}
+
+  /* ====== cards do placar ====== */
+  .grid-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:17px 16px 14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--acg,var(--azul))}
+  .card .lbl{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--t2);display:flex;justify-content:space-between;gap:6px}
+  .card .lbl .tag{font-size:8.5px;padding:2px 6px;border-radius:50px;background:rgba(255,255,255,.05);border:1px solid var(--bdr);color:var(--t3);white-space:nowrap}
+  .card .val{font-family:'JetBrains Mono',monospace;font-size:23px;font-weight:700;line-height:1;color:#fff}
+  .card .unit{font-size:12px;color:var(--t2);font-weight:400;font-family:'Inter',sans-serif}
+  .card .delta{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600}
+  .spark-wrap{position:relative;height:34px;margin-top:2px}
+  .spark-wrap canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+  .vies{font-size:12px;font-weight:700}
+
+  /* ====== o numero da semana ====== */
+  .hero{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3.6vw,34px);align-items:center;background:linear-gradient(150deg,#0d1424,#18213a);border:1px solid var(--bdr);border-left:3px solid var(--boi);border-radius:0 16px 16px 0;padding:26px clamp(18px,4vw,32px);box-shadow:var(--sh)}
+  .hero .num{font-family:'Fraunces',serif;font-size:clamp(42px,9.5vw,76px);font-weight:600;line-height:.88;color:var(--baixa);letter-spacing:-.025em;white-space:nowrap}
+  .hero .num small{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--t3);margin-top:9px;white-space:normal;font-weight:400}
+  .hero .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--amb);font-weight:700;margin:0 0 9px}
+  .hero p{margin:0 0 10px;font-size:14.8px;color:#cdd6e4}
+  .hero p:last-child{margin-bottom:0}
+  .hero p b{color:#fff}
+
+  /* ====== bloco motor ====== */
+  .driver{background:linear-gradient(135deg,#101827,#19223a);border:1px solid var(--bdr);border-radius:16px;padding:22px clamp(18px,4vw,28px);box-shadow:var(--sh);position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+  .driver::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#f59e0b,#3b82f6)}
+  .driver .big{font-family:'Fraunces',serif;font-size:clamp(24px,5vw,34px);font-weight:600;color:#fff;line-height:1.05;white-space:nowrap}
+  .driver .big small{display:block;font-size:11px;color:var(--amb);letter-spacing:.06em;text-transform:uppercase;margin-top:7px;white-space:normal;font-family:'JetBrains Mono',monospace}
+  .driver p{margin:0;font-size:14.5px;color:var(--t2)}
+  .driver .txt{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .driver p b{color:#fff}
+
+  /* ====== painel de ativo com trilho ====== */
+  .panel{background:var(--card);border:1px solid var(--bdr);border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
+  .panel .ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px clamp(14px,3vw,19px);border-bottom:1px solid var(--bdr);background:rgba(255,255,255,.022)}
+  .panel .ph .pt{font-family:'Fraunces',serif;font-size:19px;font-weight:600;color:#fff;line-height:1.15}
+  .panel .ph .pv{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--t1)}
+  .panel .pb{display:grid;grid-template-columns:172px 1fr}
+  .rail{border-right:1px solid var(--bdr);padding:15px 16px;display:flex;flex-direction:column;gap:13px;background:rgba(0,0,0,.22);min-width:0}
+  .rail .r{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .rail .rl{font-family:'JetBrains Mono',monospace;font-size:8.8px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);line-height:1.35}
+  .rail .rv{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--t1);line-height:1.2}
+  .pbody{padding:16px clamp(14px,3vw,19px) 13px;min-width:0}
+
+  /* ====== graficos ====== */
+  .charts2{display:grid;grid-template-columns:1fr;gap:14px}
+  .chart-card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:15px 15px 11px;box-shadow:var(--sh)}
+  .chart-card .chead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;gap:8px}
+  .chart-card .chead .t{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--t2)}
+  .chart-card .chead .now{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px}
+  .chart-box{position:relative;height:170px}
+  .chart-box.tall{height:212px}
+  .chart-box canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+  .leg-sr{display:flex;gap:14px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--t3);margin-top:8px}
+  .leg-sr span{display:inline-flex;align-items:center;gap:5px}
+  .leg-sr .ln{width:16px;height:0}.leg-sr .lr{border-top:2px dashed var(--res)}.leg-sr .ls{border-top:2px dashed var(--sup)}
+  .leg-sr .sq{width:10px;height:3px;border-radius:2px}
+  .chart-foot{font-size:10px;color:var(--t3);margin:7px 2px 0;font-family:'JetBrains Mono',monospace;line-height:1.5}
+
+  /* ====== texto analitico ====== */
+  .tagline{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#60a5fa;font-weight:700;margin:0 0 7px}
+  .analise p{margin:0 0 12px;font-size:14.5px;color:#cdd6e4}
+  .analise p strong{color:#fff}
+  .analise p:last-child{margin-bottom:0}
+  .niveis{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+  .niveis .n{font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid var(--bdr);border-radius:8px;padding:5px 9px;background:var(--card2);color:var(--t1)}
+  .niveis .n b{display:block;font-size:8.8px;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);font-weight:600;margin-bottom:2px}
+  .cenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+  .cen{border-radius:11px;padding:11px 12px;font-size:12.5px;border:1px solid var(--bdr);background:var(--card2)}
+  .cen h4{margin:0 0 5px;font-size:10.5px;font-family:'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+  .cen p{margin:0;color:var(--t2)}
+  .cen.bull{background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.3)}.cen.bull h4{color:var(--alta)}
+  .cen.base{background:rgba(59,130,246,.09);border-color:rgba(59,130,246,.3)}.cen.base h4{color:#60a5fa}
+  .cen.bear{background:rgba(239,68,68,.09);border-color:rgba(239,68,68,.3)}.cen.bear h4{color:#f87171}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .proc{margin-top:12px;background:var(--card2);border:1px solid var(--bdr);border-radius:9px;padding:9px 12px;font-size:10.5px;color:var(--t3);line-height:1.55}
+  .proc b{color:var(--t2)}
+
+  /* ====== agenda ====== */
+  .agenda{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+  .ag{background:var(--card2);border:1px solid var(--bdr);border-radius:12px;padding:13px 12px;display:flex;flex-direction:column;gap:8px}
+  .ag .d{font-family:'JetBrains Mono',monospace;font-size:9.3px;letter-spacing:.1em;text-transform:uppercase;color:#60a5fa;font-weight:700}
+  .ag .i{font-size:12.5px;color:#cdd6e4;line-height:1.46}
+  .ag .i b{color:#fff}
+  .ag.hot{border-color:rgba(245,158,11,.42);background:rgba(245,158,11,.07)}
+  .ag.hot .d{color:var(--amb)}
+
+  /* ====== sintese ====== */
+  .sintese{background:linear-gradient(135deg,#101827,#19223a);border:1px solid var(--bdr);border-radius:18px;padding:30px clamp(20px,4vw,38px);box-shadow:var(--sh);position:relative;overflow:hidden}
+  .sintese::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#10b981,#3b82f6 50%,#f59e0b)}
+  .sintese h2{color:#fff}
+  .sintese .sec-num{-webkit-text-stroke-color:var(--alta)}
+  .sintese .read{font-size:15.5px;max-width:78ch;color:#cdd6e4}
+  .sintese .read strong{color:var(--amb)}
+  .matriz{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:22px}
+  .mtile{background:rgba(255,255,255,.03);border:1px solid var(--bdr);border-radius:11px;padding:12px}
+  .mtile .h{font-family:'JetBrains Mono',monospace;font-size:9.6px;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+  .mtile .vb{font-weight:800;font-size:14px;margin-bottom:3px}
+  .mtile .ac{font-size:11.5px;color:var(--t2)}
+  .acao{margin-top:22px;border-top:1px solid var(--bdr);padding-top:18px}
+  .acao .t{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--amb);margin-bottom:10px}
+  .acao ul{margin:0;padding-left:18px;font-size:14.5px;color:#cdd6e4}
+  .acao li{margin-bottom:7px}
+
+  /* ====== tabelas ====== */
+  .tabela{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:12px;margin-top:4px}
+  .tabela th{text-align:left;padding:8px 9px;font-size:9.3px;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--bdr);font-weight:600}
+  .tabela th.n,.tabela td.n{text-align:right}
+  .tabela td{padding:8px 9px;border-bottom:1px solid rgba(39,50,77,.55);color:var(--t1)}
+  .tabela tbody tr:nth-child(odd){background:rgba(255,255,255,.018)}
+  .tabela td.rub{font-family:'Inter',sans-serif;font-size:12.5px;color:#cdd6e4}
+  .tabela tr.tot td{border-top:1px solid var(--bdr);border-bottom:none;font-weight:700;color:#fff;background:rgba(59,130,246,.07)}
+  .tbl-wrap{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:14px 15px 6px;box-shadow:var(--sh);overflow-x:auto}
+
+  /* ====== avisos ====== */
+  .ins{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);border-radius:11px;padding:13px 15px;font-size:13.5px;color:#e8d9bd;margin:14px 0 0}
+  .ins b{color:var(--amb)}
+  .errata{background:rgba(239,68,68,.09);border:1px solid rgba(239,68,68,.3);border-radius:11px;padding:14px 16px;font-size:13.5px;color:#f0d4d4;margin:14px 0 0}
+  .errata b{color:#fca5a5}
+  .errata .et{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#f87171;font-weight:700;margin-bottom:7px}
+  .nota{font-size:11.5px;color:var(--t3);background:var(--card2);border:1px solid var(--bdr);border-radius:10px;padding:13px 15px;margin-top:24px;line-height:1.55}
+  .nota b{color:var(--t2)}
+  .fontes{font-size:11.5px;color:var(--t3);line-height:1.78;margin-top:14px}
+  .fontes a{color:var(--t2);text-decoration:none;border-bottom:1px solid rgba(100,116,139,.45)}
+  .fontes b{color:var(--t2)}
+
+  /* ====== apresentacao da ruralin ====== */
+  .cta{background:radial-gradient(130% 150% at 85% -20%,rgba(16,185,129,.17),transparent 58%),linear-gradient(150deg,#0c1322,#161f38);border:1px solid var(--bdr);border-radius:18px;padding:28px clamp(19px,4vw,36px);box-shadow:var(--sh);position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#10b981,#06b6d4 55%,#3b82f6)}
+  .cta h3{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(19px,3vw,26px);margin:0 0 11px;color:#fff;line-height:1.16}
+  .cta p{font-size:14.3px;color:#cdd6e4;margin:0 0 11px;max-width:78ch}
+  .cta p strong{color:#fff}
+  .servs{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:19px 0 0}
+  .serv{background:rgba(255,255,255,.035);border:1px solid var(--bdr);border-radius:12px;padding:13px 12px}
+  .serv .sh{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--alta);font-weight:700;margin-bottom:6px}
+  .serv .sb{font-size:12.4px;color:var(--t2);line-height:1.5}
+  .serv .sb b{color:#fff}
+  .convite{margin-top:20px;border-top:1px solid var(--bdr);padding-top:17px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .convite .cl{font-size:14.3px;color:#cdd6e4;max-width:62ch}
+  .convite .cl b{color:var(--amb)}
+  .btn{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:linear-gradient(135deg,#10b981,#06b6d4);color:#06231c;padding:13px 22px;border-radius:50px;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(16,185,129,.26)}
+
+  /* ====== assinatura ====== */
+  footer.cred{background:#070a12;color:var(--t2);padding:34px 0 28px;border-top:1px solid var(--bdr);position:relative}
+  footer.cred::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#10b981,#3b82f6 50%,#06b6d4)}
+  .cred-grid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+  .cred .name{font-family:'Fraunces',serif;font-size:23px;font-weight:600;color:#fff;margin:0 0 2px}
+  .cred .role{color:#60a5fa;font-weight:600;font-size:13.5px;margin:0}
+  .cred .desc{font-size:13px;color:var(--t2);max-width:52ch;margin:6px 0 0}
+  .cred .tagit{font-family:'Fraunces',serif;font-style:italic;font-size:14.5px;color:var(--alta);margin:12px 0 0}
+  .cred .contatos{font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:2;text-align:right}
+  .cred .contatos a,.cred .contatos .u{color:var(--t1);text-decoration:none;border-bottom:1px solid rgba(59,130,246,.5);display:inline-block}
+  .cred .assin{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#60a5fa;margin-bottom:16px}
+
+  /* ====== utilitarios ====== */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+  @media (max-width:880px){.servs{grid-template-columns:repeat(2,1fr)}.agenda{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:820px){
+    .grid-cards{grid-template-columns:repeat(2,1fr)}
+    .driver{grid-template-columns:1fr;text-align:center}
+    .hero{grid-template-columns:1fr;border-radius:0 14px 14px 0}
+    .hero .num{white-space:normal}
+    .cenarios{grid-template-columns:1fr}
+    .matriz{grid-template-columns:repeat(2,1fr)}
+    .duo,.trio{grid-template-columns:1fr}
+    .panel .pb{grid-template-columns:1fr}
+    .rail{border-right:none;border-bottom:1px solid var(--bdr);flex-direction:row;flex-wrap:wrap;gap:13px 24px}
+  }
+  @media (max-width:620px){
+    .fita{grid-template-columns:repeat(2,1fr)}
+    .tabela{font-size:11px}
+    .tabela th,.tabela td{padding:7px 6px}
+    .tabela td.rub{font-size:11.5px}
+    .tbl-wrap{padding:12px 11px 4px}
+    .tabela.sr th:nth-child(3),.tabela.sr td:nth-child(3),
+    .tabela.sr th:nth-child(5),.tabela.sr td:nth-child(5){display:none}
+    .tabela.wd th:nth-child(4),.tabela.wd td:nth-child(4){display:none}
+    .tabela.cv th:nth-child(4),.tabela.cv td:nth-child(4){display:none}
+  }
+  @media (max-width:520px){
+    .grid-cards{grid-template-columns:1fr}
+    .matriz{grid-template-columns:1fr}
+    .agenda{grid-template-columns:1fr}
+    .cred-grid{flex-direction:column}
+    .cred .contatos{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="fita">
+      <div class="tk"><div class="n">Goiás captado out/26</div><div class="v">2,6552</div><div class="d alta">+38,34% no ano</div></div>
+      <div class="tk"><div class="n">Média Brasil out/26</div><div class="v">2,6227</div><div class="d alta">+29,73% no ano</div></div>
+      <div class="tk"><div class="n">Spot Goiás 1ª q. dez</div><div class="v">2,305</div><div class="d baixa">-7,43% desde out</div></div>
+      <div class="tk"><div class="n">Custo ICPLeite jan a out</div><div class="v">+7,37%</div><div class="d baixa">IPCA +4,10%</div></div>
+    </div>
+    <p class="eyebrow"><span class="pill">Especial Leite</span><span>Retrospectiva de 2026</span><span>Perspectivas para 2027</span></p>
+    <div class="htitle">
+      <h1 class="title">O ano em que o leite de Goiás <em>deixou de ser barato</em></h1>
+      <p class="thesis">Goiás entrou 2026 pagando 5,06% abaixo da média nacional e saiu de agosto pagando 2,85% acima. Foi a maior valorização estadual do país até o pico. Depois veio a correção, e dos 54,70% de alta sobraram <b>38,34%</b>. Para 2027 o mercado projeta preço subindo entre 3,1% e 4,9%, e ração subindo 19,8% no primeiro semestre. <b>A conta do ano que vem não se resolve no preço do leite, resolve-se no custo do cocho.</b></p>
+    </div>
+    <div class="periodo">
+      <span>Série Cepea <b>jan a out/2026</b></span>
+      <span>Spot MilkPoint <b>até 02/12/2026</b></span>
+      <span>Projeções <b>2027</b></span>
+      <span>Edição <b>15/12/2026</b></span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>O ano em números</h2></div>
+    <p class="sec-sub">O Cepea divulga o preço do mês com dois meses de atraso, por isso <b>o último captado publicado até hoje é o de outubro</b>. Novembro sai no início de janeiro e dezembro no início de fevereiro. Tudo o que se diz aqui sobre o fim de 2026 vem do mercado spot, que anda à frente.</p>
+
+    <div class="grid-cards">
+      <div class="card" style="--acg:linear-gradient(135deg,#10b981,#34d399)">
+        <div class="lbl"><span>Goiás, captado</span><span class="tag">Cepea</span></div>
+        <div class="val">2,6552 <span class="unit">R$/L</span></div>
+        <div class="delta alta">+38,34% no ano</div>
+        <div class="spark-wrap"><canvas id="skGO"></canvas></div>
+        <div class="vies alta">Pico em agosto, R$ 2,9692</div>
+      </div>
+      <div class="card" style="--acg:linear-gradient(135deg,#3b82f6,#06b6d4)">
+        <div class="lbl"><span>Média Brasil</span><span class="tag">Cepea</span></div>
+        <div class="val">2,6227 <span class="unit">R$/L</span></div>
+        <div class="delta alta">+29,73% no ano</div>
+        <div class="spark-wrap"><canvas id="skBR"></canvas></div>
+        <div class="vies baixa">-9,15% desde o pico</div>
+      </div>
+      <div class="card" style="--acg:linear-gradient(135deg,#f59e0b,#fbbf24)">
+        <div class="lbl"><span>Spot Goiás</span><span class="tag">MilkPoint</span></div>
+        <div class="val">2,305 <span class="unit">R$/L</span></div>
+        <div class="delta baixa">-7,43% em sete semanas</div>
+        <div class="spark-wrap"><canvas id="skSpot"></canvas></div>
+        <div class="vies baixa">Antecipa o captado</div>
+      </div>
+      <div class="card" style="--acg:linear-gradient(135deg,#ef4444,#f97316)">
+        <div class="lbl"><span>Custo ICPLeite</span><span class="tag">Embrapa</span></div>
+        <div class="val">+7,37% <span class="unit">jan a out</span></div>
+        <div class="delta baixa">IPCA no período: +4,10%</div>
+        <div class="spark-wrap"><canvas id="skCusto"></canvas></div>
+        <div class="vies baixa">Concentrado +12,67% em 4 meses</div>
+      </div>
+    </div>
+
+    <div class="chart-card" style="margin-top:15px">
+      <div class="chead"><span class="t">Leite captado em 2026, R$ por litro</span><span class="now alta">Subiu até agosto, caiu desde</span></div>
+      <div class="chart-box tall"><canvas id="cAno"></canvas></div>
+      <div class="leg-sr">
+        <span><i class="sq" style="background:#10b981"></i> Goiás</span>
+        <span><i class="sq" style="background:#8b5cf6"></i> Minas Gerais</span>
+        <span><i class="sq" style="background:#3b82f6"></i> Média Brasil</span>
+      </div>
+      <p class="chart-foot">Cepea/Esalq-USP, leite captado, janeiro a outubro de 2026. Valores nominais, sem deflação pelo IPCA.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>O número do ano</h2></div>
+    <p class="sec-sub">A manchete de 2026 foi 54,70%. O número que importa é outro.</p>
+
+    <div class="hero">
+      <div class="num">+38,34%<small>Leite captado em Goiás, janeiro a outubro de 2026</small></div>
+      <div>
+        <p class="k">O que sobrou da alta</p>
+        <p>Goiás saiu de <b>R$ 1,9193</b> em janeiro, subiu até <b>R$ 2,9692</b> em agosto e fechou outubro em <b>R$ 2,6552</b>. A alta de 54,70% até o pico foi real e foi a maior do país. Mas em dois meses o estado devolveu <b>10,58%</b>, e o que de facto ficou no bolso do produtor no ano foi 38,34%.</p>
+        <p>A diferença não é detalhe de redação. <b>Quem fez o orçamento de 2027 com o preço de agosto está a planejar com um preço que já não existe há dois meses</b>, e com um preço que o mercado spot indica que ainda vai cair mais.</p>
+      </div>
+    </div>
+
+    <div class="errata" style="margin-top:16px">
+      <div class="et">Armadilha de leitura, já apanhada em novembro</div>
+      <b>A tabela agregadora que republica os dados do Cepea publicou, em 03/11/2026, uma linha nova com os valores de agosto repetidos em todos os estados e variação de 0,00%.</b> Por causa disso, a linha publicada em 01/12/2026 traz valores de outubro mas <b>variações calculadas contra agosto</b>, não contra setembro. É de lá que saem os "-10,58%" de Goiás e os "-9,15%" do Brasil, que são quedas de dois meses e não do mês. A queda de setembro para outubro em Goiás foi de <b>4,78%</b>. Este informativo usa a série mês a mês e não a variação da tabela, exatamente como recomendámos em 10/11.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>A virada estrutural: de praça de desconto a praça de prêmio</h2></div>
+    <p class="sec-sub">Esta é a parte do ano que não se desfaz com uma queda de dois meses, e é a mais importante para quem decide onde investir em bacia leiteira.</p>
+
+    <div class="panel">
+      <div class="ph"><span class="pt">Goiás contra a média nacional, e Minas contra Goiás</span><span class="pv alta">Prêmio de Goiás em out: +1,24%</span></div>
+      <div class="pb">
+        <div class="rail">
+          <div class="r"><span class="rl">Goiás em janeiro</span><span class="rv baixa">-5,06%</span></div>
+          <div class="r"><span class="rl">Goiás no pico, ago</span><span class="rv alta">+2,85%</span></div>
+          <div class="r"><span class="rl">Goiás em outubro</span><span class="rv alta">+1,24%</span></div>
+          <div class="r"><span class="rl">Minas sobre GO, jan</span><span class="rv">+7,50%</span></div>
+          <div class="r"><span class="rl">Minas sobre GO, out</span><span class="rv">+2,06%</span></div>
+        </div>
+        <div class="pbody">
+          <div class="chart-box tall"><canvas id="cPremio"></canvas></div>
+          <div class="leg-sr">
+            <span><i class="sq" style="background:#10b981"></i> Prêmio de Goiás sobre a Média Brasil</span>
+            <span><i class="sq" style="background:#8b5cf6"></i> Vantagem de Minas sobre Goiás</span>
+          </div>
+          <p class="chart-foot">Cálculo RuralIn sobre a série Cepea do leite captado, janeiro a outubro de 2026.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="analise" style="margin-top:18px">
+      <p class="tagline">O que mudou e por quê importa</p>
+      <p><strong>Goiás cruzou a linha em junho.</strong> Até maio o estado pagava abaixo da média nacional, como sempre pagou. Em junho passou a pagar acima, e ficou acima até outubro. Isso não é oscilação de um mês: são cinco meses seguidos do lado de cima.</p>
+      <p><strong>A vantagem de Minas encolheu dois terços.</strong> Em janeiro o produtor mineiro recebia 7,50% a mais que o goiano. Em outubro, 2,06%. Essa diferença é a que historicamente justificava pagar mais caro por terra e por quota em Minas. <strong>Com 2,06% de diferença, a conta de arrendamento e de compra de área leiteira entre os dois estados tem de ser refeita</strong>, e quem decidiu com os números de 2024 decidiu com um mercado que já não existe.</p>
+      <p><strong>Por que Goiás virou.</strong> O estado tem escala de grão no próprio quintal, o que barateia o concentrado, e ganhou capacidade de processamento. Rio Verde cresceu 17% em um ano e passou de quarto para segundo maior produtor do estado. Quando a indústria instala capacidade, ela disputa matéria-prima, e disputa de indústria é o que levanta preço de praça.</p>
+      <p><strong>A ressalva honesta.</strong> O prêmio encolheu de 2,85% em agosto para 1,24% em outubro. Ele sobreviveu à correção, mas sobreviveu menor. Se a oferta nacional crescer em 2027 como as projeções indicam, a disputa afrouxa e o prêmio é a primeira coisa que o mercado tira.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>O ranking do ano, e por que Goiás perdeu a liderança no fim</h2></div>
+    <p class="sec-sub">As praças que mais subiram no ciclo de alta foram as mesmas que mais devolveram na virada. É um padrão, não um acaso.</p>
+
+    <div class="duo">
+      <div class="chart-card">
+        <div class="chead"><span class="t">Alta no ano, janeiro a outubro</span><span class="now alta">Bahia passou à frente</span></div>
+        <div class="chart-box tall"><canvas id="cEstados"></canvas></div>
+        <p class="chart-foot">Cepea, leite captado, variação nominal de janeiro a outubro de 2026 por estado.</p>
+      </div>
+      <div class="chart-card">
+        <div class="chead"><span class="t">Queda desde o pico de agosto</span><span class="now baixa">GO e MG lideram a devolução</span></div>
+        <div class="chart-box tall"><canvas id="cQueda"></canvas></div>
+        <p class="chart-foot">Cepea, leite captado, variação de agosto a outubro de 2026 por estado.</p>
+      </div>
+    </div>
+
+    <div class="analise" style="margin-top:18px">
+      <p><strong>Até agosto, Goiás era o campeão do ano com folga:</strong> 54,70% contra 42,80% da média nacional e 47,56% de Minas. Em outubro, com 38,34%, Goiás foi ultrapassado pela Bahia, que subiu 40,06%. A Bahia não subiu mais: ela simplesmente <strong>não caiu</strong>, e até avançou 0,82% desde agosto, enquanto todos os outros estados recuaram.</p>
+      <p><strong>A lição prática disso.</strong> Volatilidade alta corta nos dois sentidos. Goiás tem hoje um mercado mais líquido e mais disputado do que tinha há três anos, e isso é bom, mas significa também que o preço goiano responde mais rápido quando o Brasil inteiro vira. <strong>Para a gestão de uma fazenda em Goiás, isso muda a política de contrato</strong>: num mercado que sobe e desce com amplitude maior, contrato com reajuste trimestral protege mais do que preço livre.</p>
+      <div class="ins"><b>Comparação que vale a pena guardar.</b> Do pico até outubro, Goiás perdeu R$ 0,3140 por litro. Numa fazenda que entrega 10 mil litros por dia, isso é <b>R$ 94.200 por mês de receita a menos</b>, com o mesmo rebanho, o mesmo cocho e a mesma folha de pagamento.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>A tesoura do segundo semestre</h2></div>
+    <p class="sec-sub">O preço caiu e o custo subiu ao mesmo tempo. É a soma das duas pontas que explica por que a sensação de aperto é maior do que a queda do preço sugere.</p>
+
+    <div class="driver">
+      <div class="big">-13,83%<small>Relação preço/custo, julho a outubro</small></div>
+      <div class="txt">
+        <p>Entre julho e outubro o preço recebido pela Média Brasil caiu <b>8,81%</b> e o custo de produção medido pelo ICPLeite subiu <b>5,83%</b>. A combinação tirou <b>13,83%</b> da relação entre receita e custo em quatro meses.</p>
+        <p>No ano inteiro, o custo subiu <b>7,37%</b> contra um IPCA de <b>4,10%</b>. <b>Produzir leite ficou mais caro que viver</b>, e a conta de quem produz piorou mais do que a de quem consome.</p>
+      </div>
+    </div>
+
+    <div class="duo" style="margin-top:14px">
+      <div class="chart-card">
+        <div class="chead"><span class="t">As duas pontas, julho a outubro</span><span class="now baixa">Tesoura de 14,6 pontos</span></div>
+        <div class="chart-box"><canvas id="cTesoura"></canvas></div>
+        <p class="chart-foot">Preço: Cepea Média Brasil. Custo: ICPLeite/Embrapa, apurado em propriedades de Minas Gerais e usado aqui como referência, não como medida direta de Goiás.</p>
+      </div>
+      <div class="analise">
+        <p class="tagline">Onde o custo subiu</p>
+        <p><strong>Concentrado é o vilão e tem nome.</strong> Subiu 1,72% só em outubro e <strong>12,67% em quatro meses</strong>. Minerais, sanidade e reprodução passaram de dois dígitos no acumulado do ano. Mão de obra também subiu de forma expressiva.</p>
+        <p><strong>O que aliviou.</strong> Energia e combustível recuaram em outubro, com gasolina e energia elétrica puxando a queda. Volumosos ficaram mais baratos com o fim da entressafra. São alívios reais, mas são as rubricas de menor peso.</p>
+        <p><strong>Em doze meses</strong> o ICPLeite acumula 7,81% contra 4,63% do IPCA. O descolamento não é de um mês, é de um ano inteiro, e é por isso que ele aparece agora no caixa e não antes: enquanto o preço subia 54%, o custo subindo 7% não doía.</p>
+        <p><strong>A relação de troca conta a mesma história por outro ângulo.</strong> Em 06/11 eram precisos 27,72 litros de leite para comprar uma saca de milho. Na primeira quinzena de dezembro são <strong>28,79 litros</strong>. Piorou 3,86% em cinco semanas, e piorou pelas duas pontas: o leite caiu e o milho quase não cedeu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Por que o preço virou: oferta, importação e demanda</h2></div>
+    <p class="sec-sub">Três forças empurraram o preço para baixo no segundo semestre, e nenhuma delas é passageira.</p>
+
+    <div class="duo">
+      <div class="chart-card">
+        <div class="chead"><span class="t">Comércio exterior de lácteos, outubro/26</span><span class="now baixa">Déficit de 263,1 Mi L</span></div>
+        <div class="chart-box"><canvas id="cComex"></canvas></div>
+        <p class="chart-foot">Secex, em equivalente-leite, outubro de 2026. Importações cresceram 7,65% sobre setembro.</p>
+      </div>
+      <div class="analise">
+        <p class="tagline">As três forças</p>
+        <p><strong>1. Oferta recuperada.</strong> O ICAP-L, que mede a captação, ficou praticamente estável de setembro para outubro, com recuo de apenas 0,04%. Depois de um primeiro semestre de captação recorde, há leite suficiente na praça e o comprador sabe disso.</p>
+        <p><strong>2. Importação como teto.</strong> O Brasil importou <strong>268,7 milhões de litros</strong> em equivalente-leite em outubro, 7,65% acima de setembro, e exportou <strong>5,58 milhões</strong>. As exportações equivalem a <strong>2,08% do que entrou</strong>. Enquanto o produto do Mercosul chegar mais barato, ele define o preço máximo que a indústria aceita pagar no mercado interno, independentemente do custo de produção brasileiro.</p>
+        <p><strong>3. Demanda travada.</strong> As vendas de lácteos desaceleraram de um crescimento de até 10% no início de 2025 para uma prévia de 0,7% em outubro de 2026. Os estoques de muçarela chegaram a 18,1 dias em outubro e o índice de suficiência de leite ficou em -1,0%, ou seja, menos escassez de matéria-prima. Indústria com estoque e sem venda não disputa leite.</p>
+      </div>
+    </div>
+
+    <div class="proc"><b>Sobre o antidumping.</b> A investigação apurou margem de dumping de 60% no leite em pó argentino e o direito foi reconhecido, mas a aplicação da medida continua a ser decisão política, não técnica. Este informativo não assume nenhum desfecho: trata a importação como teto enquanto ela estiver a entrar nos volumes atuais, e revê a tese no dia em que a medida for aplicada ou arquivada.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Goiás no mapa: onde o leite é produzido</h2></div>
+    <p class="sec-sub">O preço é só metade da história. A outra metade é o que está a acontecer com o volume, e o volume em Goiás caiu no ano em que o preço subiu.</p>
+
+    <div class="duo">
+      <div class="chart-card">
+        <div class="chead"><span class="t">Leite industrializado em Goiás, 2º trimestre</span><span class="now baixa">-6,8% em um ano</span></div>
+        <div class="chart-box"><canvas id="cGoiasVol"></canvas></div>
+        <p class="chart-foot">IBGE, Pesquisa Trimestral do Leite, segundo trimestre, em milhões de litros. Divulgado pela Seapa Goiás no Agro em Dados.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tabela wd">
+          <thead><tr><th>Goiás na pecuária leiteira</th><th class="n">Valor</th><th class="n">Ref.</th><th class="n">Fonte</th></tr></thead>
+          <tbody>
+            <tr><td class="rub">Produção do estado</td><td class="n">2,91 bi L</td><td class="n">2025</td><td class="n">IBGE PPM</td></tr>
+            <tr><td class="rub">Posição entre estados</td><td class="n">5º</td><td class="n">2025</td><td class="n">IBGE PPM</td></tr>
+            <tr><td class="rub">Participação nacional</td><td class="n">7,9%</td><td class="n">2025</td><td class="n">IBGE PPM</td></tr>
+            <tr><td class="rub">Orizona, líder estadual</td><td class="n">138,0 Mi L</td><td class="n">2025</td><td class="n">IBGE PPM</td></tr>
+            <tr><td class="rub">Rio Verde, 2º do estado</td><td class="n">93,1 Mi L</td><td class="n">2025</td><td class="n">IBGE PPM</td></tr>
+            <tr class="tot"><td class="rub">VBP do leite em Goiás</td><td class="n">R$ 5,6 bi</td><td class="n">2026</td><td class="n">Seapa GO</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="analise" style="margin-top:18px">
+      <p class="tagline">Leitura</p>
+      <p><strong>O volume caiu enquanto o preço subia.</strong> No segundo trimestre de 2026 Goiás industrializou <strong>535 milhões de litros</strong>, contra 573,8 milhões no mesmo trimestre de 2025. São <strong>6,8% a menos</strong> no ano em que o preço bateu recorde. Isso diz que a alta de 2026 não foi puxada por demanda nova: foi puxada por falta de leite.</p>
+      <p><strong>Orizona é a história que ninguém conta.</strong> Um município de cerca de 16 mil habitantes produz 138 milhões de litros por ano, cresceu 10,8% em um ano e é hoje o <strong>7º maior produtor de leite do Brasil</strong>, à frente de praças tradicionais do Paraná e de Pernambuco. Lidera Goiás desde 2018.</p>
+      <p><strong>Rio Verde é a história que interessa a esta casa.</strong> Produziu 93,1 milhões de litros em 2025, alta de <strong>17%</strong>, cerca de 13,6 milhões de litros a mais que em 2024, e saltou da quarta para a segunda posição no estado. Foi o maior crescimento percentual entre os principais produtores goianos. A combinação de grão barato na porta, capacidade de processamento e gestão é exatamente a que sustenta prêmio de praça.</p>
+      <p><strong>E o que Goiás não é.</strong> Goiás não exporta leite. De janeiro a julho o estado exportou pouco mais de um milhão de dólares em lácteos. <strong>Goiás abastece o Brasil</strong>, e por isso o que decide o preço goiano é a demanda interna e a importação, não o mercado internacional.</p>
+      <div class="proc"><b>Divergência declarada.</b> Uma fonte apresenta os 535 milhões de litros do 2º trimestre como "leite captado", com Goiás em 6º lugar nacional e 8,1% do total; outra apresenta o mesmo número como "leite industrializado", com queda de 6,8%. A posição de Goiás entre os estados também aparece como 5ª na PPM anual de 2025 e como 6ª na pesquisa trimestral. São recortes diferentes do IBGE, produção anual contra industrialização trimestral, e este informativo mantém os dois rótulos separados em vez de unificá-los.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Leitura gráfica e níveis</h2></div>
+    <p class="sec-sub">Os níveis abaixo são patamares que o preço de facto praticou na série mensal de 2026, com o mês de formação ao lado. Não há projeção nem retração.</p>
+
+    <div class="duo">
+      <div class="chart-card">
+        <div class="chead"><span class="t">Goiás captado, série mensal 2026</span><span class="now alta">2,6552</span></div>
+        <div class="chart-box tall"><canvas id="tGO"></canvas></div>
+        <div class="leg-sr"><span><i class="ln lr"></i> Topo 2,9692 · ago</span><span><i class="ln ls"></i> Patamar 2,5894 · abr</span></div>
+      </div>
+      <div class="chart-card">
+        <div class="chead"><span class="t">Spot de Goiás, o indicador que anda à frente</span><span class="now baixa">2,305</span></div>
+        <div class="chart-box tall"><canvas id="cSpot"></canvas></div>
+        <p class="chart-foot">MilkPoint, leite spot de Goiás, 16/10, 04/11 e 02/12 de 2026. NÃO OFICIAL: é preço de balcão, não índice apurado.</p>
+      </div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:14px">
+      <table class="tabela sr">
+        <thead><tr><th>Série</th><th class="n">Último</th><th class="n">Topo do ano</th><th class="n">Patamar abaixo</th><th class="n">Dist. ao patamar</th></tr></thead>
+        <tbody>
+          <tr><td class="rub">Goiás captado</td><td class="n">2,6552 <span style="color:var(--t3)">out</span></td><td class="n">2,9692 <span style="color:var(--t3)">ago</span></td><td class="n">2,5894 <span style="color:var(--t3)">abr</span></td><td class="n baixa">2,54%</td></tr>
+          <tr><td class="rub">Minas captado</td><td class="n">2,7100 <span style="color:var(--t3)">out</span></td><td class="n">3,0446 <span style="color:var(--t3)">ago</span></td><td class="n">2,7534 <span style="color:var(--t3)">abr</span></td><td class="n baixa">já abaixo</td></tr>
+          <tr><td class="rub">Média Brasil</td><td class="n">2,6227 <span style="color:var(--t3)">out</span></td><td class="n">2,8869 <span style="color:var(--t3)">ago</span></td><td class="n">2,6584 <span style="color:var(--t3)">abr</span></td><td class="n baixa">já abaixo</td></tr>
+          <tr class="tot"><td class="rub">Spot Goiás</td><td class="n">2,305 <span style="color:var(--t3)">dez</span></td><td class="n">2,490 <span style="color:var(--t3)">out</span></td><td class="n">sem patamar</td><td class="n baixa">mínima da série</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="analise" style="margin-top:16px">
+      <p class="tagline">O que os gráficos dizem</p>
+      <p><strong>Goiás está a 2,54% do patamar de abril.</strong> Depois de oito meses de alta e dois de queda, o captado de outubro está apenas R$ 0,0658 acima do nível de abril. Todo o ganho de maio a agosto já foi devolvido, exceto essa margem fina. <strong>Minas e a Média Brasil já perderam o patamar de abril</strong>: Minas fechou outubro abaixo dos R$ 2,7534 de abril, e o Brasil abaixo dos R$ 2,6584.</p>
+      <p><strong>O spot não deu sinal de fundo.</strong> Caiu nas três leituras disponíveis, de R$ 2,490 em 16/10 para R$ 2,305 em 02/12, um recuo de <strong>7,43% em sete semanas</strong>. A única boa notícia é o ritmo: a última quinzena recuou apenas R$ 0,011, contra R$ 0,081 e R$ 0,104 das anteriores. <strong>A queda está a perder força, mas ainda é queda</strong>, e no Rio Grande do Sul o spot já subiu R$ 0,059.</p>
+      <p><strong>Por que olhar o spot e não o captado.</strong> O spot é negociado hoje e o captado é publicado dois meses depois. O spot de dezembro é o melhor sinal disponível sobre o que o Cepea vai publicar em fevereiro. Com o spot de Goiás a R$ 2,305 e caindo, <strong>a hipótese de trabalho para o captado de dezembro e janeiro é de novo recuo</strong>, não de recuperação.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">09</span><h2>O que esperar de 2027</h2></div>
+    <p class="sec-sub">Três casas projetaram o ano. Elas concordam no essencial e divergem no tamanho, e a divergência está toda do lado da oferta.</p>
+
+    <div class="tbl-wrap">
+      <table class="tabela cv">
+        <thead><tr><th>Projeção para 2027</th><th class="n">Número</th><th class="n">Fonte</th><th class="n">Data</th></tr></thead>
+        <tbody>
+          <tr><td class="rub">Produção nacional de leite</td><td class="n">+1,0%</td><td class="n">Rabobank</td><td class="n">06/11/2026</td></tr>
+          <tr><td class="rub">Produção nacional de leite</td><td class="n">+1,9%</td><td class="n">USDA</td><td class="n">29/10/2026</td></tr>
+          <tr><td class="rub">Rebanho em lactação</td><td class="n">16,2 para 15,9 Mi</td><td class="n">USDA</td><td class="n">29/10/2026</td></tr>
+          <tr><td class="rub">Preço ao produtor, cenário 1</td><td class="n">+3,1%</td><td class="n">MilkPoint</td><td class="n">28/10/2026</td></tr>
+          <tr><td class="rub">Preço ao produtor, cenário 2</td><td class="n">+4,9%</td><td class="n">MilkPoint</td><td class="n">28/10/2026</td></tr>
+          <tr><td class="rub">Oferta global</td><td class="n">+1,7% para +0,3%</td><td class="n">Rabobank</td><td class="n">06/11/2026</td></tr>
+          <tr class="tot"><td class="rub">Ração, primeiro semestre</td><td class="n">+19,8%</td><td class="n">MilkPoint</td><td class="n">28/10/2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-card" style="margin-top:14px">
+      <div class="chead"><span class="t">As projeções lado a lado, em percentagem</span><span class="now baixa">A ração destoa de tudo</span></div>
+      <div class="chart-box tall"><canvas id="c2027"></canvas></div>
+      <p class="chart-foot">Produção: Rabobank e USDA. Preço e ração: Valter Galan, MilkPoint Ventures, Dairy Vision 2026. A ração é projeção de primeiro semestre, os demais são do ano.</p>
+    </div>
+
+    <div class="analise" style="margin-top:18px">
+      <p class="tagline">Onde concordam</p>
+      <p><strong>Mais leite, com menos vacas.</strong> O USDA projeta produção de 26,7 milhões de toneladas em 2027, alta de 1,9% sobre os 26,2 milhões estimados para 2026, com o rebanho em lactação caindo de 16,2 para 15,9 milhões de cabeças. Isso só fecha com ganho de produtividade por animal. O Rabobank é mais conservador, +1%, numa faixa que vai de estabilidade a +2%. Em qualquer dos casos, <strong>é mais oferta num mercado que já está com oferta confortável</strong>.</p>
+      <p><strong>Preço começa melhor e não termina melhor.</strong> O Rabobank espera que 2027 comece acima do patamar do início de 2026, com cotações firmes no primeiro semestre e pressão sazonal quando a oferta crescer. Não espera queda abrupta como a de 2025 para 2026. O MilkPoint projeta alta de 3,1% ou 4,9% no ano, conforme a importação recue mais ou menos.</p>
+      <p><strong>Importação continua.</strong> O Rabobank projeta volumes semelhantes aos de 2026, considerando a sua projeção cambial. O MilkPoint espera que percam força gradualmente. Nenhum dos dois projeta desaparecimento, e nenhum dos dois assume aplicação do antidumping.</p>
+      <p><strong>Demanda não resgata ninguém.</strong> Consumo seguirá limitado por endividamento das famílias e inflação de alimentos. Juros menores e emprego estável podem ajudar, mas sem recuperação sustentável dos volumes.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">10</span><h2>A conta de 2027</h2></div>
+    <p class="sec-sub">Se houvesse um só número para levar deste informativo para o orçamento do ano que vem, seria este.</p>
+
+    <div class="hero">
+      <div class="num">4,04x<small>Quanto a ração sobe a mais que o leite, no melhor cenário de 2027</small></div>
+      <div>
+        <p class="k">O descompasso</p>
+        <p>A mesma apresentação que projeta o preço do leite subindo <b>4,9%</b> em 2027 no cenário mais favorável projeta a ração subindo <b>19,8%</b> já no primeiro semestre. A ração sobe <b>quatro vezes mais</b> que o leite. No cenário menos favorável, de alta de 3,1% no preço, a proporção vai a <b>6,39 vezes</b>.</p>
+        <p><b>É por isso que 2027 não se ganha no preço.</b> Uma alta de 4,9% sobre o captado de outubro levaria Goiás a cerca de R$ 2,7854 por litro, abaixo do que o estado recebeu em julho e agosto deste ano. O que define a margem de 2027 é o custo do cocho, e o custo do cocho ainda pode ser travado hoje.</p>
+      </div>
+    </div>
+
+    <div class="ins" style="margin-top:16px"><b>A assimetria do momento.</b> O preço do leite de 2027 não se controla: depende de importação, de câmbio, de demanda e de uma decisão política sobre antidumping. <b>O custo do concentrado de 2027 controla-se hoje</b>, com milho de março na B3 a R$ 73,46 por saca e um spread aberto que o mercado está a pagar. Entre duas variáveis, trabalhe na que responde.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">11</span><h2>Cenários e o que fazer</h2></div>
+    <p class="sec-sub">Três caminhos para o leite em Goiás em 2027, com o gatilho que define cada um.</p>
+
+    <div class="cenarios">
+      <div class="cen bull"><h4><i class="dot" style="background:#34d399"></i>Alta</h4><p>Antidumping aplicado sobre o leite em pó do Mercosul e produção nacional crescendo no piso da faixa, estabilidade em vez de +2%. O teto da importação sai e o captado de Goiás volta à casa de R$ 2,95. Depende de decisão política, não de mercado.</p></div>
+      <div class="cen base"><h4><i class="dot" style="background:#60a5fa"></i>Base</h4><p>Captado de Goiás entre R$ 2,55 e R$ 2,80 no ano, começando o primeiro trimestre perto da mínima e recuperando na entressafra. Prêmio sobre a média nacional sobrevive mas encolhe para perto de zero. Ração sobe e a margem fecha pelo custo.</p></div>
+      <div class="cen bear"><h4><i class="dot" style="background:#f87171"></i>Baixa</h4><p>Produção nacional no topo da faixa, importação mantida e demanda sem reação. Goiás perde o patamar de R$ 2,5894 de abril e volta a ser praça de desconto. Com ração a +19,8%, é o cenário em que fazenda de margem apertada sai da atividade.</p></div>
+    </div>
+
+    <div class="acao" style="margin-top:22px;border-top:1px solid var(--bdr);padding-top:18px">
+      <div class="t">O que fazer entre agora e março</div>
+      <ul>
+        <li><strong>Travar o concentrado do primeiro semestre de 2027.</strong> É a única das duas pontas da tesoura que está sob controle do produtor. Com projeção de +19,8% na ração e o milho de março ainda negociável, cada saca travada agora é margem defendida depois.</li>
+        <li><strong>Renegociar contrato com a indústria usando o spot, não o captado.</strong> O Cepea de dezembro só sai em fevereiro. Quem negociar com o número de outubro está a negociar com dois meses de atraso num mercado em queda. O spot de Goiás a R$ 2,305 é o preço real da conversa de hoje.</li>
+        <li><strong>Refazer o orçamento de 2027 com preço entre R$ 2,55 e R$ 2,80, não com o preço de agosto.</strong> E testar o caixa no cenário de baixa, com R$ 2,45. Orçamento que só fecha no cenário bom não é orçamento, é expectativa.</li>
+        <li><strong>Rever decisão pendente de terra ou arrendamento entre Goiás e Minas.</strong> A diferença caiu de 7,50% para 2,06% em dez meses. Qualquer conta feita com o diferencial antigo está errada.</li>
+        <li><strong>Medir produtividade por vaca, não por cabeça.</strong> O USDA projeta mais leite com menos vacas: o ganho de 2027 é de eficiência, não de escala. Fazenda que crescer rebanho sem crescer litro por animal vai crescer custo mais rápido que receita.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sintese">
+      <div class="sec-head"><span class="sec-num">12</span><h2>Síntese</h2></div>
+      <p class="read">2026 foi, para Goiás, o melhor ano de preço de leite em muito tempo e ao mesmo tempo um ano de produção menor. O estado ganhou algo que não se perde num trimestre, <strong>deixou de ser praça de desconto</strong>, e ganhou algo que se perde, um preço de R$ 2,9692 que já não existe. A conta de 2027 não se faz com a lembrança de agosto: faz-se com R$ 2,6552 caindo, com ração projetada a +19,8% e com uma importação que continua a servir de teto. <strong>O produtor goiano terminou 2026 melhor posicionado e com menos margem.</strong> As duas coisas são verdade ao mesmo tempo, e é a segunda que decide o que fazer em janeiro.</p>
+
+      <div class="matriz">
+        <div class="mtile"><div class="h">Preço</div><div class="vb baixa">Caindo desde agosto</div><div class="ac">R$ 2,6552 em outubro, spot a R$ 2,305 e sem sinal de fundo.</div></div>
+        <div class="mtile"><div class="h">Posição de Goiás</div><div class="vb alta">Prêmio preservado</div><div class="ac">+1,24% sobre a média nacional, contra -5,06% em janeiro.</div></div>
+        <div class="mtile"><div class="h">Custo</div><div class="vb baixa">Acima da inflação</div><div class="ac">+7,37% no ano contra IPCA de 4,10%. Concentrado puxando.</div></div>
+        <div class="mtile"><div class="h">2027</div><div class="vb" style="color:var(--amb)">Ganha-se no cocho</div><div class="ac">Preço +3,1% a +4,9% contra ração +19,8% no 1º semestre.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">13</span><h2>Nota metodológica e fontes</h2></div>
+    <p class="sec-sub">O que entrou, de onde veio, e o que ficou de fora por não ter sido possível confirmar.</p>
+
+    <div class="analise">
+      <p class="tagline">Regras aplicadas nesta edição</p>
+      <p><strong>Uma fonte por série.</strong> O leite captado vem da série mensal do Cepea/Esalq-USP, mês a mês, e não das variações republicadas por agregadores. O spot vem do MilkPoint e está declarado como <strong>não oficial</strong>: é preço de balcão, não índice apurado. O custo vem do ICPLeite/Embrapa. Produção e volume vêm do IBGE, pela Pesquisa da Pecuária Municipal de 2025 e pela Pesquisa Trimestral do Leite. Comércio exterior vem da Secex.</p>
+      <p><strong>O último captado publicado é o de outubro.</strong> Novembro sai no início de janeiro e dezembro no início de fevereiro. Nada do que este informativo diz sobre novembro e dezembro de 2026 vem do Cepea: vem do spot, com essa origem declarada em cada ponto.</p>
+      <p><strong>Divergência de base não resolvida.</strong> O release do Cepea de setembro implica uma Média Brasil de R$ 2,7650 e o de outubro, pela queda declarada de 5,28% e pelos 14,6 centavos noticiados, implica R$ 2,7688. A diferença é de 0,38 centavo por litro. Pode ser revisão do Cepea ou pode ser uma das variações estar deflacionada pelo IPCA. <strong>Este informativo usa R$ 2,7650, que é o valor registado, e calcula a variação de setembro para outubro em -5,15%</strong>, declarando que o Cepea publicou -5,28%. A lacuna ficou aberta no nosso grafo para indexação do boletim original.</p>
+      <p><strong>Variações de dois meses apresentadas como mensais.</strong> A linha de 03/11/2026 da tabela agregadora repetiu os valores de agosto em todos os estados com variação zero, o que faz a linha de 01/12/2026 comparar outubro com agosto. Os percentuais de -10,58% em Goiás e -9,15% no Brasil que circularam são de dois meses. Já tínhamos registado esta armadilha em 10/11/2026 e ela continua ativa.</p>
+      <p><strong>O ICPLeite é apurado em Minas Gerais.</strong> Usá-lo como referência de custo para Goiás é uma aproximação, e está assim declarado no cálculo da tesoura. Uma fazenda com custo próprio apurado terá número diferente, provavelmente melhor em Goiás pela proximidade do grão.</p>
+      <p><strong>Relação de troca com o indicador nacional do milho.</strong> O cálculo usa o indicador Cepea/ESALQ de Campinas e não o preço de praça de Rio Verde, para manter comparabilidade com o cálculo de novembro. O milho posto em Goiás costuma sair abaixo do indicador, o que torna os 28,79 litros por saca uma leitura conservadora.</p>
+      <p><strong>Projeções são projeções.</strong> Os números de 2027 do Rabobank, do USDA e do MilkPoint são cenários de terceiros, citados com autor e data, e não previsões desta casa. O cenário base apresentado na seção 11 é construção nossa a partir deles.</p>
+      <p><strong>Rastreio.</strong> As sete contas desta edição, da alta de 54,70% ao descompasso de 4,04 vezes, foram registadas no grafo da RuralIn com fórmula, parcelas e origem de cada parcela antes de serem escritas aqui, e a ferramenta recalculou e conferiu todas.</p>
+    </div>
+
+    <div class="fontes">
+      <b>Fontes.</b>
+      Cepea/Esalq-USP, leite captado, série mensal de janeiro a outubro de 2026 ·
+      <a href="https://www.milkpoint.com.br/noticias-e-mercado/giro-noticias/leitecepea-preco-do-leite-ao-produtor-cai-146-centavos-por-litro-em-outubro-243115/">MilkPoint, preço ao produtor cai 14,6 centavos em outubro, 30/11/2026</a> ·
+      <a href="https://www.milkpoint.com.br/noticias-e-mercado/panorama-mercado/precos-do-leite-spot-recuam-com-menor-intensidade-na-primeira-quinzena-de-dezembro-243150/">MilkPoint, leite spot na primeira quinzena de dezembro, 02/12/2026</a> ·
+      <a href="https://br.edairynews.com/custo-de-produzir-leite-acima-da-inflacao">eDairy News, ICPLeite avança 7,37% no ano, 27/11/2026</a> ·
+      <a href="https://www.cnnbrasil.com.br/agro/custo-de-producao-de-leite-sobe-413-no-ano-e-pressiona-margem-do-produtor/">CNN Brasil, custo de produção sobe 4,13% até agosto, 17/09/2026</a> ·
+      <a href="https://www.portaldoagronegocio.com.br/pecuaria/bovinos-leite/noticias/leite-rabobank-preve-producao-1-maior-em-2027-e-precos-firmes-no-primeiro-semestre">Portal do Agronegócio, Rabobank prevê produção 1% maior em 2027, 06/11/2026</a> ·
+      <a href="https://br.edairynews.com/usda-preve-alta-de-19-na-producao-de-leite-do-brasil-em-2027">eDairy News, USDA prevê alta de 1,9% na produção brasileira em 2027, 11/12/2026</a> ·
+      <a href="https://www.milkpoint.com.br/colunas/novidades-lancamentos-lacteos/cenarios-para-o-leite-em-2027-o-que-esperar-do-preco-do-leite-diante-do-avanco-dos-custos-242704/">MilkPoint, cenários para o leite em 2027, 28/10/2026</a> ·
+      <a href="https://opopular.com.br/economia/orizona-sobe-no-ranking-e-se-torna-a-7-maior-produtora-de-leite-do-brasil-1.3462252">O Popular, Orizona é a 7ª maior produtora de leite do Brasil</a> ·
+      <a href="https://br.edairynews.com/rio-verde-aumenta-producao-de-leite-em-17">eDairy News, Rio Verde aumenta produção de leite em 17%, 28/10/2026</a> ·
+      <a href="https://nossopulso.com.br/preco-leite-goias-alta-2026/2516/">Preço do leite em Goiás avança 53,1% entre janeiro e julho, 18/09/2026</a> ·
+      <a href="https://www.noticiasagricolas.com.br/cotacoes/leite/leite-precos-ao-produtor-cepea-rs-litro">Notícias Agrícolas, tabela Cepea de preços ao produtor</a> ·
+      IBGE, Pesquisa da Pecuária Municipal 2025 e Pesquisa Trimestral do Leite, via Seapa Goiás, Agro em Dados ·
+      Secex, comércio exterior de lácteos em equivalente-leite ·
+      Grafo RuralIn, panorama do leite em Goiás de 10/11/2026 e série de cotações registadas.
+    </div>
+
+    <div class="nota"><b>Aviso.</b> Este informativo é análise econômica de mercado e não constitui recomendação de investimento, consultoria jurídica ou garantia de resultado. Os cenários apresentados são hipóteses condicionais, não previsões. Preço de leite depende de contrato, de qualidade, de volume e de praça, e o indicador Cepea é uma média: o preço que cada fazenda recebe tem prêmio ou desconto sobre ele. Decisões de contrato, de investimento e de compra de insumo devem considerar o custo de produção, o endividamento e o fluxo de caixa de cada propriedade.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <h3>O preço do leite não se controla. O custo do litro, sim.</h3>
+      <p>Este informativo mostra um preço em queda e um custo em alta. Nenhum dos dois números decide nada sozinho. O que decide é saber <strong>quanto custa o seu litro, rubrica a rubrica, e quanto a sua fazenda aguenta de queda antes de parar de pagar as contas</strong>. Um preço de R$ 2,65 é confortável para quem produz a R$ 1,90 e é prejuízo para quem produz a R$ 2,80, e a maioria dos produtores não sabe em qual dos dois grupos está.</p>
+      <p>A RuralIn faz essa conta. Não entregamos relatório, entregamos <strong>a decisão já calculada com os seus dados</strong>, e cuidamos da estrutura administrativa que produz esses dados. São <strong>oito pilares que se sustentam uns nos outros</strong>: sem escrituração confiável não há custo real, sem custo real não há margem, e sem margem a decisão de vender ou segurar é palpite.</p>
+      <div class="servs">
+        <div class="serv"><div class="sh">01 · BPO Gerencial e Financeiro</div><div class="sb">A sua retaguarda operada por nós: <b>conciliação, contas a pagar e receber, fluxo de caixa e fechamento</b>. Você decide, nós mantemos a casa em ordem.</div></div>
+        <div class="serv"><div class="sh">02 · Software de Gestão Rural</div><div class="sb">Sistema próprio, feito para fazenda: <b>custo por talhão, por saca, por arroba e por litro, estoque, safra, títulos e NF-e</b>. Sem adaptar planilha de indústria para o campo.</div></div>
+        <div class="serv"><div class="sh">03 · Controladoria e Inteligência Econômica</div><div class="sb">O custo que de fato existe, rubrica a rubrica: <b>rateio por atividade, margem por lote e por litro, ponto de equilíbrio</b>. É daqui que sai o número que decide.</div></div>
+        <div class="serv"><div class="sh">04 · Planejamento Estratégico e Financeiro</div><div class="sb">O ano antes de ele começar: <b>orçamento, projeção de caixa, cenários de preço e de ração, decisão de investimento</b>. Plano com número, não com intenção.</div></div>
+        <div class="serv"><div class="sh">05 · Inteligência Artificial Própria</div><div class="sb">A nossa IA lê o seu custo, o seu endividamento e o mercado ao mesmo tempo, e <b>mostra de onde cada número veio</b>. Nada de resposta sem rastro.</div></div>
+        <div class="serv"><div class="sh">06 · Terminal Agro e Inteligência de Mercado</div><div class="sb">Mercado em tempo real: <b>CEPEA, spot do leite, B3 com liquidez por vencimento, câmbio e paridades</b>, com o seu custo na mesma tela.</div></div>
+        <div class="serv"><div class="sh">07 · Crédito Rural e Reestruturação de Dívidas</div><div class="sb">A dívida aberta e comparada: <b>taxas do Manual de Crédito Rural por programa, custo médio efetivo, alongamento e renegociação</b>. Saber o que se paga é o primeiro passo para pagar menos.</div></div>
+        <div class="serv"><div class="sh">08 · Contabilidade, Tributário e Gestão Patrimonial</div><div class="sb">A base de tudo e o que vem depois: <b>escrituração, apuração e planejamento tributário, patrimônio e sucessão</b>. Fazenda que dura precisa das duas pontas.</div></div>
+      </div>
+      <div class="convite">
+        <p class="cl">Com a ração projetada a <b>+19,8% no primeiro semestre de 2027</b>, a janela para travar custo é agora. Podemos levantar o seu custo por litro e montar o cenário do ano antes de janeiro fechar.</p>
+        <a class="btn" href="https://ruralin.cloud/">Conhecer a RuralIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="cred">
+  <div class="wrap">
+    <p class="assin">Análise e construção</p>
+    <div class="cred-grid">
+      <div>
+        <p class="name">Dr. Sidney Souza</p>
+        <p class="role">Economista Agrícola</p>
+        <p class="role">Estrategista Econômico do Produtor</p>
+        <p class="desc">Especialista em economia da fazenda e gestão de risco no agro.</p>
+        <p class="desc">Transformamos dados da fazenda em decisões econômicas.</p>
+        <p class="tagit">&ldquo;Dado gera informação. Inteligência gera decisão.&rdquo;</p>
+      </div>
+      <div class="contatos">
+        <a href="https://ruralin.cloud/">ruralin.cloud</a><br>
+        <span class="u">@ruralin.ai</span><br>
+        <a href="mailto:contato@ruralin.cloud">contato@ruralin.cloud</a><br>
+        <a href="tel:+5564992266886">(64) 9 9226-6886</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const vg=(v,d)=>v.toFixed(d).replace('.',',');
+const GRID='rgba(39,50,77,.6)', TXT='#64748b';
+const SUP='#f87171', RES='#34d399';
+const BASE={responsive:true,maintainAspectRatio:false,animation:false,
+  interaction:{mode:'index',intersect:false}};
+
+function spark(id,data,color){
+  new Chart(document.getElementById(id),{type:'line',
+    data:{labels:data.map((_,i)=>i),datasets:[{data,borderColor:color,borderWidth:1.9,
+      pointRadius:0,tension:.25,fill:true,spanGaps:true,
+      backgroundColor:'rgba(255,255,255,.045)'}]},
+    options:{...BASE,plugins:{legend:{display:false},tooltip:{enabled:false}},
+      scales:{x:{display:false},y:{display:false}}}});
+}
+
+function line(id,labels,data,color,fmt,ymin,ymax){
+  new Chart(document.getElementById(id),{type:'line',
+    data:{labels,datasets:[{data,borderColor:color,borderWidth:2.5,
+      pointBackgroundColor:'#090d17',pointBorderColor:color,pointBorderWidth:1.8,
+      pointRadius:3.6,pointHoverRadius:6,tension:.2,fill:true,spanGaps:true,
+      backgroundColor:'rgba(59,130,246,.07)'}]},
+    options:{...BASE,plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:c=>fmt(c.parsed.y)}}},
+      scales:{x:{grid:{display:false},ticks:{color:TXT,font:{size:9.5,family:'JetBrains Mono'},maxRotation:0,autoSkipPadding:9}},
+        y:{beginAtZero:false,min:ymin,max:ymax,grid:{color:GRID},
+          ticks:{color:TXT,font:{size:9.5,family:'JetBrains Mono'},callback:v=>fmt(v)}}}}});
+}
+
+function duo(id,labels,series,fmt,ymin,ymax){
+  const ds=series.map((s,i)=>({label:s.lb,data:s.d,borderColor:s.c,borderWidth:2.4,
+    pointBackgroundColor:'#090d17',pointBorderColor:s.c,pointBorderWidth:1.6,
+    pointRadius:3.2,pointHoverRadius:6,tension:.18,fill:false,spanGaps:true,
+    borderDash:s.dash?[5,4]:[],order:i}));
+  new Chart(document.getElementById(id),{type:'line',data:{labels,datasets:ds},
+    options:{...BASE,plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.parsed.y)}}},
+      scales:{x:{grid:{display:false},ticks:{color:TXT,font:{size:9,family:'JetBrains Mono'},maxRotation:0,autoSkipPadding:10}},
+        y:{beginAtZero:false,min:ymin,max:ymax,grid:{color:GRID},
+          ticks:{color:TXT,font:{size:9,family:'JetBrains Mono'},callback:v=>fmt(v)}}}}});
+}
+
+function tech(id,labels,data,color,niveis,fmt,ymin,ymax){
+  const ds=[{label:'Preço',data,borderColor:color,borderWidth:2.5,
+    pointBackgroundColor:'#090d17',pointBorderColor:color,pointBorderWidth:1.6,
+    pointRadius:2.8,pointHoverRadius:6,tension:.15,fill:true,spanGaps:true,
+    backgroundColor:'rgba(255,255,255,.035)',order:0}];
+  niveis.forEach(n=>{
+    ds.push({label:n.lb,data:labels.map(()=>n.v),
+      borderColor:n.t==='r'?RES:SUP,borderWidth:1.6,borderDash:[5,4],
+      pointRadius:0,pointHoverRadius:0,fill:false,tension:0,order:1});
+  });
+  new Chart(document.getElementById(id),{type:'line',data:{labels,datasets:ds},
+    options:{...BASE,plugins:{legend:{display:false},
+      tooltip:{filter:it=>it.datasetIndex===0,
+        callbacks:{label:c=>fmt(c.parsed.y)}}},
+      scales:{x:{grid:{display:false},ticks:{color:TXT,font:{size:8.5,family:'JetBrains Mono'},maxRotation:0,autoSkipPadding:14}},
+        y:{beginAtZero:false,min:ymin,max:ymax,grid:{color:GRID},
+          ticks:{color:TXT,font:{size:9,family:'JetBrains Mono'},callback:v=>fmt(v)}}}}});
+}
+
+function barrasCor(id,labels,data,cores,fmt,ymin,ymax,horiz){
+  new Chart(document.getElementById(id),{type:'bar',
+    data:{labels,datasets:[{data,backgroundColor:cores,borderRadius:4,
+      borderSkipped:false,minBarLength:4,barPercentage:.74,categoryPercentage:.82}]},
+    options:{...BASE,indexAxis:horiz?'y':'x',plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:c=>fmt(horiz?c.parsed.x:c.parsed.y)}}},
+      scales:{x:{grid:{display:!!horiz,color:GRID},
+          ticks:{color:TXT,font:{size:9,family:'JetBrains Mono'},maxRotation:0,autoSkip:false,
+            callback:horiz?(v=>fmt(v)):function(v){const l=this.getLabelForValue(v);return l.length>15?l.slice(0,14)+'.':l;}},
+          min:horiz?ymin:undefined,max:horiz?ymax:undefined},
+        y:{grid:{display:!horiz,color:GRID},
+          beginAtZero:false,min:horiz?undefined:ymin,max:horiz?undefined:ymax,
+          ticks:{color:TXT,font:{size:9.5,family:'JetBrains Mono'},
+            callback:horiz?function(v){return this.getLabelForValue(v);}:(v=>fmt(v))}}}}});
+}
+
+const rl=v=>'R$ '+vg(v,4);
+const rs=v=>'R$ '+vg(v,2);
+const pc=v=>vg(v,2)+'%';
+const ml=v=>vg(v,1)+' Mi L';
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out'];
+
+/* 01 o ano em numeros */
+spark('skGO',[1.9193,2.1037,2.3391,2.5894,2.6319,2.7723,2.9410,2.9692,2.7885,2.6552],'#10b981');
+spark('skBR',[2.0216,2.1464,2.3924,2.6584,2.6617,2.7464,2.8761,2.8869,2.7650,2.6227],'#3b82f6');
+spark('skSpot',[2.490,2.409,2.305],'#f59e0b');
+spark('skCusto',[100,104.13,107.37],'#ef4444');
+
+duo('cAno',MESES,[
+  {lb:'Goiás',d:[1.9193,2.1037,2.3391,2.5894,2.6319,2.7723,2.9410,2.9692,2.7885,2.6552],c:'#10b981'},
+  {lb:'Minas Gerais',d:[2.0633,2.2030,2.4580,2.7534,2.7726,2.8927,3.0231,3.0446,2.8800,2.7100],c:'#8b5cf6'},
+  {lb:'Média Brasil',d:[2.0216,2.1464,2.3924,2.6584,2.6617,2.7464,2.8761,2.8869,2.7650,2.6227],c:'#3b82f6'}
+],rl,1.85,3.12);
+
+/* 03 a virada */
+duo('cPremio',MESES,[
+  {lb:'Prêmio de Goiás sobre o Brasil',d:[-5.06,-1.99,-2.23,-2.60,-1.12,0.94,2.26,2.85,0.85,1.24],c:'#10b981'},
+  {lb:'Vantagem de Minas sobre Goiás',d:[7.50,4.72,5.08,6.33,5.35,4.34,2.79,2.54,3.28,2.06],c:'#8b5cf6'}
+],pc,-6,8.5);
+
+/* 04 ranking */
+barrasCor('cEstados',['Bahia','Goiás','Paraná','Minas','S. Catarina','Brasil','S. Paulo','R. G. Sul'],
+  [40.06,38.34,31.55,31.34,30.72,29.73,29.67,22.17],
+  ['#34d399','#10b981','#06b6d4','#8b5cf6','#06b6d4','#64748b','#3b82f6','#f59e0b'],pc,0,43);
+
+barrasCor('cQueda',['Bahia','R. G. Sul','S. Catarina','S. Paulo','Paraná','Brasil','Goiás','Minas'],
+  [0.82,-7.73,-7.80,-8.26,-8.41,-9.15,-10.58,-10.99],
+  ['#34d399','#06b6d4','#06b6d4','#f59e0b','#f59e0b','#64748b','#ef4444','#8b5cf6'],pc,-12,2);
+
+/* 05 tesoura */
+barrasCor('cTesoura',['Preço recebido','Custo de produção','Relação preço/custo'],
+  [-8.81,5.83,-13.83],['#f87171','#f59e0b','#ef4444'],pc,-15,8);
+
+/* 06 comex */
+barrasCor('cComex',['Importações','Exportações'],[268.7,5.58],
+  ['#ef4444','#10b981'],ml,0,290,true);
+
+/* 07 goias volume */
+barrasCor('cGoiasVol',['2º tri/2025','2º tri/2026'],[573.8,535.0],
+  ['#3b82f6','#f59e0b'],ml,500,590);
+
+/* 08 leitura grafica */
+tech('tGO',MESES,[1.9193,2.1037,2.3391,2.5894,2.6319,2.7723,2.9410,2.9692,2.7885,2.6552],'#10b981',
+  [{lb:'R 2,9692',v:2.9692,t:'r'},{lb:'S 2,5894',v:2.5894,t:'s'}],rl,1.85,3.05);
+
+line('cSpot',['16/10','04/11','02/12'],[2.490,2.409,2.305],'#f59e0b',rl,2.26,2.53);
+
+/* 09 projecoes 2027 */
+barrasCor('c2027',['Prod. Rabobank','Prod. USDA','Preço cen. 1','Preço cen. 2','Ração 1º sem'],
+  [1.0,1.9,3.1,4.9,19.8],
+  ['#3b82f6','#06b6d4','#34d399','#10b981','#ef4444'],pc,0,21.5);
+</script>
+</body>
+</html>
