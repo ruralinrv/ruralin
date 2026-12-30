@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retrospectiva 2026 e Perspectivas 2027 | RuralIn.AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#090d17;--card:#111827;--card2:#161f33;--bdr:#27324d;--bdr2:#334261;
+    --t1:#f1f5f9;--t2:#97a3b6;--t3:#64748b;
+    --soja:#10b981;--milho:#f59e0b;--boi:#ef4444;--azul:#3b82f6;--ciano:#06b6d4;--roxo:#8b5cf6;
+    --alta:#34d399;--baixa:#f87171;--neutro:#22d3ee;
+    --sup:#f87171;--res:#34d399;
+    --sh:0 10px 30px rgba(0,0,0,.5);
+    --amb:#fbbf24;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--t1);font-family:'Inter',system-ui,sans-serif;line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+  .alta{color:var(--alta)}.baixa{color:var(--baixa)}.neutro{color:var(--neutro)}
+
+  /* ====== cabecalho ====== */
+  header.top{background:radial-gradient(115% 130% at 92% -35%,rgba(59,130,246,.16),transparent 56%),linear-gradient(165deg,#0a0f1d 0%,#121a2f 135%);padding:30px 0 0;border-bottom:1px solid var(--bdr);position:relative}
+  .fita{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bdr);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;margin:0 0 28px}
+  .tk{background:#0b1120;padding:11px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}
+  .tk .n{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tk .v{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;color:#fff;line-height:1.05}
+  .tk .d{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--t2);margin:0 0 15px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+  .eyebrow .pill{background:linear-gradient(135deg,rgba(16,185,129,.13),rgba(59,130,246,.13));border:1px solid rgba(59,130,246,.32);padding:4px 12px;border-radius:50px;font-weight:700;color:#60a5fa;letter-spacing:.11em}
+  .eyebrow span:nth-child(3)::before{content:"· ";color:var(--bdr2)}
+  .htitle{border-left:3px solid var(--amb);padding-left:clamp(14px,3vw,22px)}
+  h1.title{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(28px,5.2vw,49px);line-height:1.02;margin:0 0 14px;letter-spacing:-.015em;color:#fff}
+  h1.title em{font-style:italic;color:var(--amb)}
+  .thesis{font-size:clamp(15px,2.4vw,18px);max-width:66ch;color:var(--t2);margin:0}
+  .thesis b{color:var(--t1);font-weight:600}
+  .periodo{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:9px 26px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--t3);border-top:1px solid var(--bdr);padding:15px 0 24px}
+  .periodo b{color:var(--t1)}
+
+  /* ====== seccoes ====== */
+  section{padding:42px 0}
+  section+section{border-top:1px solid var(--bdr)}
+  .sec-head{display:flex;align-items:flex-start;gap:clamp(12px,2.4vw,20px);margin:0 0 6px}
+  .sec-num{font-family:'Fraunces',serif;font-size:clamp(30px,5vw,42px);font-weight:700;line-height:.86;color:transparent;-webkit-text-stroke:1.3px var(--azul);flex:none;letter-spacing:-.02em}
+  h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(22px,3.5vw,31px);margin:0;letter-spacing:-.015em;line-height:1.08;color:#fff;padding-top:2px}
+  .sec-sub{color:var(--t2);margin:4px 0 24px;font-size:15px;max-width:74ch}
+  .sec-sub b{color:var(--t1)}
+
+  /* ====== cards do placar ====== */
+  .grid-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:17px 16px 14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--acg,var(--azul))}
+  .card .lbl{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--t2);display:flex;justify-content:space-between;gap:6px}
+  .card .lbl .tag{font-size:8.5px;padding:2px 6px;border-radius:50px;background:rgba(255,255,255,.05);border:1px solid var(--bdr);color:var(--t3);white-space:nowrap}
+  .card .val{font-family:'JetBrains Mono',monospace;font-size:23px;font-weight:700;line-height:1;color:#fff}
+  .card .unit{font-size:12px;color:var(--t2);font-weight:400;font-family:'Inter',sans-serif}
+  .card .delta{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600}
+  .spark-wrap{position:relative;height:34px;margin-top:2px}
+  .spark-wrap canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+  .vies{font-size:12px;font-weight:700}
+
+  /* ====== o numero da semana ====== */
+  .hero{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3.6vw,34px);align-items:center;background:linear-gradient(150deg,#0d1424,#18213a);border:1px solid var(--bdr);border-left:3px solid var(--boi);border-radius:0 16px 16px 0;padding:26px clamp(18px,4vw,32px);box-shadow:var(--sh)}
+  .hero .num{font-family:'Fraunces',serif;font-size:clamp(42px,9.5vw,76px);font-weight:600;line-height:.88;color:var(--baixa);letter-spacing:-.025em;white-space:nowrap}
+  .hero .num small{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--t3);margin-top:9px;white-space:normal;font-weight:400}
+  .hero .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--amb);font-weight:700;margin:0 0 9px}
+  .hero p{margin:0 0 10px;font-size:14.8px;color:#cdd6e4}
+  .hero p:last-child{margin-bottom:0}
+  .hero p b{color:#fff}
+
+  /* ====== bloco motor ====== */
+  .driver{background:linear-gradient(135deg,#101827,#19223a);border:1px solid var(--bdr);border-radius:16px;padding:22px clamp(18px,4vw,28px);box-shadow:var(--sh);position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+  .driver::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#f59e0b,#3b82f6)}
+  .driver .big{font-family:'Fraunces',serif;font-size:clamp(24px,5vw,34px);font-weight:600;color:#fff;line-height:1.05;white-space:nowrap}
+  .driver .big small{display:block;font-size:11px;color:var(--amb);letter-spacing:.06em;text-transform:uppercase;margin-top:7px;white-space:normal;font-family:'JetBrains Mono',monospace}
+  .driver p{margin:0;font-size:14.5px;color:var(--t2)}
+  .driver .txt{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .driver p b{color:#fff}
+
+  /* ====== painel de ativo com trilho ====== */
+  .panel{background:var(--card);border:1px solid var(--bdr);border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
+  .panel .ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px clamp(14px,3vw,19px);border-bottom:1px solid var(--bdr);background:rgba(255,255,255,.022)}
+  .panel .ph .pt{font-family:'Fraunces',serif;font-size:19px;font-weight:600;color:#fff;line-height:1.15}
+  .panel .ph .pv{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--t1)}
+  .panel .pb{display:grid;grid-template-columns:172px 1fr}
+  .rail{border-right:1px solid var(--bdr);padding:15px 16px;display:flex;flex-direction:column;gap:13px;background:rgba(0,0,0,.22);min-width:0}
+  .rail .r{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .rail .rl{font-family:'JetBrains Mono',monospace;font-size:8.8px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);line-height:1.35}
+  .rail .rv{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--t1);line-height:1.2}
+  .pbody{padding:16px clamp(14px,3vw,19px) 13px;min-width:0}
+
+  /* ====== graficos ====== */
+  .charts2{display:grid;grid-template-columns:1fr;gap:14px}
+  .chart-card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:15px 15px 11px;box-shadow:var(--sh)}
+  .chart-card .chead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;gap:8px}
+  .chart-card .chead .t{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--t2)}
+  .chart-card .chead .now{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px}
+  .chart-box{position:relative;height:170px}
+  .chart-box.tall{height:212px}
+  .chart-box canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+  .leg-sr{display:flex;gap:14px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--t3);margin-top:8px}
+  .leg-sr span{display:inline-flex;align-items:center;gap:5px}
+  .leg-sr .ln{width:16px;height:0}.leg-sr .lr{border-top:2px dashed var(--res)}.leg-sr .ls{border-top:2px dashed var(--sup)}
+  .leg-sr .sq{width:10px;height:3px;border-radius:2px}
+  .chart-foot{font-size:10px;color:var(--t3);margin:7px 2px 0;font-family:'JetBrains Mono',monospace;line-height:1.5}
+
+  /* ====== texto analitico ====== */
+  .tagline{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#60a5fa;font-weight:700;margin:0 0 7px}
+  .analise p{margin:0 0 12px;font-size:14.5px;color:#cdd6e4}
+  .analise p strong{color:#fff}
+  .analise p:last-child{margin-bottom:0}
+  .niveis{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+  .niveis .n{font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid var(--bdr);border-radius:8px;padding:5px 9px;background:var(--card2);color:var(--t1)}
+  .niveis .n b{display:block;font-size:8.8px;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);font-weight:600;margin-bottom:2px}
+  .cenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+  .cen{border-radius:11px;padding:11px 12px;font-size:12.5px;border:1px solid var(--bdr);background:var(--card2)}
+  .cen h4{margin:0 0 5px;font-size:10.5px;font-family:'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+  .cen p{margin:0;color:var(--t2)}
+  .cen.bull{background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.3)}.cen.bull h4{color:var(--alta)}
+  .cen.base{background:rgba(59,130,246,.09);border-color:rgba(59,130,246,.3)}.cen.base h4{color:#60a5fa}
+  .cen.bear{background:rgba(239,68,68,.09);border-color:rgba(239,68,68,.3)}.cen.bear h4{color:#f87171}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .proc{margin-top:12px;background:var(--card2);border:1px solid var(--bdr);border-radius:9px;padding:9px 12px;font-size:10.5px;color:var(--t3);line-height:1.55}
+  .proc b{color:var(--t2)}
+
+  /* ====== agenda ====== */
+  .agenda{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+  .ag{background:var(--card2);border:1px solid var(--bdr);border-radius:12px;padding:13px 12px;display:flex;flex-direction:column;gap:8px}
+  .ag .d{font-family:'JetBrains Mono',monospace;font-size:9.3px;letter-spacing:.1em;text-transform:uppercase;color:#60a5fa;font-weight:700}
+  .ag .i{font-size:12.5px;color:#cdd6e4;line-height:1.46}
+  .ag .i b{color:#fff}
+  .ag.hot{border-color:rgba(245,158,11,.42);background:rgba(245,158,11,.07)}
+  .ag.hot .d{color:var(--amb)}
+
+  /* ====== sintese ====== */
+  .sintese{background:linear-gradient(135deg,#101827,#19223a);border:1px solid var(--bdr);border-radius:18px;padding:30px clamp(20px,4vw,38px);box-shadow:var(--sh);position:relative;overflow:hidden}
+  .sintese::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#10b981,#3b82f6 50%,#f59e0b)}
+  .sintese h2{color:#fff}
+  .sintese .sec-num{-webkit-text-stroke-color:var(--alta)}
+  .sintese .read{font-size:15.5px;max-width:78ch;color:#cdd6e4}
+  .sintese .read strong{color:var(--amb)}
+  .matriz{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:22px}
+  .mtile{background:rgba(255,255,255,.03);border:1px solid var(--bdr);border-radius:11px;padding:12px}
+  .mtile .h{font-family:'JetBrains Mono',monospace;font-size:9.6px;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+  .mtile .vb{font-weight:800;font-size:14px;margin-bottom:3px}
+  .mtile .ac{font-size:11.5px;color:var(--t2)}
+  .acao{margin-top:22px;border-top:1px solid var(--bdr);padding-top:18px}
+  .acao .t{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--amb);margin-bottom:10px}
+  .acao ul{margin:0;padding-left:18px;font-size:14.5px;color:#cdd6e4}
+  .acao li{margin-bottom:7px}
+
+  /* ====== tabelas ====== */
+  .tabela{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:12px;margin-top:4px}
+  .tabela th{text-align:left;padding:8px 9px;font-size:9.3px;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--bdr);font-weight:600}
+  .tabela th.n,.tabela td.n{text-align:right}
+  .tabela td{padding:8px 9px;border-bottom:1px solid rgba(39,50,77,.55);color:var(--t1)}
+  .tabela tbody tr:nth-child(odd){background:rgba(255,255,255,.018)}
+  .tabela td.rub{font-family:'Inter',sans-serif;font-size:12.5px;color:#cdd6e4}
+  .tabela tr.tot td{border-top:1px solid var(--bdr);border-bottom:none;font-weight:700;color:#fff;background:rgba(59,130,246,.07)}
+  .tbl-wrap{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:14px 15px 6px;box-shadow:var(--sh);overflow-x:auto}
+
+  /* ====== avisos ====== */
+  .ins{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);border-radius:11px;padding:13px 15px;font-size:13.5px;color:#e8d9bd;margin:14px 0 0}
+  .ins b{color:var(--amb)}
+  .errata{background:rgba(239,68,68,.09);border:1px solid rgba(239,68,68,.3);border-radius:11px;padding:14px 16px;font-size:13.5px;color:#f0d4d4;margin:14px 0 0}
+  .errata b{color:#fca5a5}
+  .errata .et{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#f87171;font-weight:700;margin-bottom:7px}
+  .nota{font-size:11.5px;color:var(--t3);background:var(--card2);border:1px solid var(--bdr);border-radius:10px;padding:13px 15px;margin-top:24px;line-height:1.55}
+  .nota b{color:var(--t2)}
+  .fontes{font-size:11.5px;color:var(--t3);line-height:1.78;margin-top:14px}
+  .fontes a{color:var(--t2);text-decoration:none;border-bottom:1px solid rgba(100,116,139,.45)}
+  .fontes b{color:var(--t2)}
+
+  /* ====== apresentacao da ruralin ====== */
+  .cta{background:radial-gradient(130% 150% at 85% -20%,rgba(16,185,129,.17),transparent 58%),linear-gradient(150deg,#0c1322,#161f38);border:1px solid var(--bdr);border-radius:18px;padding:28px clamp(19px,4vw,36px);box-shadow:var(--sh);position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#10b981,#06b6d4 55%,#3b82f6)}
+  .cta h3{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(19px,3vw,26px);margin:0 0 11px;color:#fff;line-height:1.16}
+  .cta p{font-size:14.3px;color:#cdd6e4;margin:0 0 11px;max-width:78ch}
+  .cta p strong{color:#fff}
+  .servs{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:19px 0 0}
+  .serv{background:rgba(255,255,255,.035);border:1px solid var(--bdr);border-radius:12px;padding:13px 12px}
+  .serv .sh{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--alta);font-weight:700;margin-bottom:6px}
+  .serv .sb{font-size:12.4px;color:var(--t2);line-height:1.5}
+  .serv .sb b{color:#fff}
+  .convite{margin-top:20px;border-top:1px solid var(--bdr);padding-top:17px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .convite .cl{font-size:14.3px;color:#cdd6e4;max-width:62ch}
+  .convite .cl b{color:var(--amb)}
+  .btn{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:linear-gradient(135deg,#10b981,#06b6d4);color:#06231c;padding:13px 22px;border-radius:50px;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(16,185,129,.26)}
+
+  /* ====== assinatura ====== */
+  footer.cred{background:#070a12;color:var(--t2);padding:34px 0 28px;border-top:1px solid var(--bdr);position:relative}
+  footer.cred::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#10b981,#3b82f6 50%,#06b6d4)}
+  .cred-grid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+  .cred .name{font-family:'Fraunces',serif;font-size:23px;font-weight:600;color:#fff;margin:0 0 2px}
+  .cred .role{color:#60a5fa;font-weight:600;font-size:13.5px;margin:0}
+  .cred .desc{font-size:13px;color:var(--t2);max-width:52ch;margin:6px 0 0}
+  .cred .tagit{font-family:'Fraunces',serif;font-style:italic;font-size:14.5px;color:var(--alta);margin:12px 0 0}
+  .cred .contatos{font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:2;text-align:right}
+  .cred .contatos a,.cred .contatos .u{color:var(--t1);text-decoration:none;border-bottom:1px solid rgba(59,130,246,.5);display:inline-block}
+  .cred .assin{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#60a5fa;margin-bottom:16px}
+
+  /* ====== utilitarios ====== */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+  @media (max-width:880px){.servs{grid-template-columns:repeat(2,1fr)}.agenda{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:820px){
+    .grid-cards{grid-template-columns:repeat(2,1fr)}
+    .driver{grid-template-columns:1fr;text-align:center}
+    .hero{grid-template-columns:1fr;border-radius:0 14px 14px 0}
+    .hero .num{white-space:normal}
+    .cenarios{grid-template-columns:1fr}
+    .matriz{grid-template-columns:repeat(2,1fr)}
+    .duo,.trio{grid-template-columns:1fr}
+    .panel .pb{grid-template-columns:1fr}
+    .rail{border-right:none;border-bottom:1px solid var(--bdr);flex-direction:row;flex-wrap:wrap;gap:13px 24px}
+  }
+  @media (max-width:620px){
+    .fita{grid-template-columns:repeat(2,1fr)}
+    .tabela{font-size:11px}
+    .tabela th,.tabela td{padding:7px 6px}
+    .tabela td.rub{font-size:11.5px}
+    .tbl-wrap{padding:12px 11px 4px}
+    .tabela.sr th:nth-child(3),.tabela.sr td:nth-child(3),
+    .tabela.sr th:nth-child(5),.tabela.sr td:nth-child(5){display:none}
+    .tabela.wd th:nth-child(4),.tabela.wd td:nth-child(4){display:none}
+    .tabela.cv th:nth-child(4),.tabela.cv td:nth-child(4){display:none}
+  }
+  @media (max-width:520px){
+    .grid-cards{grid-template-columns:1fr}
+    .matriz{grid-template-columns:1fr}
+    .agenda{grid-template-columns:1fr}
+    .cred-grid{flex-direction:column}
+    .cred .contatos{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="fita">
+      <div class="tk"><div class="n">PIB do agronegócio</div><div class="v">R$ 3,26 tri</div><div class="d baixa">-2,6% no ano</div></div>
+      <div class="tk"><div class="n">Safra de grãos 25/26</div><div class="v">361,7 Mi t</div><div class="d alta">+2,6% recorde</div></div>
+      <div class="tk"><div class="n">Exportações jan-nov</div><div class="v">US$ 164,6 bi</div><div class="d alta">+6% recorde</div></div>
+      <div class="tk"><div class="n">Selic, última do ano</div><div class="v">13,75%</div><div class="d neutro">mantida 09/12</div></div>
+    </div>
+    <p class="eyebrow"><span class="pill">Especial de fim de ano</span><span>Retrospectiva 2026</span><span>Perspectivas 2027</span></p>
+    <div class="htitle">
+      <h1 class="title">O ano em que o Brasil produziu mais do que nunca e <em>ganhou menos</em></h1>
+      <p class="thesis">O agro brasileiro colheu a maior safra de grãos da história e bateu o recorde de exportações, e mesmo assim o PIB do setor <b>recuou 2,6%</b>. Esta edição percorre <b>vinte e uma cadeias</b>, do grão ao pescado, para separar o que foi recorde de volume do que foi recorde de margem. Quase nunca foram a mesma coisa. O padrão que se repete de cultura em cultura: <b>quem teve oferta curta ganhou preço, quem teve oferta cheia perdeu</b>, e o câmbio não explicou nenhuma delas sozinho.</p>
+    </div>
+    <div class="periodo">
+      <span>Ano de referência <b>2026</b></span>
+      <span>Perspectivas <b>2027</b></span>
+      <span>Fechamentos <b>30/12/2026</b></span>
+      <span>Cadeias <b>21</b></span>
+    </div>
+  </div>
+</header>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>A tese do ano</h2></div>
+    <p class="sec-sub">Se este informativo tivesse de resumir 2026 numa frase, seria esta: o recorde físico não virou recorde econômico.</p>
+
+    <div class="hero" style="border-left-color:var(--baixa)">
+      <div class="num baixa">-2,6%<small>PIB do agronegócio em 2026, CNA/Cepea</small></div>
+      <div>
+        <p class="k">Produzir mais deixou de ser a mesma coisa que ganhar mais</p>
+        <p>O Brasil colheu a maior safra de grãos da história e bateu o recorde de exportações do agronegócio, e ainda assim o PIB do setor recuou. O balanço da CNA, elaborado com dados do Cepea, indica <b>R$ 3,26 trilhões</b> em 2026, queda de 2,6%. O Valor Bruto da Produção, que mede o faturamento dentro da porteira, ficou em <b>R$ 1,49 trilhão</b> no levantamento de novembro do Mapa, retração de 2,4% frente a 2025.</p>
+        <p>A explicação é aritmética antes de ser econômica. O VBP é volume vezes preço. O volume subiu, o preço caiu mais, e a conta deu negativo. As lavouras somaram <b>R$ 938,1 bilhões</b>, 3,9% abaixo dos R$ 976,26 bilhões de 2025. Quem salvou o número foi a pecuária, com <b>R$ 533,6 bilhões</b> e 35,7% do VBP.</p>
+        <p>É por isso que este informativo insiste, semana após semana, que o produtor precisa saber o próprio custo. <b>Num ano de recorde de produção e queda de preço, a diferença entre quem lucrou e quem não lucrou não esteve na lavoura. Esteve na planilha.</b></p>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chead"><span class="t">Variação do faturamento bruto por cultura em 2026</span><span class="sb">VBP, estimativa do Mapa com dados até outubro, em % sobre 2025</span></div>
+      <div class="chart-box tall"><canvas id="cVbp"></canvas></div>
+      <p class="chart-foot">Fonte: Secretaria de Política Agrícola do Mapa, levantamento de outubro de 2026. Números preliminares. A batata-inglesa lidera a alta e o arroz a queda, e as duas pontas contam a mesma história: quem teve oferta curta ganhou preço, quem teve oferta cheia perdeu.</p>
+    </div>
+
+    <div class="grid-cards">
+      <div class="card">
+        <div class="cl">O que foi recorde</div>
+        <ul>
+          <li>Safra de grãos 2025/26: <b>361,7 Mi t</b> pela Conab, alta de 2,6%</li>
+          <li>Exportações do agro: <b>US$ 164,6 bi</b> de janeiro a novembro, alta de 6%</li>
+          <li>Arroba do boi gordo: maior patamar <b>real</b> da série do Cepea desde 1994</li>
+          <li>Algodão em pluma: <b>4,14 Mi t</b>, maior da série da Conab desde 1976/77</li>
+          <li>Café: maior safra de arábica já colhida no país</li>
+          <li>Captação formal de leite: <b>27,32 bilhões de litros</b></li>
+          <li>Piscicultura: acima de <b>1 milhão de toneladas</b></li>
+          <li>Frutas: quarto recorde anual seguido de receita</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="cl">O que encolheu</div>
+        <ul>
+          <li>PIB do agronegócio: <b>-2,6%</b></li>
+          <li>VBP: <b>-2,4%</b>, cerca de R$ 40 bilhões a menos</li>
+          <li>Faturamento das lavouras: <b>-3,9%</b></li>
+          <li>Café arábica: <b>-23,7%</b> na média do ano, nominal</li>
+          <li>Café robusta: <b>-33,9%</b></li>
+          <li>Faturamento do arroz: <b>-22,1%</b></li>
+          <li>Faturamento do amendoim: <b>-20,4%</b></li>
+          <li>Preço real do leite ao produtor: <b>-3,14%</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Macroeconomia, câmbio e juros</h2></div>
+    <p class="sec-sub">O dólar não terminou longe de onde começou. O problema é que no caminho ele andou quase 22%, e orçamento com premissa fixa de câmbio não sobrevive a isso.</p>
+
+    <div class="driver">
+      <div class="big">21,92%<small>Amplitude da Ptax em 2026, do fundo ao topo</small></div>
+      <div class="txt">
+        <p>A Ptax de venda saiu de <b>R$ 4,8973 em 11 de maio</b> e chegou a <b>R$ 5,9708 em 23 de novembro</b>, segundo a série do Banco Central. Fechou 18/12 a <b>R$ 5,6807</b>. Entre a mínima e a máxima do mesmo ano há 21,92%.</p>
+        <p>É aí que está a história do câmbio em 2026, e não na variação acumulada. <b>Quem montou o orçamento de 2026 com dólar a R$ 5,20 e quem montou com R$ 5,90 viveram o mesmo ano e tiveram resultados diferentes</b>, e nenhum dos dois acertou por mérito.</p>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chead"><span class="t">Os três pontos que definiram o câmbio em 2026</span><span class="sb">Ptax de venda, R$ por dólar</span></div>
+      <div class="chart-box"><canvas id="cPtax"></canvas></div>
+      <p class="chart-foot">Fonte: Banco Central, série da Ptax, via serviço de dados abertos. A mínima de maio e a máxima de novembro são do mesmo calendário. O fechamento de dezembro está 4,85% abaixo do topo e 16,00% acima do fundo.</p>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="pt">Onde o Brasil fecha 2026 e o que o mercado projeta</span><span class="pv" style="color:var(--amb)">Selic em 13,75% e inflação acima do teto</span></div>
+      <div class="pbody">
+        <div class="rail">
+          <div class="rl"><span class="lbl">Selic</span><span class="val">13,75%</span></div>
+          <div class="rl"><span class="lbl">IPCA 2026, Focus</span><span class="val">5,21%</span></div>
+          <div class="rl"><span class="lbl">IPCA 2026, BC</span><span class="val">5,5%</span></div>
+          <div class="rl"><span class="lbl">PIB 2026, Focus</span><span class="val">1,67%</span></div>
+          <div class="rl"><span class="lbl">IPCA 2027, Focus</span><span class="val">5,38%</span></div>
+          <div class="rl"><span class="lbl">Selic fim de 2027</span><span class="val">12,75%</span></div>
+          <div class="rl"><span class="lbl">Dólar fim de 2027</span><span class="val">R$ 5,55</span></div>
+          <div class="rl"><span class="lbl">PIB 2027, Focus</span><span class="val">0,60%</span></div>
+        </div>
+        <div class="pbody">
+          <p>O Copom fez a última reunião do ano em <b>9 de dezembro</b> e manteve a Selic em <b>13,75%</b> por unanimidade. O Boletim Focus de 28/12, o último de 2026, elevou o IPCA do ano para <b>5,21%</b> e cortou o PIB para <b>1,67%</b>. O próprio Banco Central projeta <b>5,5%</b> para o IPCA de 2026 e 5,1% para 2027.</p>
+          <p>Para 2027 o mercado vê inflação de <b>5,38%</b>, acima do teto da meta de 4,5% pelo terceiro ano, Selic ainda em dois dígitos e crescimento de apenas <b>0,60%</b>. Vale um aviso de leitura: há duas semanas a mediana da Selic para o fim de 2027 estava em 13%, e recuou a 12,75% no último boletim. <b>Projeção de juros a doze meses muda de semana em semana, e orçamento de fazenda não deve ser feito em cima dela.</b></p>
+          <p>O que importa para quem planta: com Selic a 13,75% e inflação a 5,21%, o <b>juro real</b> da economia fica perto de 8,1%. Esse é o piso contra o qual qualquer investimento na fazenda compete. Uma reforma de pastagem, um secador, um pivô, todos passaram o ano a disputar capital com um título público que paga muito bem para não fazer nada.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Geopolítica: China, Estados Unidos e Europa</h2></div>
+    <p class="sec-sub">2026 foi o ano em que ficou claro que o comprador da soja brasileira não decide só por preço. Decide por política, e avisa pouco.</p>
+
+    <div class="grid-cards">
+      <div class="card">
+        <div class="cl">O acordo China-EUA</div>
+        <p>Depois da trégua de outubro de 2025, Pequim comprometeu-se a comprar <b>pelo menos 25 milhões de toneladas anuais de soja americana entre 2026 e 2028</b>, mais uma meta de <b>US$ 17 bilhões por ano</b> em outros produtos agrícolas americanos.</p>
+        <p>O compromisso de 12 milhões de toneladas da safra anterior foi cumprido. O de 25 milhões é outra escala, e se for cumprido tira volume do Brasil.</p>
+        <p class="nota">O que observar em 2027: se a China compra as 25 Mi t ou se compra apenas o suficiente para manter a trégua.</p>
+      </div>
+      <div class="card">
+        <div class="cl">O contrapeso brasileiro</div>
+        <p>Na prática, compradores privados chineses continuaram a vir ao Brasil. A China <b>antecipou 9,04 milhões de toneladas da safra 2026/27</b>, e todo esse volume é soja brasileira.</p>
+        <p>O Brasil respondeu por cerca de <b>54% das exportações mundiais de soja</b> em 2025, contra cerca de 30% dos Estados Unidos. Em 2026, o país representa <b>42% da produção mundial</b> da oleaginosa.</p>
+        <p class="nota">A dependência é mútua. Isso é proteção, mas não é blindagem.</p>
+      </div>
+      <div class="card">
+        <div class="cl">Estados Unidos e Europa</div>
+        <p>Os Estados Unidos são o terceiro maior comprador do agro brasileiro e as vendas <b>recuaram 5,2%, para US$ 10 bilhões</b>, efeito das tarifas. Ainda assim a carne bovina para os EUA teve altas de até 178%, sinal de que a demanda achou caminho.</p>
+        <p>A União Europeia comprou <b>US$ 25,2 bilhões</b> entre janeiro e novembro, 15,3% das exportações do agro, com café verde, farelo e soja em grão à frente.</p>
+        <p class="nota">A CNA vê avanço do protecionismo na Europa, nos EUA e na China em 2027.</p>
+      </div>
+    </div>
+
+    <div class="nota">
+      <b>A leitura que fica.</b> Durante décadas a planilha do produtor tinha clima, produtividade, custo e preço. Em 2026 ficou claro que falta uma linha: <b>risco político do comprador</b>. A China elevou taxas sobre a carne brasileira, a Europa adiou de novo a liberação do frango, os Estados Unidos taxaram e depois reabriram. Nenhum desses movimentos foi previsível pela oferta e procura. Para quem vende commodity, a consequência prática é simples: <b>diversificar comprador vale tanto quanto diversificar cultura</b>, e quem concentrou tudo num destino passou o ano refém de decisões tomadas em outro fuso horário.
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Soja</h2></div>
+    <p class="sec-sub">A soja foi a melhor notícia do ano entre os grãos, e mesmo assim terminou com a margem apertada. Produziu recorde e ainda conseguiu subir de preço, o que não é trivial.</p>
+
+    <div class="driver">
+      <div class="big">180,4 Mi t<small>Safra 2025/26 colhida, Conab, 3º levantamento de dezembro</small></div>
+      <div class="txt">
+        <p>Foram <b>180,4 milhões de toneladas em 48,6 milhões de hectares</b>. Para 2026/27 a Conab projeta <b>181,6 milhões de toneladas</b>, alta de 0,7%, com expansão de área de apenas 1,4%, a menor em duas décadas.</p>
+        <p>O preço acompanhou. Em 15/12 o Indicador Cepea de Paranaguá marcou <b>R$ 165,91</b> por saca, cerca de <b>17,6% acima</b> do mesmo período de 2025, conforme levantamento divulgado pela Forbes Agro com dados do Cepea. O fechamento de 18/12 ficou em <b>R$ 165,59</b>.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="pt">O ano da soja em quatro marcos</span><span class="pv alta">De R$ 141 em julho a R$ 167,94 em novembro</span></div>
+      <div class="pbody">
+        <div class="rail">
+          <div class="rl"><span class="lbl">17/07, zerou as perdas do ano</span><span class="val">R$ 141,02</span></div>
+          <div class="rl"><span class="lbl">Média do 3º trimestre</span><span class="val">R$ 150,86</span></div>
+          <div class="rl"><span class="lbl">18/11, máxima do ano</span><span class="val">R$ 167,94</span></div>
+          <div class="rl"><span class="lbl">15/12</span><span class="val">R$ 165,91</span></div>
+          <div class="rl"><span class="lbl">18/12, último indicador</span><span class="val">R$ 165,59</span></div>
+          <div class="rl"><span class="lbl">Paraná, 18/12</span><span class="val">R$ 157,13</span></div>
+          <div class="rl"><span class="lbl">Diferencial porto-interior</span><span class="val">R$ 8,46/sc</span></div>
+        </div>
+        <div class="pbody">
+          <p>A soja começou 2026 em terreno negativo e só <b>zerou as perdas do ano em 17 de julho</b>, quando a saca em Paranaguá voltou a R$ 141,02. A partir daí subiu praticamente sem interrupção até novembro. A média do terceiro trimestre foi de <b>R$ 150,86</b>, 9% acima da média do mesmo período de 2025, segundo dados da Boa Safra a partir do Cepea.</p>
+          <p>O fim do ano trouxe uma inversão que vale acompanhar: <b>o porto segurou e o interior cedeu</b>. Em 18/12, com Paranaguá a R$ 165,59, o indicador do Paraná estava em R$ 157,13, um diferencial de <b>R$ 8,46 por saca</b>, e o Paraná negociava <b>1,13% abaixo da paridade de exportação</b>. Isso é a safra nova a bater à porta antes de o ano acabar.</p>
+          <p>Para 2027 o Mapa projeta VBP da soja em <b>R$ 408 bilhões</b>, alta de 9,8% sobre a estimativa de 2026, de R$ 361,2 bilhões. Seria a oleaginosa a puxar sozinha a recuperação do faturamento do campo.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cenarios">
+      <div class="cen bull"><h4><i class="dot" style="background:#34d399"></i>Alta</h4><p>El Niño forte compromete a safra do Centro-Oeste e do Matopiba e Chicago reage. Com 42% da produção mundial no Brasil, uma quebra aqui mexe no balanço global. Seria alta de prêmio climático, e o produtor deve tratá-la como janela de venda, não como novo patamar.</p></div>
+      <div class="cen base"><h4><i class="dot" style="background:#60a5fa"></i>Base</h4><p>Safra confirmada perto de 181,6 Mi t, estoques globais altos e preço em reais sustentado pelo câmbio, não pelo grão. Paranaguá entre R$ 155,00 e R$ 170,00 ao longo de 2027, com o interior sempre abaixo da paridade na janela de colheita.</p></div>
+      <div class="cen bear"><h4><i class="dot" style="background:#f87171"></i>Pressão</h4><p>A China cumpre as 25 Mi t americanas, o real se valoriza para os R$ 5,55 do Focus e a safra vem cheia. A combinação tira prêmio do porto e aperta o interior. É o cenário em que quem não fixou nada em 2026 descobre que o melhor preço já passou.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Milho e sorgo</h2></div>
+    <p class="sec-sub">O milho foi o único dos quatro ativos que acompanhamos toda semana a fechar 2026 abaixo de onde começou. E o sorgo foi a maior expansão proporcional do ano.</p>
+
+    <div class="driver">
+      <div class="big">-5,42%<small>Milho Campinas, do fecho de 2025 a 18/12/2026</small></div>
+      <div class="txt">
+        <p>O Indicador Cepea de Campinas fechou 18/12 a <b>R$ 65,73</b> a saca, contra <b>R$ 69,50</b> no encerramento de 2025. A máxima do ano foi de <b>R$ 72,10</b> em 16 de março e a mínima veio em junho. Valores nominais: em termos reais a queda é maior.</p>
+        <p>A razão é oferta. A segunda safra projetada em <b>113,25 milhões de toneladas</b> pela Conab pressionou o diferido o segundo semestre inteiro, e o etanol de milho, mesmo crescendo, não absorveu a diferença.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="pt">Milho: o prêmio do físico sobre a paridade não parou de abrir</span><span class="pv" style="color:var(--amb)">De 8,68% para 11,33% em três semanas de dezembro</span></div>
+      <div class="pbody">
+        <div class="rail">
+          <div class="rl"><span class="lbl">Campinas, 18/12</span><span class="val">R$ 65,73</span></div>
+          <div class="rl"><span class="lbl">Paridade de exportação</span><span class="val">R$ 59,04</span></div>
+          <div class="rl"><span class="lbl">Prêmio do físico</span><span class="val">+11,33%</span></div>
+          <div class="rl"><span class="lbl">B3 jan/27</span><span class="val">R$ 67,19</span></div>
+          <div class="rl"><span class="lbl">B3 mar/27</span><span class="val">R$ 71,65</span></div>
+          <div class="rl"><span class="lbl">B3 mai/27</span><span class="val">R$ 70,64</span></div>
+          <div class="rl"><span class="lbl">Produção total 26/27</span><span class="val">147,62 Mi t</span></div>
+        </div>
+        <div class="pbody">
+          <p>O milho fecha o ano com uma anomalia que este informativo acompanhou semana a semana: <b>o físico em Campinas está 11,33% acima da paridade de exportação</b>, e esse prêmio abriu de 8,68% para 11,33% em três semanas. Não é sinal de força do grão. É sinal de que o mercado interno paga mais que o externo, ou seja, de que o Brasil não consegue exportar a este preço.</p>
+          <p>Em 14/12 recomendámos travar a safrinha em março enquanto o spread janeiro-março estivesse acima de R$ 5,00 e o março acima de R$ 73,00. O gatilho disparou a R$ 5,39 e R$ 73,46. Na semana seguinte o março caiu 2,46% para R$ 71,65 e o spread fechou para R$ 4,46. <b>Quem travou está R$ 1,81 por saca à frente, e o gatilho já não vale.</b> Registamos isso por princípio: recomendação sem prestação de contas é opinião.</p>
+          <p><b>Sorgo.</b> Foi a maior expansão proporcional entre as grandes culturas em 2025/26: produção de <b>7,35 milhões de toneladas</b>, alta de 20,4%, com área 32,9% maior. Para 2026/27 o sorgo continua entre as culturas que puxam o crescimento de área. É a cultura que mais se beneficiou do milho barato e do confinamento caro, porque entra na dieta a custo menor.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Arroz, feijão, amendoim e trigo</h2></div>
+    <p class="sec-sub">As culturas que abastecem a mesa brasileira tiveram o ano mais desigual da safra. Duas desmoronaram de faturamento, uma subiu quase 20% e uma deixou o país mais dependente de importação do que nunca.</p>
+
+    <div class="grid-cards">
+      <div class="card">
+        <div class="cl" style="color:var(--baixa)">Arroz, a maior queda do ano</div>
+        <p>O faturamento bruto caiu <b>22,1%</b>, a pior variação entre todas as culturas do levantamento do Mapa. A produção de 2025/26 ficou em <b>11,08 milhões de toneladas</b> pela Conab, queda de 13,2%.</p>
+        <p>A causa não foi clima. <b>Foi decisão de plantio:</b> o preço baixo desestimulou e a área migrou para soja e milho. Tanto que a produtividade média até <b>subiu 1%</b>. O produtor que ficou produziu bem, só que eram menos produtores.</p>
+        <p>Para 2026/27 a Conab projeta <b>10,6 milhões de toneladas</b>, nova queda de 4,7%, com área irrigada em recuo de 2,4% e sequeiro em alta de 7%.</p>
+      </div>
+      <div class="card">
+        <div class="cl" style="color:var(--alta)">Feijão, a surpresa positiva</div>
+        <p>O faturamento bruto subiu <b>19%</b>, a segunda maior alta do ano, atrás apenas da batata-inglesa. Pela mesma lógica do arroz, mas ao contrário: <b>oferta curta, preço bom.</b></p>
+        <p>Para 2026/27 a Conab estima <b>2,89 milhões de toneladas</b>, queda de 1,8% sobre as 2,95 Mi t de 2025/26, ainda assim suficiente para atender a demanda interna de cerca de 2,7 milhões de toneladas.</p>
+        <p class="nota">Cultura de ciclo curto e três safras no ano: reage a preço mais rápido que qualquer outra.</p>
+      </div>
+      <div class="card">
+        <div class="cl" style="color:var(--baixa)">Amendoim, queda de dois dígitos</div>
+        <p>Faturamento bruto <b>20,4% menor</b>. Na primeira safra de 2026/27 a Conab projeta área de <b>265,1 mil hectares</b>, queda de 3,5%, e produtividade de 4.149 kg por hectare, recuo de 10,2%.</p>
+        <p>O resultado é produção de <b>1,099 milhão de toneladas</b>, queda de 13,4%. Área menor e produtividade menor ao mesmo tempo: a combinação mais difícil de compensar.</p>
+      </div>
+      <div class="card">
+        <div class="cl" style="color:var(--amb)">Trigo, a dependência que cresceu</div>
+        <p>A maior retração proporcional do ciclo entre os grãos: <b>-27,1%</b>, somando <b>5,74 milhões de toneladas</b>.</p>
+        <p>A consequência aparece na balança: a projeção de <b>importações subiu para 7,06 milhões de toneladas</b>. O Brasil vai importar mais trigo do que produz.</p>
+        <p class="nota">Para quem planta no Sul, é a cultura de inverno que ficou mais exposta a clima e a câmbio ao mesmo tempo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Algodão</h2></div>
+    <p class="sec-sub">A cultura mais silenciosa do ano foi também a mais bem-sucedida em volume. Maior safra da série histórica da Conab, iniciada em 1976/77.</p>
+
+    <div class="driver">
+      <div class="big">4,14 Mi t<small>Algodão em pluma, safra 2025/26, maior da série desde 1976/77</small></div>
+      <div class="txt">
+        <p>A safra encerrou com a <b>colheita integralmente concluída</b> e produção de 4,14 milhões de toneladas de pluma, consolidando-se como a maior já registrada pela Conab. O avanço veio sobretudo de <b>produtividade, com alta de 4,9%</b>.</p>
+        <p>Para 2026/27 a projeção é de <b>4,2 milhões de toneladas</b>, apoiada na demanda internacional e na recuperação de área. As exportações projetadas somam <b>3,411 milhões de toneladas</b>, praticamente iguais às 3,418 Mi t do ciclo anterior.</p>
+      </div>
+    </div>
+
+    <div class="nota">
+      <b>Por que o algodão merece atenção de quem planta grão.</b> O algodão é a cultura que melhor remunerou a área no Centro-Oeste em 2026 e é a principal concorrente da soja e do milho na disputa por hectare em 2027. Quem tem estrutura para algodão passou o ano com uma alternativa que o produtor de grão puro não teve. <b>Isso não é sorte, é diversificação de portfólio dentro da porteira</b>, e é exatamente o tipo de decisão que se toma com planilha de margem por hectare, não com intuição.
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Boi gordo</h2></div>
+    <p class="sec-sub">O melhor ano da arroba em 32 anos. E, ao contrário de quase todo o resto do agro, aqui o recorde foi de margem e não apenas de volume.</p>
+
+    <div class="hero" style="border-left-color:var(--alta)">
+      <div class="num alta">+9,7%<small>Indicador do Boi Gordo Cepea, alta real de janeiro a outubro de 2026</small></div>
+      <div>
+        <p class="k">Recorde real, não recorde de manchete</p>
+        <p>Entre janeiro e outubro o Indicador do Boi Gordo Cepea/Esalq acumulou alta <b>real</b> de 9,7% sobre o mesmo período de 2025. Em outubro a arroba atingiu <b>R$ 379,55 em valores corrigidos pela inflação</b>, estabelecendo recorde real na série do Cepea iniciada em 1994. Em novembro a média nominal chegou a <b>R$ 394,55</b>. O último indicador de 18/12 ficou em <b>R$ 393,55</b>.</p>
+        <p>A diferença entre nominal e real importa. Preço nominal recorde acontece em qualquer ano de inflação alta. <b>Preço real recorde em 32 anos significa que a arroba comprou mais do que em qualquer momento desde o Plano Real.</b> Isso é poder de compra, e é o que paga a reposição.</p>
+        <p>O motor foi oferta, não demanda. A retenção de matrizes reduziu a disponibilidade de animais prontos justamente quando as exportações sustentavam a procura da indústria. A carne bovina in natura fechou o ano com receita recorde de <b>US$ 16 bilhões</b>.</p>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chead"><span class="t">Boi gordo: média anual nominal da arroba</span><span class="sb">Indicador Cepea/Esalq São Paulo, R$ por arroba, valores nominais</span></div>
+      <div class="chart-box tall"><canvas id="cBoi"></canvas></div>
+      <p class="chart-foot">Fonte: Cepea via Farmnews. A barra de 2026 é a média de novembro, não a média do ano fechado. Do fundo de 2023 até novembro de 2026 a arroba subiu 56,06% em termos nominais. Atenção: estes são valores nominais e não estão deflacionados, ao contrário do recorde real de outubro citado acima.</p>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="pt">O ciclo pecuário e o que ele projeta para 2027</span><span class="pv alta">Oferta restrita deve sustentar a arroba</span></div>
+      <div class="pbody">
+        <div class="rail">
+          <div class="rl"><span class="lbl">Indicador 18/12</span><span class="val">R$ 393,55</span></div>
+          <div class="rl"><span class="lbl">BGI dez/26</span><span class="val">R$ 394,75</span></div>
+          <div class="rl"><span class="lbl">BGI jan/27</span><span class="val">R$ 405,90</span></div>
+          <div class="rl"><span class="lbl">BGI mar/27</span><span class="val">R$ 408,45</span></div>
+          <div class="rl"><span class="lbl">Bezerro MS, real jan-nov</span><span class="val">+16,07%</span></div>
+          <div class="rl"><span class="lbl">Reposição</span><span class="val">9,32 @/bezerro</span></div>
+          <div class="rl"><span class="lbl">Projeção CNA 2027</span><span class="val">R$ 410 a R$ 440</span></div>
+          <div class="rl"><span class="lbl">Produção 2027, Conab</span><span class="val">11,41 Mi t</span></div>
+        </div>
+        <div class="pbody">
+          <p>As projeções para 2027 apontam continuidade de oferta limitada. A <b>CNA indica recuo de 4,5% na produção de carne bovina</b> em 2027 e a <b>Conab projeta 11,41 milhões de toneladas, queda de 3,6%</b>. As estimativas da CNA apontam arroba entre <b>R$ 410 e R$ 440</b> em São Paulo ao longo de 2027, e o Cepea espera exportações próximas de 4,1 milhões de toneladas, leve recuo sobre 2026.</p>
+          <p>O alerta está na outra ponta. A reposição subiu mais que o boi gordo: o <b>bezerro em Mato Grosso do Sul valorizou 16,07% em termos reais</b> entre janeiro e novembro, contra 9,7% do boi gordo. A relação de troca piorou para <b>9,32 arrobas por bezerro</b>, contra 9,09 na média de 2025.</p>
+          <p><b>O que isso significa na prática.</b> O pecuarista de ciclo completo teve um ano excelente. O recriador e o confinador que compram reposição tiveram um ano em que o preço de venda subiu, mas o custo de entrada subiu mais. <b>Preço alto de boi não é margem alta de confinamento</b>, e quem não separou as duas contas pode ter comemorado um resultado que não existia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">09</span><h2>Aves, suínos e ovos</h2></div>
+    <p class="sec-sub">O espelho exato do boi: produção recorde, exportação recorde e preço em queda. Quando a oferta cresce e a demanda interna não acompanha, o produtor paga a conta.</p>
+
+    <div class="driver">
+      <div class="big">5,855 Mi t<small>Exportações de carne de frango em 2026, alta de até 10%</small></div>
+      <div class="txt">
+        <p>A ABPA projeta produção de frango de até <b>16,15 milhões de toneladas</b> em 2026, alta de 5,6% sobre as 15,289 Mi t de 2025, e exportações de até <b>5,855 milhões de toneladas</b>, alta de 10% sobre 5,324 Mi t. O consumo per capita sobe de 46,7 para <b>48,1 quilos</b>.</p>
+        <p>E mesmo assim: em São Paulo, o <b>frango vivo registrou a menor média real para o período desde 2018</b>. O país exportou volume recorde e ainda terminou o ano com cerca de 330 mil toneladas a mais no mercado interno.</p>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chead"><span class="t">Aves e suínos: produção e exportação, 2025 a 2027</span><span class="sb">Milhões de toneladas. 2026 estimado e 2027 projetado pela ABPA em 09/12/2026</span></div>
+      <div class="chart-box tall"><canvas id="cAbpa"></canvas></div>
+      <p class="chart-foot">Fonte: ABPA, coletiva de balanço e projeções de 09/12/2026. Os valores de 2026 e 2027 são tetos de projeção, anunciados pela entidade com a expressão "até". Para 2027 a ABPA projeta que o Brasil alcance pela primeira vez 6 milhões de toneladas exportadas de frango.</p>
+    </div>
+
+    <div class="grid-cards">
+      <div class="card">
+        <div class="cl">Suínos</div>
+        <p>Produção de até <b>5,9 milhões de toneladas</b> em 2026, alta de 5,5% sobre 5,592 Mi t, e exportações de <b>1,57 milhão de toneladas</b>, alta de 4%.</p>
+        <p>Para 2027: produção de até <b>6,05 Mi t</b> (+2,5%) e exportações de até <b>1,63 Mi t</b> (+3,8%). Seria a primeira vez que o país supera 6 milhões de toneladas produzidas.</p>
+        <p class="nota">O Cepea projeta recuperação das cotações do suíno em 2027. O Mapa, em sentido contrário, projeta VBP de suínos em queda de 2,1%.</p>
+      </div>
+      <div class="card">
+        <div class="cl">Ovos</div>
+        <p>Produção em alta de até <b>4,3%</b> em 2026 e consumo per capita projetado em <b>312 unidades</b> por habitante em 2027.</p>
+        <p>O contraste está na exportação: os <b>embarques de ovos devem cair 29,1%</b> em 2026. O VBP de ovos tem projeção de queda de 5,2% em 2027.</p>
+        <p class="nota">Mercado essencialmente interno, e por isso o mais sensível à renda do consumidor brasileiro.</p>
+      </div>
+      <div class="card">
+        <div class="cl">A barreira que não caiu</div>
+        <p>A ABPA criticou publicamente o <b>novo adiamento europeu</b> para liberar o frango brasileiro, atribuindo o entrave a questões políticas e não sanitárias.</p>
+        <p>A entidade projeta exportações de até <b>6 milhões de toneladas</b> de frango em 2027, meta que depende em parte de mercados ainda fechados.</p>
+        <p class="nota">Risco político do comprador outra vez, na cadeia que menos pode estocar produto à espera de abertura.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">10</span><h2>Leite e derivados</h2></div>
+    <p class="sec-sub">O ano do leite teve duas metades opostas. Subiu seis meses seguidos até junho e devolveu o ganho no segundo semestre, derrubado pela importação.</p>
+
+    <div class="driver">
+      <div class="big">-3,14%<small>Preço real ao produtor, janeiro a outubro de 2026 sobre 2025</small></div>
+      <div class="txt">
+        <p>A média nacional ficou em <b>R$ 2,64 por litro</b> no acumulado até outubro, queda real de 3,14%. Em outubro isolado o Cepea apurou <b>R$ 2,6227 na Média Brasil</b> e <b>R$ 2,6552 em Goiás</b>, com recuo de 5,3% no mês.</p>
+        <p>O que mudou no meio do ano foi a importação. Os volumes de lácteos saltaram <b>23%, para 2,74 bilhões de litros</b> em equivalente leite, e essa oferta extra chegou justamente quando a captação nacional batia recorde.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="pt">O ano do leite em dois tempos</span><span class="pv" style="color:var(--amb)">+33,1% real até junho, devolvido no segundo semestre</span></div>
+      <div class="pbody">
+        <div class="rail">
+          <div class="rl"><span class="lbl">Dez/25, Média Brasil</span><span class="val">R$ 1,9966</span></div>
+          <div class="rl"><span class="lbl">Jan/26</span><span class="val">R$ 2,0216</span></div>
+          <div class="rl"><span class="lbl">Fev/26</span><span class="val">R$ 2,1464</span></div>
+          <div class="rl"><span class="lbl">Alta real jan a jun</span><span class="val">+33,1%</span></div>
+          <div class="rl"><span class="lbl">Out/26</span><span class="val">R$ 2,6227</span></div>
+          <div class="rl"><span class="lbl">Produção total</span><span class="val">37 bi litros</span></div>
+          <div class="rl"><span class="lbl">Captação formal</span><span class="val">27,32 bi litros</span></div>
+          <div class="rl"><span class="lbl">Importações, EqL</span><span class="val">2,74 bi litros</span></div>
+        </div>
+        <div class="pbody">
+          <p>2026 começou com o leite a sair de um buraco. Dezembro de 2025 fechou a <b>R$ 1,9966 por litro</b>, queda real de 25,79% sobre dezembro de 2024, depois de nove meses consecutivos de baixa. Em janeiro o preço reagiu e <b>subiu seis meses seguidos</b>, acumulando alta real de <b>33,1% até junho</b>.</p>
+          <p>O segundo semestre desfez boa parte disso. A recomposição da oferta interna, com <b>captação formal recorde de 27,32 bilhões de litros</b>, alta de 2,1%, encontrou-se com a importação a crescer 23%, e o preço cedeu. Os agentes consultados pelo Cepea esperam recuperação mais consistente <b>apenas a partir do segundo bimestre de 2027</b>.</p>
+          <p>Para 2027 o Cepea projeta avanço de produção. O Mapa projeta VBP do leite em alta de <b>5,8%</b>. <b>O risco continua a ser o mesmo de 2026: a importação não depende da produção brasileira, depende do câmbio e do excedente de quem produz fora.</b> Com o Focus a projetar dólar a R$ 5,55 no fim de 2027, o leite importado fica mais barato, não mais caro.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">11</span><h2>Pescado, caprinos e ovinos</h2></div>
+    <p class="sec-sub">Duas cadeias que raramente entram no noticiário de commodity e que fecharam 2026 em expansão estrutural, não cíclica.</p>
+
+    <div class="grid-cards">
+      <div class="card">
+        <div class="cl">Piscicultura acima de 1 milhão de toneladas</div>
+        <p>A produção nacional deve <b>permanecer acima de 1 milhão de toneladas</b> em 2026. Em 2025 foram <b>1,01 milhão de toneladas</b>, alta de 4,41%, primeira vez que o país cruzou essa marca.</p>
+        <p>A tilápia responde por cerca de <b>70% do volume</b> e cresceu <b>148,2% em uma década</b>, média de 10,3% ao ano nos últimos doze anos. O Paraná concentra cerca de 27% da produção.</p>
+        <p>O indicador de preços da tilápia da Peixe BR com o Cepea marcou média nacional de <b>R$ 9,30 por quilo</b> na semana de 23 a 27 de novembro, com <b>R$ 8,57 no Oeste do Paraná</b>.</p>
+        <p class="nota">Exportações de janeiro a setembro: 6,54 mil toneladas e R$ 201 milhões, queda de 27% em valor. A tilápia vietnamita entrou no mercado brasileiro e as tarifas americanas fecharam a porta de saída.</p>
+      </div>
+      <div class="card">
+        <div class="cl">Ovinos e caprinos: a inversão de tendência</div>
+        <p>Pela Pesquisa da Pecuária Municipal de 2025 do IBGE, analisada pela Embrapa, o rebanho ovino chegou a <b>22,31 milhões de cabeças</b>, alta de 1,55%, e o caprino a <b>13,52 milhões</b>, alta de 1,2%. São mais 341.253 ovinos e 158.352 caprinos.</p>
+        <p>O dado relevante é a inversão. Entre 2021 e 2025 o caprino crescia mais rápido, 3,3% ao ano contra 2,1%. Na comparação mais recente isso virou: <b>o ovino acelerou de 0,8% para 1,6% e o caprino desacelerou de 3,7% para 1,2%.</b></p>
+        <p>A concentração no Nordeste aprofundou-se: <b>96,6% dos caprinos</b> e <b>75,8% dos ovinos</b> do país. O Cepea registra o cordeiro entre as carnes valorizadas em 2026.</p>
+        <p class="nota">A Embrapa atribui a aceleração do ovino à entrada de frigoríficos e abatedouros, ou seja, à formalização do mercado. Dirigentes do setor projetam 40 milhões de ovinos na próxima década.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">12</span><h2>Café e cacau</h2></div>
+    <p class="sec-sub">As duas cadeias que mais subiram em 2024 e 2025 foram as duas que mais caíram em 2026. A oferta voltou, e voltou com força nas duas.</p>
+
+    <div class="hero" style="border-left-color:var(--baixa)">
+      <div class="num baixa">-23,7%<small>Café arábica, média de 2026 até 21/12 sobre a média de 2025, nominal</small></div>
+      <div>
+        <p class="k">O preço recorde de 2025 era escassez, e a escassez acabou</p>
+        <p>O Indicador Cepea/Esalq do café arábica acumulou desvalorização nominal de <b>23,7%</b> na média de 2026, e o <b>robusta caiu 33,9%</b>. Depois dos recordes reais de 2025, a produção recorde de arábica no Brasil e a safra elevada de robusta no Vietnã derrubaram as cotações.</p>
+        <p>Em Nova York, o arábica testou a mínima na segunda semana de junho a <b>US$ 2,44 por libra</b> e a máxima no fim de agosto a <b>US$ 3,77 por libra</b>, segundo o Rabobank. A amplitude foi de 54,51% entre o fundo e o topo do mesmo ano.</p>
+        <p>E as exportações bateram recorde atrás de recorde: <b>5,3 milhões de sacas em outubro</b>, o maior volume mensal desde o início da série do Cecafé em 1990. <b>Vender mais não compensou vender mais barato</b>, e o VBP do café fechou 10% abaixo de 2025.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="pt">Cacau: a maior queda proporcional de todo o agro em dois anos</span><span class="pv baixa">De quase US$ 12.220/t em abril de 2024 a menos de US$ 3.100/t em fevereiro de 2026</span></div>
+      <div class="pbody">
+        <div class="rail">
+          <div class="rl"><span class="lbl">Pico abr/2024</span><span class="val">US$ 12.220/t</span></div>
+          <div class="rl"><span class="lbl">Fev/2026</span><span class="val">&lt; US$ 3.100/t</span></div>
+          <div class="rl"><span class="lbl">Queda no início de 2026</span><span class="val">-24%</span></div>
+          <div class="rl"><span class="lbl">Estoques ICE, 31/03</span><span class="val">8,25 meses</span></div>
+          <div class="rl"><span class="lbl">Superávit 25/26 realizado</span><span class="val">494 mil t</span></div>
+        </div>
+        <div class="pbody">
+          <p>O cacau fez em 2026 o caminho inverso do que fez em 2024. Saiu de um pico de quase <b>US$ 12.220 por tonelada em abril de 2024</b> e chegou a negociar <b>abaixo de US$ 3.100 em fevereiro de 2026</b>, o menor nível desde maio de 2023. Só nas primeiras semanas de 2026 a queda acumulada já era de <b>24%</b>.</p>
+          <p>Dois movimentos se somaram. A oferta da África Ocidental recuperou com clima favorável na Costa do Marfim e em Gana, e a <b>demanda caiu porque o preço alto destruiu a moagem</b>: a indústria brasileira processou menos de 200 mil toneladas pela primeira vez desde 2018. Os estoques certificados na ICE chegaram ao recorde de <b>8,25 meses de cobertura</b> em 31 de março.</p>
+          <p>A temporada 2025/26, encerrada em setembro, fechou com <b>superávit de 494 mil toneladas</b> pela StoneX, a maior recomposição de oferta desde 2020/21. Gana e Costa do Marfim cortaram os pagamentos aos produtores para acompanhar a queda internacional, e muitos ainda aguardavam liquidação de estoques já vendidos aos governos.</p>
+          <p class="nota">Para 2027 as consultorias divergem frontalmente, e esta é uma das divergências declaradas no fim desta edição.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cenarios">
+      <div class="cen bull"><h4><i class="dot" style="background:#34d399"></i>Café, alta</h4><p>Geada no inverno de 2027 ou seca entre setembro e fevereiro quebram a expectativa de supersafra. Os estoques mundiais continuam baixos apesar da queda de preço, e essa combinação de estoque curto com oferta grande é exatamente a que produz volatilidade violenta.</p></div>
+      <div class="cen base"><h4><i class="dot" style="background:#60a5fa"></i>Café, base</h4><p>A safra 2027/28 confirma-se grande, possivelmente acima de 80 milhões de sacas, e o preço acomoda em patamar inferior ao de 2026 sem novo colapso. Exportações seguem fortes e o produtor compensa preço com volume, até onde o custo permitir.</p></div>
+      <div class="cen bear"><h4><i class="dot" style="background:#f87171"></i>Cacau e café, pressão</h4><p>Superávit global confirmado nas duas cadeias, demanda industrial ainda fraca e câmbio mais forte. No cacau, a recomposição de estoques na ICE ainda não foi consumida. É o cenário em que o preço de 2026 passa a ser o teto de 2027, e não o piso.</p></div>
+    </div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">13</span><h2>Laranja e suco</h2></div>
+    <p class="sec-sub">A citricultura teve o problema mais difícil de resolver de todo o agro em 2026: safra menor e preço menor ao mesmo tempo. Isso só acontece quando o problema é demanda.</p>
+
+    <div class="driver">
+      <div class="big">R$ 27,00<small>Caixa de 40,8 kg da laranja para indústria, dezembro de 2026</small></div>
+      <div class="txt">
+        <p>O preço da laranja destinada à indústria caiu <b>6,7% em trinta dias</b>, para R$ 27,00 por caixa, segundo a Consultoria Agro do Itaú BBA. Em 3 de agosto a fruta estava a <b>R$ 30,57</b> no mercado spot, já 30% abaixo de doze meses antes.</p>
+        <p>No mercado externo, o suco concentrado e congelado negociado em Nova York recuou cerca de <b>40%</b>, para <b>US$ 154,95 por libra-peso</b>. O Rabobank calcula queda de cerca de <b>60% desde o pico de 2024</b>.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="pt">Por que uma safra menor não sustentou o preço</span><span class="pv baixa">Estoques industriais cheios e consumo global em queda</span></div>
+      <div class="pbody">
+        <div class="rail">
+          <div class="rl"><span class="lbl">Safra 25/26 final</span><span class="val">292,9 Mi cx</span></div>
+          <div class="rl"><span class="lbl">26/27, Fundecitrus 08/05</span><span class="val">255,2 Mi cx</span></div>
+          <div class="rl"><span class="lbl">26/27, revisão dezembro</span><span class="val">267,45 Mi cx</span></div>
+          <div class="rl"><span class="lbl">Embarques FCOJ</span><span class="val">805 mil t</span></div>
+          <div class="rl"><span class="lbl">Receita de exportação</span><span class="val">US$ 2,54 bi</span></div>
+        </div>
+        <div class="pbody">
+          <p>O Fundecitrus projetou em 8 de maio a safra 2026/27 em <b>255,2 milhões de caixas</b>, queda de 12,9% sobre as 292,9 Mi cx finais da temporada anterior. A reestimativa de dezembro elevou o número para <b>267,45 milhões de caixas</b>.</p>
+          <p>Mesmo com menos fruta, o preço não reagiu. A razão é que a safra 2025/26 foi 27% maior que a anterior e os embarques cresceram apenas <b>3,7%</b>, para 805 mil toneladas em equivalente FCOJ e receita de US$ 2,54 bilhões. A diferença virou <b>estoque industrial</b>, sobretudo de suco concentrado, e estoque cheio anula safra curta.</p>
+          <p>Há ainda um efeito que raramente se discute: o preço do suco no varejo continuou a subir mesmo com o FCOJ a cair 60%, e isso reduziu o volume consumido. <b>A cadeia perdeu consumidor no caminho, e consumidor perdido não volta com desconto de atacado.</b></p>
+          <p class="nota">As chuvas do fim do ano aumentaram o peso das laranjas e atrasaram a colheita, mas também podem reduzir o teor de sólidos solúveis e afetar o rendimento industrial. A próxima reestimativa do Fundecitrus, em fevereiro de 2027, é o dado a aguardar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">14</span><h2>Cana, açúcar e etanol</h2></div>
+    <p class="sec-sub">O setor sucroenergético passou 2026 a fazer uma escolha clara: moer para etanol e deixar o açúcar para depois. Foi a decisão certa.</p>
+
+    <div class="driver">
+      <div class="big">611,15 Mi t<small>Moagem final da safra 2025/26 no Centro-Sul, Unica</small></div>
+      <div class="txt">
+        <p>A safra 2025/26 encerrou com <b>611,15 milhões de toneladas</b> moídas, queda de 1,73%. Mesmo assim foi a <b>quarta maior moagem histórica do Centro-Sul</b> e a segunda maior produção de etanol e de açúcar, segundo a Unica.</p>
+        <p>A safra 2026/27 abriu em aceleração e acumulava <b>412,37 milhões de toneladas até agosto</b>, alta de 1,81%. O mix virou para o biocombustível: dois terços da cana foram para etanol na abertura.</p>
+      </div>
+    </div>
+
+    <div class="grid-cards">
+      <div class="card">
+        <div class="cl">O mix escolheu o etanol</div>
+        <p>Na segunda quinzena de abril, <b>59,7% da cana processada</b> foi para etanol, contra 54,3% no mesmo período da safra anterior. Na primeira quinzena, a produção de etanol de cana e milho saltou <b>33,32%</b>, para 1,23 bilhão de litros.</p>
+        <p>A contrapartida foi o açúcar. Em junho a produção caiu <b>26,33%</b>, para 3,9 milhões de toneladas, e no acumulado até julho somava 10,75 Mi t, retração de 12,38%.</p>
+      </div>
+      <div class="card">
+        <div class="cl">O etanol de milho avança</div>
+        <p>A produção de etanol de milho atingiu <b>804,42 milhões de litros</b> até maio e <b>1,57 bilhão de litros</b> até junho, avanço de 8,63% sobre o mesmo período anterior.</p>
+        <p>Esta é a ponte entre duas cadeias deste informativo. <b>O etanol de milho é o único grande comprador novo do milho brasileiro</b>, e por isso é a variável que pode mudar a formação de preço do grão no Centro-Oeste nos próximos anos.</p>
+      </div>
+      <div class="card">
+        <div class="cl">O resultado na porteira</div>
+        <p>O faturamento bruto da cana caiu <b>7,8%</b> em 2026, segundo o Mapa. Moer mais e produzir menos açúcar protegeu caixa, mas não evitou a queda de receita.</p>
+        <p class="nota">Para quem fornece cana, o indicador a acompanhar em 2027 é o ATR e não a tonelada moída. Volume sem sacarose não paga conta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">15</span><h2>Eucalipto e celulose</h2></div>
+    <p class="sec-sub">A única cadeia desta edição cujo preço é decidido quase inteiramente fora do Brasil, e cujo comprador é um só: a China.</p>
+
+    <div class="driver">
+      <div class="big">US$ 560/t<small>Fundo do ciclo da celulose de fibra curta na China em 2026</small></div>
+      <div class="txt">
+        <p>A BHKP, celulose de fibra curta feita de eucalipto, estabilizou perto de <b>US$ 560 por tonelada</b> na China e o Itaú BBA avaliou esse patamar como o <b>fundo do ciclo</b>. Nesse nível, cerca de <b>10% da capacidade global de fibra curta opera abaixo do custo</b>.</p>
+        <p>A recuperação do segundo semestre levou a Suzano a tentar levar o preço a <b>US$ 600 por tonelada</b>. O desafio começa em 2027.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="pt">As projeções para 2027 divergem, e a razão é a capacidade nova</span><span class="pv" style="color:var(--amb)">De US$ 550/t a US$ 650/t conforme a casa</span></div>
+      <div class="pbody">
+        <div class="rail">
+          <div class="rl"><span class="lbl">Itaú BBA, 2026</span><span class="val">US$ 580/t</span></div>
+          <div class="rl"><span class="lbl">Itaú BBA, 2027</span><span class="val">US$ 550/t</span></div>
+          <div class="rl"><span class="lbl">Rabobank, início 2027</span><span class="val">US$ 630/t</span></div>
+          <div class="rl"><span class="lbl">Rabobank, meio 2027</span><span class="val">US$ 570/t</span></div>
+          <div class="rl"><span class="lbl">Rabobank, 4T 2027</span><span class="val">US$ 650/t</span></div>
+          <div class="rl"><span class="lbl">Premissa real de longo prazo</span><span class="val">US$ 585/t</span></div>
+          <div class="rl"><span class="lbl">Capacidade nova na China</span><span class="val">6,8 Mi t</span></div>
+        </div>
+        <div class="pbody">
+          <p>O que divide as projeções é um número: cerca de <b>6,8 milhões de toneladas de nova capacidade integrada</b> devem entrar em operação na China entre o quarto trimestre de 2026 e 2027. Somam-se os projetos Oki II, da APP, e Sucuriú, da Arauco.</p>
+          <p>O Itaú BBA cortou a projeção de preço médio na China de US$ 590 para <b>US$ 580 por tonelada em 2026</b> e de US$ 570 para <b>US$ 550 em 2027</b>, mantendo premissa real de longo prazo em US$ 585. O Rabobank desenha uma trajetória em U para 2027: perto de <b>US$ 630 no início, cerca de US$ 570 no meio do ano e de volta a US$ 650 no quarto trimestre</b>.</p>
+          <p>Para quem planta eucalipto no Brasil o que importa é menos o preço spot e mais o custo. A Suzano reportou custo caixa de produção, excluindo paradas, de <b>R$ 843 por tonelada</b> no segundo trimestre, e o mercado trabalha com algo próximo de R$ 787 por tonelada em 2027. <b>Numa cadeia em que o preço é dado de fora, a única variável que o produtor controla é o custo da madeira posta na fábrica.</b></p>
+          <p class="nota">Produtos florestais exportaram US$ 1,5 bilhão apenas em novembro de 2026, quarto maior grupo da pauta do agro no mês.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">16</span><h2>Frutas e hortifrúti</h2></div>
+    <p class="sec-sub">O quarto recorde anual seguido de receita de exportação, e o único segmento desta edição em que preço e volume subiram juntos.</p>
+
+    <div class="hero" style="border-left-color:var(--alta)">
+      <div class="num alta">US$ 1,5 bi<small>Exportações brasileiras de frutas em 2026, quarto recorde anual consecutivo</small></div>
+      <div>
+        <p class="k">A fruticultura foi a boa notícia discreta do ano</p>
+        <p>As exportações devem fechar 2026 perto de <b>US$ 1,5 bilhão</b>, superando o recorde de US$ 1,45 bilhão de 2025, com crescimento de pelo menos <b>5%</b> na receita, segundo a Abrafrutas. É o quarto ano consecutivo de recorde.</p>
+        <p>A <b>manga respondeu sozinha por 27% da receita</b>, com limão e melão a somarem 13% cada. No primeiro semestre os embarques somaram <b>US$ 707,9 milhões e 619,1 mil toneladas</b>, altas de 20,64% em valor e 13,32% em volume. A manga cresceu 42,41% em valor e 37,96% em volume no período.</p>
+        <p>Dentro da porteira, a <b>batata-inglesa liderou todas as culturas do levantamento do Mapa, com alta de 39,9%</b> no faturamento bruto. Nas hortaliças, o tomate subiu e a batata foi pressionada pela safra de inverno, num segmento onde a escassez de mão de obra passou a redefinir processos.</p>
+      </div>
+    </div>
+
+    <div class="nota">
+      <b>O aviso para 2027 vem do próprio setor.</b> O presidente da Abrafrutas afirma que <b>a escassez que elevou os preços em 2026 dá lugar a abundância em 2027</b>. A entidade prevê novo recorde de receita, mas a leitura econômica é outra: mais volume com mais oferta global costuma significar <b>receita maior e margem menor</b>. Já se viu isso em 2026 no café, no cacau e na laranja. A uva já exporta com tarifa zero para a União Europeia, que segue como principal compradora, e isso é vantagem real, mas vantagem tarifária não compensa queda de preço se a oferta mundial crescer junto.
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">17</span><h2>Crédito rural: a conta que não fechou</h2></div>
+    <p class="sec-sub">Esta é a seção mais importante da edição, e a que menos aparece nos balanços de fim de ano. Em 2026 o problema do agro brasileiro deixou de ser produtivo e passou a ser financeiro.</p>
+
+    <div class="hero" style="border-left-color:var(--baixa)">
+      <div class="num baixa">7,39%<small>Inadimplência total do crédito rural em abril de 2026</small></div>
+      <div>
+        <p class="k">Cinco vezes em dois anos</p>
+        <p>Em maio de 2024 a inadimplência do crédito rural era de <b>1,49%</b>. Em abril de 2026 chegou a <b>7,39%</b>, cerca de cinco vezes mais. Nas operações contratadas a <b>taxas de mercado</b>, sem subsídio, o índice atingiu <b>13,29%</b>. Os dados são da Nota Técnica do Observatório do Crédito e Seguro Rural da FGVAgro.</p>
+        <p>No mesmo período, o <b>valor efetivamente contratado caiu de R$ 453,5 bilhões para R$ 309,8 bilhões</b>. Não é falta de recurso anunciado. É crédito que não vira contrato, porque o produtor não consegue tomar ou o banco não consegue conceder.</p>
+        <p>O diagnóstico da FGVAgro é direto: queda nas contratações, aumento da inadimplência, juros elevados, retração do investimento rural e menor cobertura do seguro rural. <b>É a descrição clínica de um setor descapitalizado operando com safra recorde.</b></p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="pt">Plano Safra 2026/27: mais recurso, juro menor, e ainda assim caro</span><span class="pv" style="color:var(--amb)">R$ 610,3 bilhões, de 1º de julho de 2026 a 30 de junho de 2027</span></div>
+      <div class="pbody">
+        <div class="rail">
+          <div class="rl"><span class="lbl">Crédito rural total</span><span class="val">R$ 610,3 bi</span></div>
+          <div class="rl"><span class="lbl">Agricultura empresarial</span><span class="val">R$ 525,1 bi</span></div>
+          <div class="rl"><span class="lbl">Pronaf</span><span class="val">R$ 85,2 bi</span></div>
+          <div class="rl"><span class="lbl">Pronamp</span><span class="val">R$ 72,6 bi</span></div>
+          <div class="rl"><span class="lbl">Investimentos</span><span class="val">R$ 140,2 bi</span></div>
+          <div class="rl"><span class="lbl">Menor taxa do Plano</span><span class="val">8,0% a.a.</span></div>
+          <div class="rl"><span class="lbl">Teto Pronamp</span><span class="val">9,0% a.a.</span></div>
+          <div class="rl"><span class="lbl">Custeio empresarial</span><span class="val">12,5% a.a.</span></div>
+        </div>
+        <div class="pbody">
+          <p>O Plano Safra 2026/27 foi lançado em 30 de junho com <b>R$ 610,3 bilhões</b> para o crédito rural, alta de 2,6%, dos quais <b>R$ 525,1 bilhões</b> para a agricultura empresarial, alta de 1,7%, e R$ 85,2 bilhões para o Pronaf. Os investimentos em modernização subiram de R$ 101,5 bilhões para <b>R$ 140,2 bilhões</b>.</p>
+          <p>As taxas caíram em praticamente todas as linhas: a maioria passou de 14% para <b>12% ao ano</b>, o Pronamp de 10% para <b>9%</b>, e a menor taxa do Plano ficou em <b>8%</b>. O RenovAgro Ambiental e de recuperação de pastagens ficou em 8,5%.</p>
+          <p>O problema é de comparação, não de direção. <b>Com a Selic em 13,75% e o IPCA em 5,21%, um custeio a 12,5% ao ano custa cerca de 6,9% reais.</b> É menos que o juro real da economia, mas é muito para uma atividade cujo faturamento bruto caiu 2,4% no ano. E o montante anunciado <b>não acompanhou a inflação</b> na comparação com o Plano anterior, enquanto o orçamento de equalização das taxas cresceu mais de 35%, o que indica que a conta do subsídio está a ficar pesada para o Tesouro.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nota">
+      <b>O que fazer com esta informação.</b> Inadimplência de 13,29% nas operações a taxas de mercado significa que mais de um em cada oito contratos livres está em atraso. Se a sua operação tem dívida contratada a taxa de mercado, a conversa com o banco em 2027 não vai ser sobre tomar mais. Vai ser sobre <b>alongar o que já existe</b>, e essa conversa se ganha com número na mesa: fluxo de caixa projetado, cobertura do serviço da dívida, garantias atualizadas e margem por hectare por cultura. <b>Quem chega ao banco sem esses quatro números chega como pedinte. Quem chega com eles chega como contraparte.</b>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">18</span><h2>O que esperar de 2027</h2></div>
+    <p class="sec-sub">As projeções oficiais convergem para recuperação. O risco que todas citam é o mesmo, e é climático.</p>
+
+    <div class="grid-cards">
+      <div class="card">
+        <div class="cl" style="color:var(--alta)">O que as entidades projetam</div>
+        <ul>
+          <li>PIB do agro: <b>+2%</b>, até R$ 3,33 trilhões (CNA)</li>
+          <li>VBP: <b>R$ 1,6 trilhão, +4,7%</b> (CNA) ou <b>+2,6% a +3%</b> (Mapa)</li>
+          <li>Faturamento da pecuária: <b>+9%</b> (CNA)</li>
+          <li>Safra de grãos 2026/27: <b>366,13 Mi t</b>, novo recorde (Conab)</li>
+          <li>Área plantada: <b>85,3 Mi ha, +2,3%</b></li>
+          <li>Soja: VBP de <b>R$ 408 bi, +9,8%</b> (Mapa)</li>
+          <li>Frango: VBP <b>+9,7%</b>, R$ 123,40 bi (Mapa)</li>
+          <li>Bovinos: VBP <b>+5,7%</b>, R$ 272,81 bi (Mapa)</li>
+          <li>Leite: VBP <b>+5,8%</b> (Mapa)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="cl" style="color:var(--baixa)">O que pode dar errado</div>
+        <ul>
+          <li><b>El Niño forte</b>, apontado pela CNA como o principal risco do ano e já a preocupar o plantio no Centro-Oeste e no Matopiba</li>
+          <li>Produtividade média projetada em <b>queda de 1%</b>: o recorde depende de área, não de rendimento</li>
+          <li><b>Protecionismo</b> na Europa, nos EUA e na China, segundo a CNA</li>
+          <li>Selic ainda em <b>dois dígitos</b> e inflação acima do teto pelo terceiro ano</li>
+          <li>Crédito represado e <b>inadimplência em patamar inédito</b></li>
+          <li>Câmbio projetado a <b>R$ 5,55</b>, o que barateia importado e aperta exportador</li>
+          <li>Suínos e ovos com VBP projetado <b>em queda</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sintese">
+      <h3>Síntese por cadeia para 2027</h3>
+      <div class="matriz">
+        <div class="mtile"><div class="h">Soja</div><div class="vb alta">Recuperação de faturamento</div><div class="ac">VBP projetado em R$ 408 bi. Área cresce só 1,4%, a menor em vinte anos.</div></div>
+        <div class="mtile"><div class="h">Milho</div><div class="vb" style="color:var(--amb)">Oferta pesada</div><div class="ac">Segunda safra de 113,25 Mi t pressiona. Etanol de milho é a única demanda nova.</div></div>
+        <div class="mtile"><div class="h">Boi gordo</div><div class="vb alta">Arroba sustentada</div><div class="ac">Produção cai 3,6% a 4,5%. CNA projeta R$ 410 a R$ 440. Reposição é o risco.</div></div>
+        <div class="mtile"><div class="h">Dólar</div><div class="vb neutro">Focus vê R$ 5,55</div><div class="ac">Projeção a doze meses. Em 2026 a Ptax andou 21,92%: não planeje com ponto fixo.</div></div>
+        <div class="mtile"><div class="h">Café</div><div class="vb baixa">Safra grande</div><div class="ac">2027/28 pode passar de 80 Mi sacas. Estoque mundial baixo mantém volatilidade.</div></div>
+        <div class="mtile"><div class="h">Cacau</div><div class="vb" style="color:var(--amb)">Consultorias divergem</div><div class="ac">StoneX vê déficit de 64 mil t, Hedgepoint vê superávit. Volatilidade garantida.</div></div>
+        <div class="mtile"><div class="h">Cana</div><div class="vb neutro">Mix decide</div><div class="ac">Etanol segue favorecido. Para o fornecedor, o indicador é o ATR, não a tonelada.</div></div>
+        <div class="mtile"><div class="h">Leite</div><div class="vb" style="color:var(--amb)">Só reage em março</div><div class="ac">Cepea espera recuperação a partir do segundo bimestre. Importação é o teto.</div></div>
+        <div class="mtile"><div class="h">Pescado</div><div class="vb neutro">Acima de 1 Mi t</div><div class="ac">Sem repetir o crescimento de 2025. Concorrência vietnamita e tarifa dos EUA.</div></div>
+        <div class="mtile"><div class="h">Ovinos</div><div class="vb alta">Demanda formal cresce</div><div class="ac">Frigoríficos mais atuantes. Cordeiro entre as carnes valorizadas em 2026.</div></div>
+        <div class="mtile"><div class="h">Laranja</div><div class="vb baixa">Estoque pesa</div><div class="ac">Safra menor não sustentou preço. Reestimativa do Fundecitrus em fevereiro.</div></div>
+        <div class="mtile"><div class="h">Aves</div><div class="vb alta">6 Mi t exportadas</div><div class="ac">Primeira vez na história, se a Europa abrir. Preço interno é o ponto fraco.</div></div>
+        <div class="mtile"><div class="h">Suínos</div><div class="vb" style="color:var(--amb)">Projeções conflitam</div><div class="ac">Cepea vê recuperação de preço, Mapa projeta VBP em queda de 2,1%.</div></div>
+        <div class="mtile"><div class="h">Feijão</div><div class="vb alta">Melhor relação do ano</div><div class="ac">VBP subiu 19% em 2026. Ciclo curto: reage a preço mais rápido que todos.</div></div>
+        <div class="mtile"><div class="h">Algodão</div><div class="vb alta">4,2 Mi t de pluma</div><div class="ac">Melhor remuneração por hectare no Centro-Oeste. Disputa área com soja e milho.</div></div>
+        <div class="mtile"><div class="h">Celulose</div><div class="vb baixa">Capacidade nova na China</div><div class="ac">6,8 Mi t entram até 2027. Itaú vê US$ 550/t, Rabobank vê até US$ 650/t.</div></div>
+        <div class="mtile"><div class="h">Arroz</div><div class="vb baixa">Área migra de novo</div><div class="ac">Nova queda de 4,7%. Preço baixo continua a empurrar hectare para soja e milho.</div></div>
+        <div class="mtile"><div class="h">Frutas</div><div class="vb" style="color:var(--amb)">Recorde com margem menor</div><div class="ac">Abrafrutas prevê nova receita recorde, mas avisa: a escassez vira abundância.</div></div>
+      </div>
+      <div class="acao">
+        <b>A decisão que atravessa todas as cadeias em 2027.</b> Cadeia a cadeia, uma história diferente, e um só padrão: <b>em 2026 quem tinha oferta curta ganhou preço e quem tinha oferta cheia perdeu</b>. Boi, feijão e batata ganharam por escassez. Café, cacau, laranja, arroz, milho e leite perderam por abundância. Nenhuma dessas cadeias foi explicada por câmbio, por juro ou por tarifa, embora todas tenham sido afetadas pelos três. Para 2027 a pergunta não é qual commodity vai subir. É esta: <b>se o preço da sua cultura cair 15%, a sua operação ainda fecha?</b> Quem sabe responder já fez a conta. Quem não sabe vai descobrir no meio da safra, que é o pior momento possível para descobrir.
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">19</span><h2>Divergências declaradas e nota metodológica</h2></div>
+    <p class="sec-sub">Esta edição cruzou dezenas de fontes para vinte e uma cadeias. Onde elas não fecham, o dever é declarar e não escolher em silêncio.</p>
+
+    <div class="errata">
+      <p class="ins"><b>Café, safra 2026/27.</b> As estimativas divergem muito mais do que o normal: Conab <b>66,2 Mi sacas</b>, Rabobank <b>73,3 Mi</b>, Sucafina <b>75,4 Mi</b>, StoneX <b>75,3 Mi</b> revisadas depois para <b>77,2 Mi</b>, e Marex <b>75,9 Mi</b>. A diferença entre o menor e o maior número é de <b>11 milhões de sacas</b>, mais do que a safra anual de muitos países. Esta edição cita as estimativas com o nome de quem as fez e não publica média entre elas.</p>
+      <p class="ins"><b>Cacau, balanço 2026/27.</b> A StoneX projeta <b>déficit de 64 mil toneladas</b>, com queda de produção e recuperação gradual da demanda. A Hedgepoint projeta <b>superávit</b> na mesma safra e considera provável novo excedente em 2027/28. São conclusões opostas sobre o mesmo mercado. Não há como reconciliá-las e não tentamos.</p>
+      <p class="ins"><b>Boi gordo, qual é o recorde real.</b> Duas leituras circulam. O Panorama Pecuário Cepea, divulgado em 04/12 com dados até outubro, registra a arroba de <b>outubro a R$ 379,55 em valores corrigidos pela inflação</b> como recorde real da série de 1994. Publicações posteriores noticiaram a média <b>nominal de novembro, R$ 394,55</b>, também como recorde real. São números diferentes com nomes iguais. Esta edição usa R$ 379,55 como o valor real e R$ 394,55 como o valor nominal, e diz qual é qual em cada menção.</p>
+      <p class="ins"><b>VBP de 2026.</b> O levantamento de outubro do Mapa indica <b>R$ 1,46 trilhão</b>, queda de 2,6% sobre o recorde de R$ 1,504 trilhão de 2025. O levantamento de novembro indica <b>R$ 1,49 trilhão</b>, queda de 2,4%. Esta edição usa o de novembro por ser o mais recente, e cita o de outubro quando a variação por cultura vem daquele levantamento.</p>
+      <p class="ins"><b>VBP de 2027.</b> A CNA projeta <b>R$ 1,6 trilhão, alta de 4,7%</b>. O Mapa projeta alta de <b>2,6% a 3%</b>, acima de R$ 1,5 trilhão. A diferença entre as duas projeções é de cerca de R$ 70 bilhões. Ambas aparecem com o nome da fonte.</p>
+      <p class="ins"><b>Exportações do agro em 2026.</b> O dado fechado é de <b>US$ 164,6 bilhões até novembro</b>. Para o ano completo, o Mapa projeta entre <b>US$ 175 bi e US$ 177 bi</b> e a CNA projeta <b>US$ 179,4 bi</b>. Nenhuma é número realizado, e esta edição trata as duas como projeção.</p>
+      <p class="ins"><b>Safra de grãos 2025/26.</b> Conab apurou <b>361,7 Mi t</b>, alta de 2,6%, em área de 83,5 Mi ha. O IBGE apurou crescimento de 2%, em área de 83,1 Mi ha. No arroz a diferença foi maior: Conab <b>11,08 Mi t</b>, queda de 13,2%, contra IBGE <b>11,2 Mi t</b>, queda de 11,2%.</p>
+      <p class="ins"><b>Rebanho ovino.</b> A base oficial é a Pesquisa da Pecuária Municipal de 2025 do IBGE, com <b>22,31 milhões de cabeças</b>. Publicação setorial de 29/12 fala em rebanho que <b>supera 23 milhões</b>. Os números referem-se a momentos diferentes e esta edição usa o do IBGE, que é o apurado.</p>
+      <p class="ins"><b>Carnes na pauta de exportação.</b> Duas apurações do mesmo grupo no mesmo período: <b>US$ 31,3 bilhões</b> numa publicação e <b>US$ 31,6 bilhões</b> noutra, ambas para janeiro a novembro. A diferença é de agregação de produtos e não foi possível reconciliar.</p>
+      <p class="ins"><b>Leite, Média Brasil de outubro.</b> O indicador oficial do Cepea é <b>R$ 2,6227 por litro</b>. A cobertura jornalística arredondou para R$ 2,62. Esta edição usa o valor apurado com quatro casas e registra o arredondamento.</p>
+    </div>
+
+    <div class="nota">
+      <b>Como esta edição foi construída.</b> Cada número veio da fonte que o apura, com data e página de origem, e não de memória nem de estimativa. Onde o número é derivado de outros, o cálculo foi registado antes de ser escrito, com as parcelas e a origem de cada uma. Onde a série não existia na nossa base, dissemos de onde veio. <b>Valores nominais e reais estão sempre separados e identificados</b>, porque misturar os dois é o erro mais comum nos balanços de fim de ano: preço nominal recorde acontece todo ano em que há inflação. Projeção é sempre atribuída a quem a fez, e nunca apresentada como dado. Onde duas fontes credíveis divergem, as duas aparecem, como na seção acima. <b>Nenhuma média foi calculada entre fontes divergentes.</b>
+    </div>
+
+    <div class="fontes">
+      <b>Fontes desta edição.</b> CNA e Cepea, balanço do agronegócio 2026 e projeções 2027, 29/12/2026. Cepea/Esalq-USP: indicadores de soja, milho, boi gordo, bezerro, café arábica e robusta, leite, tilápia e frango vivo; Panorama Pecuário Cepea 2026/2027, 04/12/2026; Boletim do Leite. Mapa, Secretaria de Política Agrícola: Valor Bruto da Produção, levantamentos de outubro e novembro de 2026; estatísticas de comércio exterior do agronegócio, novembro de 2026; Plano Safra 2026/27. Conab: Acompanhamento da Safra Brasileira de Grãos, levantamentos de 2025/26 e 2026/27, incluindo o 3º levantamento de dezembro de 2026; custos de produção. Banco Central: série da Ptax de venda, decisão do Copom de 09/12/2026, Boletim Focus de 28/12/2026. IBGE: Pesquisa da Pecuária Municipal 2025 e Levantamento Sistemático da Produção Agrícola. ABPA, balanço e projeções de 09/12/2026. Unica, acompanhamentos quinzenais da safra 2025/26 e 2026/27. Cecafé, estatísticas de embarques. Fundecitrus, estimativas da safra 2026/27 de maio e dezembro. Embrapa Caprinos e Ovinos, Centro de Inteligência e Mercado, Boletim nº 33, outubro de 2026. Peixe BR, Anuário Brasileiro da Piscicultura 2026, e indicador de preços da tilápia com o Cepea. Abrafrutas, balanços trimestrais e projeções. FGVAgro, Observatório do Crédito e Seguro Rural. ICCO e StoneX, balanços de cacau. Rabobank, perspectivas 2027 de café e celulose. Itaú BBA, Agro Mensal de dezembro de 2026 e relatórios setoriais de papel e celulose. StoneX, Hedgepoint, Sucafina e Marex, estimativas de safra. B3, Boletim Diário de Informações. Farmnews, séries históricas elaboradas a partir de dados do Cepea.
+    </div>
+  </div>
+</section><section>
+  <div class="wrap">
+    <div class="cta">
+      <h3>Vinte e uma cadeias, um só padrão: em 2026 o recorde de produção não pagou a conta. A sua pagou?</h3>
+      <p>Esta edição mostrou o mesmo desenho repetido de cultura em cultura. Safra recorde, exportação recorde, faturamento em queda. Nenhum desses números diz nada sobre a <strong>sua</strong> fazenda. Soja a R$ 165,59 em Paranaguá é lucro para quem produz a R$ 130,00 e prejuízo para quem produz a R$ 170,00, e no interior do Paraná o preço nem é esse, é R$ 157,13. A arroba em recorde real de 32 anos é margem excelente para o ciclo completo e pode ser margem apertada para o confinador que pagou 9,32 arrobas pelo bezerro.</p>
+      <p>A RuralIn faz esse cruzamento. Não entregamos relatório, entregamos <strong>a decisão já calculada com os seus dados</strong>, e cuidamos da estrutura administrativa que produz esses dados. São <strong>oito pilares que se sustentam uns nos outros</strong>: sem escrituração confiável não há custo real, sem custo real não há margem, e sem margem a decisão de venda é palpite.</p>
+      <div class="servs">
+        <div class="serv"><div class="sh">01 · BPO Gerencial e Financeiro</div><div class="sb">A sua retaguarda operada por nós: <b>conciliação, contas a pagar e receber, fluxo de caixa e fechamento</b>. Você decide, nós mantemos a casa em ordem.</div></div>
+        <div class="serv"><div class="sh">02 · Software de Gestão Rural</div><div class="sb">Sistema próprio, feito para fazenda: <b>custo por talhão, por saca e por arroba, estoque, safra, títulos e NF-e</b>. Sem adaptar planilha de indústria para o campo.</div></div>
+        <div class="serv"><div class="sh">03 · Controladoria e Inteligência Econômica</div><div class="sb">O custo que de fato existe, rubrica a rubrica: <b>rateio por atividade, margem por cultura e por lote, ponto de equilíbrio</b>. É daqui que sai o número que decide.</div></div>
+        <div class="serv"><div class="sh">04 · Planejamento Estratégico e Financeiro</div><div class="sb">A safra antes de ela começar: <b>orçamento, projeção de caixa, cenários de preço e câmbio, decisão de investimento</b>. Plano com número, não com intenção.</div></div>
+        <div class="serv"><div class="sh">05 · Inteligência Artificial Própria</div><div class="sb">A nossa IA lê o seu custo, o seu endividamento e o mercado ao mesmo tempo, e <b>mostra de onde cada número veio</b>. Nada de resposta sem rastro.</div></div>
+        <div class="serv"><div class="sh">06 · Terminal Agro e Inteligência de Mercado</div><div class="sb">Mercado em tempo real: <b>CEPEA, B3 com liquidez por vencimento, Chicago, câmbio e paridades</b>, com o seu custo na mesma tela.</div></div>
+        <div class="serv"><div class="sh">07 · Crédito Rural e Reestruturação de Dívidas</div><div class="sb">A dívida aberta e comparada: <b>taxas do Manual de Crédito Rural por programa, custo médio efetivo, alongamento e renegociação</b>. Com inadimplência de mercado em 13,29%, esta conversa deixou de ser opcional.</div></div>
+        <div class="serv"><div class="sh">08 · Contabilidade, Tributário e Gestão Patrimonial</div><div class="sb">A base de tudo e o que vem depois: <b>escrituração, apuração e planejamento tributário, patrimônio e sucessão</b>. Fazenda que dura precisa das duas pontas.</div></div>
+      </div>
+      <div class="convite">
+        <p class="cl">Janeiro é o mês em que o orçamento de 2027 deixa de ser rascunho. <b>Podemos levantar o seu custo por saca e por arroba, abrir a sua dívida linha a linha e montar o cenário do ano antes de o mercado voltar.</b></p>
+        <a class="btn" href="https://ruralin.cloud/">Conhecer a RuralIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="cred">
+  <div class="wrap">
+    <p class="assin">Análise e construção</p>
+    <div class="cred-grid">
+      <div>
+        <p class="name">Dr. Sidney Souza</p>
+        <p class="role">Economista Agrícola</p>
+        <p class="role">Estrategista Econômico do Produtor</p>
+        <p class="desc">Especialista em economia da fazenda e gestão de risco no agro.</p>
+        <p class="desc">Transformamos dados da fazenda em decisões econômicas.</p>
+        <p class="tagit">&ldquo;Dado gera informação. Inteligência gera decisão.&rdquo;</p>
+      </div>
+      <div class="contatos">
+        <a href="https://ruralin.cloud/">ruralin.cloud</a><br>
+        <span class="u">@ruralin.ai</span><br>
+        <a href="mailto:contato@ruralin.cloud">contato@ruralin.cloud</a><br>
+        <a href="tel:+5564992266886">(64) 9 9226-6886</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const vg=(v,d)=>v.toFixed(d).replace('.',',');
+const GRID='rgba(39,50,77,.6)', TXT='#64748b';
+const SUP='#f87171', RES='#34d399';
+const BASE={responsive:true,maintainAspectRatio:false,animation:false,
+  interaction:{mode:'index',intersect:false}};
+
+function line(id,labels,data,color,fmt,ymin,ymax){
+  new Chart(document.getElementById(id),{type:'line',
+    data:{labels,datasets:[{data,borderColor:color,borderWidth:2.5,
+      pointBackgroundColor:'#090d17',pointBorderColor:color,pointBorderWidth:1.8,
+      pointRadius:3.6,pointHoverRadius:6,tension:.2,fill:true,spanGaps:true,
+      backgroundColor:'rgba(59,130,246,.07)'}]},
+    options:{...BASE,plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:c=>fmt(c.parsed.y)}}},
+      scales:{x:{grid:{display:false},ticks:{color:TXT,font:{size:9.5,family:'JetBrains Mono'},maxRotation:0,autoSkipPadding:9}},
+        y:{beginAtZero:false,min:ymin,max:ymax,grid:{color:GRID},
+          ticks:{color:TXT,font:{size:9.5,family:'JetBrains Mono'},callback:v=>fmt(v)}}}}});
+}
+
+function duo(id,labels,series,fmt,ymin,ymax){
+  const ds=series.map((s,i)=>({label:s.lb,data:s.d,borderColor:s.c,borderWidth:2.4,
+    pointBackgroundColor:'#090d17',pointBorderColor:s.c,pointBorderWidth:1.6,
+    pointRadius:3.2,pointHoverRadius:6,tension:.18,fill:false,spanGaps:true,
+    borderDash:s.dash?[5,4]:[],order:i}));
+  new Chart(document.getElementById(id),{type:'line',data:{labels,datasets:ds},
+    options:{...BASE,plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.parsed.y)}}},
+      scales:{x:{grid:{display:false},ticks:{color:TXT,font:{size:9,family:'JetBrains Mono'},maxRotation:0,autoSkipPadding:10}},
+        y:{beginAtZero:false,min:ymin,max:ymax,grid:{color:GRID},
+          ticks:{color:TXT,font:{size:9,family:'JetBrains Mono'},callback:v=>fmt(v)}}}}});
+}
+
+function barrasCor(id,labels,data,cores,fmt,ymin,ymax,horiz){
+  new Chart(document.getElementById(id),{type:'bar',
+    data:{labels,datasets:[{data,backgroundColor:cores,borderRadius:4,
+      borderSkipped:false,minBarLength:4,barPercentage:.74,categoryPercentage:.82}]},
+    options:{...BASE,indexAxis:horiz?'y':'x',plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:c=>fmt(horiz?c.parsed.x:c.parsed.y)}}},
+      scales:{x:{grid:{display:!!horiz,color:GRID},
+          ticks:{color:TXT,font:{size:9,family:'JetBrains Mono'},maxRotation:0,autoSkip:false,
+            callback:horiz?(v=>fmt(v)):function(v){const l=this.getLabelForValue(v);return l.length>15?l.slice(0,14)+'.':l;}},
+          min:horiz?ymin:undefined,max:horiz?ymax:undefined},
+        y:{grid:{display:!horiz,color:GRID},
+          beginAtZero:false,min:horiz?undefined:ymin,max:horiz?undefined:ymax,
+          ticks:{color:TXT,font:{size:9.5,family:'JetBrains Mono'},
+            callback:horiz?function(v){return this.getLabelForValue(v);}:(v=>fmt(v))}}}}});
+}
+
+const rs=v=>'R$ '+vg(v,2);
+const pc=v=>vg(v,1)+'%';
+const pt=v=>'R$ '+vg(v,4);
+const mt=v=>vg(v,2)+' Mi t';
+
+/* 01 · VBP por cultura, variação 2026 */
+barrasCor('cVbp',
+  ['Batata-inglesa','Feijão','Soja','Mandioca','Milho','Cana-de-açúcar','Café','Amendoim','Arroz'],
+  [39.9,19.0,4.6,4.3,-4.8,-7.8,-10.0,-20.4,-22.1],
+  ['#34d399','#10b981','#10b981','#10b981','#fbbf24','#f59e0b','#f59e0b','#f87171','#ef4444'],
+  pc,-26,44,true);
+
+/* 02 · Ptax, os três pontos do ano */
+barrasCor('cPtax',
+  ['Mínima 11/05','Máxima 23/11','Fecho 18/12'],
+  [4.8973,5.9708,5.6807],
+  ['#34d399','#f87171','#3b82f6'],
+  pt,4.60,6.10);
+
+/* 08 · Boi gordo, média anual nominal */
+barrasCor('cBoi',
+  ['2022','2023','2024','2025','nov/26'],
+  [317.80,255.10,256.50,314.20,398.10],
+  ['#64748b','#f87171','#f87171','#fbbf24','#34d399'],
+  rs,230,420);
+
+/* 09 · ABPA, produção e exportação */
+barrasCor('cAbpa',
+  ['Frango prod. 2025','Frango prod. 2026','Frango prod. 2027',
+   'Frango exp. 2025','Frango exp. 2026','Frango exp. 2027',
+   'Suíno prod. 2025','Suíno prod. 2026','Suíno prod. 2027'],
+  [15.289,16.150,16.385,5.324,5.855,6.000,5.592,5.900,6.050],
+  ['#b45309','#d97706','#f59e0b',
+   '#a16207','#ca8a04','#fbbf24',
+   '#991b1b','#dc2626','#ef4444'],
+  mt,0,17.5,true);
+</script>
+</body>
+</html>
